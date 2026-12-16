@@ -1,5 +1,10 @@
 # Plan: One-click TS domain skill (PharmaSUG 2027 deliverable)
 
+> **Status (2026-12-16):** S1–S4 and S6 are implemented in `skill/ts-domain/`; S5 is
+> deferred until reference TS exist. Decisions made during implementation are in
+> `AGENTS.md` and `skill/ts-domain/reference/dictionaries.md`. Paths to the earlier
+> pipeline (`src/`, `config/standards/`, `generation.py`) refer to Git tag `pipeline-v0.9`.
+
 Repo: `brendazhang51/trial_design_workflow` · Drafted 2026-12-16 · Implementer: Claude Code
 Supersedes the interactive review design for the MVP. Builds on
 `TS_parameter_tiers_plan.md` (tier list) — do its M1 (regulatory profile data) first.

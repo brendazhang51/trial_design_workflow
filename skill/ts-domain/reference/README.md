@@ -9,7 +9,7 @@
 | `dictionaries.md` | Where TSVALCD, TSVCDREF and TSVCDVER come from, with SDTMIG v3.4 and sdTCG v6.3 page citations | Written from those sources |
 | `sections.md` | Which protocol section to read for each card `section` | Written for S4 |
 | `build.md` | params.json and study_config.yaml contract, output layout and QC for `scripts/build_ts.py` | Written for S3 |
-| `parameters.yaml` | One card per TSPARMCD the skill handles: all Tier 1 and Tier 2, plus common Tier 3 (DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP) | Generated once by `tools/bootstrap_parameter_cards.py`, then hand-edited |
+| `parameters.yaml` | One card per TSPARMCD the skill handles: all Tier 1 and Tier 2, plus common Tier 3 (DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP) | Bootstrapped from the earlier pipeline's policies (tag `pipeline-v0.9`), then rewritten by hand as decision rules; checked by `scripts/check_reference.py` |
 
 Every parameter not in Appendix B is Tier 3 and is produced only when the sponsor
 elects it. A card's `codelist` is the response codelist named in the CDISC TS
