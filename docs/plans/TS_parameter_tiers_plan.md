@@ -1,5 +1,10 @@
 # Plan: Regulatory tiers for TS parameter selection (Must / Design-driven / Optional)
 
+> **Status (2026-12-16):** only M1 (the regulatory profile) was built, as
+> `skill/ts-domain/reference/fda-sdtcg-v6.3-clinical.json`, for the one-click skill.
+> M2–M6 targeted the earlier pipeline, which is preserved at Git tag `pipeline-v0.9`
+> and no longer on `main`.
+
 Target repo: `brendazhang51/trial_design_workflow` (branch base: `main` @ `5aaeb37`)
 Author of decisions: repository user (Brenda). Plan drafted 2026-12-16.
 Implementer: Claude Code. Read `AGENTS.md` and this plan in full before changing code.

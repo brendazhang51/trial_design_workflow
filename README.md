@@ -99,8 +99,8 @@ Pinnacle 21 runs, approval workflows and other regulators' profiles. Protocols
 and licensed standards stay local and are never committed.
 
 The earlier staged pipeline (Master Lookup, Study Facts, selection, generation and
-a six-sheet review workbook) is frozen but still works; see
-[its former README](docs/history/steps-0-4-readme.md).
+a six-sheet review workbook) was removed from `main` on 2026-12-16 and is preserved
+unchanged at the Git tag `pipeline-v0.9`.
 
 ## Further reading
 

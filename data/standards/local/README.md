@@ -1,64 +1,26 @@
-# Authorized local standards
+# Local standards
 
-Place original, authorized downloads in these subdirectories (keep original filenames):
+Licensed or third-party source files used to build and check the skill's pinned
+reference data. Everything below this folder except this README is ignored by Git;
+do not copy licensed material into tracked files. The skill itself runs from the
+committed files in `skill/ts-domain/reference/`; these sources are needed only to
+rebuild or re-check them.
 
-- `sdtm-2.0/`: SDTM model.
-- `sdtmig-3.4/`: implementation guide, accompanying metadata, errata and known issues.
-- `ts-codetable/`: TS codetable and applicable CT relationship files.
-- `conformance/`: applicable conformance rules.
-- `terminology/`: full original CT release packages; release selection requires review.
-
-Actual files below this directory are ignored by Git. Do not redistribute licensed
-material by copying it into tracked assets. A downloaded file is not automatically
-an approved source: record publisher, version, original URL, retrieval date if known,
-license/reuse restrictions, SHA-256 and exact section/table locations before use.
-Never invent unknown dates. Do not put protocols or credentials here.
-
-The current 2025-03-28 legacy assets remain immutable. Local new downloads do not
-replace them or silently select a new clinical terminology release.
-
-## Received on 2026-10-26
-
-The user supplied these PDFs. They were moved without changing bytes; SHA-256
-receipts are in the ignored `outputs/archive/step0-development-2026-10-26/step0-sources-received-2026-10-26.json`.
-Versions below were read from the documents, not inferred solely from filenames.
-
-| Directory | Original filename | Observed version |
+| Path | Source | Used for |
 | --- | --- | --- |
-| `sdtm-2.0/` | `SDTM_v2.0.pdf` | SDTM 2.0 Final, 2021-11-29 |
-| `sdtmig-3.4/` | `SDTMIG v3.4-FINAL_2022-07-21 (1).pdf` | SDTMIG 3.4 Final, PDF reissued 2022-07-21 |
-| `terminology/` | `SDTM Terminology.pdf` | SDTM CT 2026-09-25 |
+| `sdTCG-v6.3-October-2026-FINAL.pdf` | FDA Study Data Technical Conformance Guide v6.3 | Tier 1/2 profile (Appendix B) and dictionary routing citations |
+| `terminology/SDTM_CT_2026-09-25.xlsx` | NCI EVS SDTM Terminology, release 2026-09-25 | CT subset with synonyms |
+| `ts-codetable/TS_Codetable_Mapping_2026-09-25.xlsx` | CDISC TS codetable mapping | Response codelist per TSPARMCD |
+| `iso-codes-v4.20.1/iso_3166-1.json` | Debian iso-codes v4.20.1 (tracks ISO 3166-1), fetched 2026-12-16 | Country list |
+| `sdtmig-3.4/SDTMIG v3.4-FINAL_2022-07-21 (1).pdf` | CDISC SDTMIG v3.4 Final, 2022-07-21 reissue | TS specification, assumptions and examples cited in `dictionaries.md` |
+| `sdtm-2.0/SDTM_v2.0.pdf` | CDISC SDTM v2.0 | Reference only |
+| `conformance/SDTM_and_SDTMIG_Conformance_Rules_v2.0.xlsx` | CDISC conformance rules v2.0 | Reference only |
 
-Additional files supplied on the same date were copied from Downloads with original
-names/bytes preserved. Hash receipts are in the ignored
-`outputs/archive/step0-development-2026-10-26/step0-additional-sources-2026-10-26.json`:
+SHA-256 hashes of the files the build reads are recorded in
+`skill/ts-domain/reference/sources.json` and `fda-sdtcg-v6.3-clinical.json`.
+`country_code_web.xls` (UN Statistics Division, 2008) was supplied first and
+replaced because it lacked several current codes; it is no longer used.
 
-- `ts-codetable/TS_Codetable_Mapping_2026-09-25.xlsx`.
-- `conformance/SDTM_and_SDTMIG_Conformance_Rules_v2.0.xlsx`.
-- `sdtmig-3.4/SDTMIG v3.4-FINAL_2022-07-21.pdf`: the cover also identifies the
-  2022-07-21 reissue of v3.4 Final. Its bytes/hash differ from the earlier `(1)`
-  file, so both are preserved pending comparison; neither overwrites the other.
-
-These sources are now registered by the hash-pinned clinical v3 recipe. Unknown
-original download dates remain unknown, and reuse rights require separate review.
-CT 2026-09-25 was explicitly selected for this provisional baseline and source
-disposition policy. The user approved unchanged clinical v3 on 2026-10-27; the
-normal package records the separate content-bound decision. The immutable 2025
-profile and original source bytes remain unchanged. See [the current guide](../../../docs/step-0-full-lookup.md).
-
-Source pages and remaining gaps:
-
-1. Received: TS Codetable Mapping 2026-09-25 under `ts-codetable/`.
-   Find **TS Codetable** under Supplemental Files
-   on the [CDISC terminology page](https://www.cdisc.org/standards/terminology/controlled-terminology).
-2. Received: [SDTM and SDTMIG Conformance Rules v2.0](https://www.cdisc.org/standards/foundational/sdtmig/sdtm-and-sdtmig-conformance-rules-v2-0)
-   workbook under `conformance/`. Retain any accompanying guide when available.
-3. Captured on 2026-10-26: dated local HTML snapshot of errata/known issues from the
-   [official IG page](https://www.cdisc.org/standards/foundational/sdtmig/sdtmig-v3-4).
-   Stored as `sdtmig-3.4/sdtmig-v3.4-public-page-2026-10-26.html` and hash-pinned
-   in the full-catalog build recipes, including v3. Qualified applicability review is
-   still required; page capture itself is not signoff.
-
-Helpful additional format: the same 2026-09-25 SDTM CT release in Excel or text
-under `terminology/`, for reliable machine parsing; keep the supplied PDF too.
-Do not substitute an older relationship/codetable release without applicability review.
+Rebuild and check commands are in `skill/ts-domain/reference/README.md`. Never
+invent unknown publication or download dates, and do not put protocols or
+credentials here.

@@ -1,3 +1,4 @@
-# Preserve hashed CSV snapshot bytes across checkout platforms.
-src/trial_design_workflow/assets/*.csv -text whitespace=cr-at-eol
-src/trial_design_workflow/assets/standards/**/sources/*.csv -text whitespace=cr-at-eol
+# Keep pinned reference bytes identical on every platform; their SHA-256 is recorded.
+skill/ts-domain/reference/**/*.csv -text
+skill/ts-domain/reference/*.csv -text
+tests/fixtures/skill/**/*.csv -text

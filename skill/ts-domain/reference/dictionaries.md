@@ -7,7 +7,7 @@ validator failure, never a guess.
 Sources and page citations:
 
 - **IG**: CDISC SDTMIG v3.4 Final, PDF reissue 2022-07-21, SHA-256 `64787cfa…a2298`
-  (the file pinned by profile v3). Pages are printed page numbers.
+  (`sdtmig-3.4/SDTMIG v3.4-FINAL_2022-07-21 (1).pdf`). Pages are printed page numbers.
 - **TCG**: FDA Study Data Technical Conformance Guide v6.3, October 2026,
   SHA-256 `3455b7dc…bf689`. Pages are printed page numbers ("Page n of 97").
 - **CT**: NCI EVS SDTM Terminology 2026-09-25 workbook, SHA-256 `e618da4b…ef33`,

@@ -1,47 +1,23 @@
-# Study inputs and evaluation
+# Local protocols
 
-This directory is for local copies of public-source study documents used during
-development and evaluation.
+Put protocol PDFs here to run the skill on them. PDFs and extracted text are
+ignored by Git and are never committed. Only use documents you are allowed to
+process; a public registry copy is not automatically free to redistribute.
 
-Protocol PDFs and extracted text are intentionally ignored by Git. The source
-registry in `config/studies.json` records the public URL, study role, download
-date, file name, and SHA-256 digest needed to reproduce a local input set.
+`config/studies.json` records the two public studies used so far, with their
+ClinicalTrials.gov URLs, versions, file names, page counts and SHA-256 hashes, so
+the same local inputs can be reproduced.
 
-Do not place a sponsor-confidential study document here merely because this
-directory is ignored. Only use documents that the project is authorized to
-process.
-
-## Redesign scope
-
-The first output is a programmer-review TS domain draft according to SDTMIG
-v3.4, including its required variables. It has no regulator-specific submission
-context. Step 0 currently tests profile engineering with fictional inputs and
-does not extract or approve facts from either study.
-
-| Study | Catalog key | Registry ID | Role |
+| Study | Key | Registry ID | Role |
 | --- | --- | --- | --- |
-| STEP 8 | `study_a` | NCT04074161 | Development and reviewed reference-set construction |
-| LIMIT-JIA | `study_b` | NCT03841357 | Held-out proof-of-concept evaluation |
+| STEP 8 | `study_a` | NCT04074161 | Development case; first end-to-end skill run (2026-12-16) |
+| LIMIT-JIA | `study_b` | NCT03841357 | Held-out evaluation case; do not run on it unless reclassified |
 
-`config/studies.json` is the source catalog. Its titles and summaries are
-metadata, not provider answers or approved Study Facts. The catalog records
-source versions, public URLs, expected filenames, page counts and SHA-256 hashes.
-Keep these metadata entries even when old run outputs are archived.
+Evaluation rules:
 
-## Review and evaluation procedure
+1. Check the catalog hash before a run.
+2. Freeze the skill, cards and rules before running a held-out study. If its
+   results drive changes, label later runs as post-evaluation regressions.
+3. Report accuracy only against a reference TS made independently of the skill.
 
-1. Use authorized local protocol bytes and verify the catalog hash before a run.
-2. Develop extraction and rules with Study A. Record reviewer decisions and
-   errors separately from system proposals.
-3. Freeze schemas, prompts, rules and thresholds before inspecting Study B output.
-4. Preserve the first Study B evaluation. If it drives changes, label later runs
-   as post-evaluation regressions.
-
-Previously generated Study A bundles were moved to
-`outputs/archive/pre-redesign/`. They remain local historical artifacts and do
-not establish accuracy or approval of the redesigned workflow. The cleanup
-does not read Study B's protocol body or change its catalog evaluation role.
-
-Store new run bundles in fresh `outputs/` directories. Never commit protocol
-PDFs, extracted quotes, local workbooks or archived study output. Report accuracy
-and review-burden metrics only when a reviewed reference set exists.
+Write run outputs to a new folder under `outputs/` (also ignored).

@@ -1,11 +1,7 @@
-[build-system]
-requires = ["hatchling>=1.26,<2"]
-build-backend = "hatchling.build"
-
 [project]
 name = "trial-design-workflow"
-version = "0.9.0.dev0"
-description = "Auditable foundations for human-reviewed SDTM TS drafts"
+version = "0.10.0.dev0"
+description = "Claude Code skill that drafts an SDTM Trial Summary (TS) domain from a protocol, with codes from pinned CDISC CT"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.10,<3",
@@ -17,13 +13,12 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1", "pandas>=2.2,<3"]
 
-[project.scripts]
-trial-extract = "trial_design_workflow.extraction.cli:main"
-trial-ts = "trial_design_workflow.ts_cli:main"
+[tool.uv]
+package = false  # the skill's scripts run in place; nothing is installed
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src", "skill/ts-domain/scripts"]
+pythonpath = ["skill/ts-domain/scripts"]
 
 [tool.ruff]
 target-version = "py311"
