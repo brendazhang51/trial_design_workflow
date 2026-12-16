@@ -1,10 +1,14 @@
 # Documentation index
 
-Start with the [repository README](../README.md). The v3 guide is the entry point
-for current standards content.
+Start with the [repository README](../README.md). The product is the one-click TS
+skill in [`skill/ts-domain/`](../skill/ts-domain/SKILL.md). The Step 0–4 documents
+below describe the frozen earlier pipeline.
 
 | Document | Purpose |
 | --- | --- |
+| [Skill instructions](../skill/ts-domain/SKILL.md) | How the TS skill runs, its decision policy and code rules |
+| [Skill reference data](../skill/ts-domain/reference/README.md) | Tier profile, parameter cards, pinned CT, dictionary routing and build contract |
+| [figures/](figures/) | Paper figures; `tools/make_figures.py` regenerates the results figure |
 | [development.md](development.md) | Local setup, verification commands, repository layout and developer references |
 | [step-0-full-lookup.md](step-0-full-lookup.md) | Current v3 build commands, 133 approved project parameter policies, source dispositions, and recorded approval |
 | [known-limitations.md](known-limitations.md) | Unresolved issues and next actions; engineering success does not approve content |
@@ -19,7 +23,8 @@ for current standards content.
 
 [history/](history/) preserves earlier material: `changes-*` are release notes,
 `milestone-*` describe early designs, and `step-0-first-eight-draft.md` documents
-the initial draft superseded by v3. [legacy-workbook.md](history/legacy-workbook.md)
+the initial draft superseded by v3, and `steps-0-4-readme.md` is the README of the
+frozen pipeline. [legacy-workbook.md](history/legacy-workbook.md)
 still documents existing compatibility commands. Historical status and paths
 reflect their original versions; the repository README and known limitations
 describe the current state.

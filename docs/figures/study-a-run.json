@@ -1,0 +1,17 @@
+{
+  "run": "Study A (NCT04074161)",
+  "config": "STUDYID and the template defaults only",
+  "rows": 75,
+  "status": {
+    "ok": 45,
+    "derived": 11,
+    "default": 3,
+    "config": 2,
+    "FLAG": 14
+  },
+  "flag_cause": {
+    "config": 9,
+    "external": 3,
+    "protocol": 2
+  }
+}

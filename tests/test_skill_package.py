@@ -53,3 +53,16 @@ def test_printed_page_labels():
     assert printed_label("Protocol\nPage: 6 of 88\nbody\n6 of 88") == "6"
     assert printed_label("Header\ntext\n12") == "12"
     assert printed_label("Cover Page for Protocol\nNCT number NCT04074161") is None
+
+
+def test_results_figure_regenerates_from_committed_counts():
+    import importlib.util
+    import json
+
+    spec = importlib.util.spec_from_file_location("make_figures", ROOT / "tools/make_figures.py")
+    figures = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(figures)
+    counts = json.loads((ROOT / "docs/figures/study-a-run.json").read_text())
+    assert sum(counts["status"].values()) == counts["rows"]
+    assert sum(counts["flag_cause"].values()) == counts["status"]["FLAG"]
+    assert figures.svg(counts) == (ROOT / "docs/figures/study-a-run.svg").read_text()

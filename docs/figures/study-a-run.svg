@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360"
+  role="img" aria-labelledby="t d">
+  <title id="t">TS skill run on Study A (NCT04074161)</title>
+  <desc id="d">75 TS rows. Stated in protocol: 45; Derived by rule: 11; Default rule: 3; From study config: 2; ⚠ FLAG for review: 14; Study config value missing: 9; External code not available: 3; Protocol needs a decision: 2.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+    .surface { fill: #fcfcfb; stroke: #e4e3df; }
+    .title { font-size: 22px; font-weight: 700; fill: #0b0b0b; }
+    .sub { font-size: 14px; fill: #52514e; }
+    .panel { font-size: 14px; font-weight: 700; fill: #0b0b0b; }
+    .cat { font-size: 14px; fill: #52514e; }
+    .val { font-size: 14px; font-weight: 600; fill: #0b0b0b; }
+    .bar { fill: #2a78d6; }
+    .flag { fill: #fab219; }
+    .axis { stroke: #c9c8c3; stroke-width: 1; }
+    .note { font-size: 12.5px; fill: #52514e; }
+    @media (prefers-color-scheme: dark) {
+      .surface { fill: #1a1a19; stroke: #383835; }
+      .title, .panel, .val { fill: #f0efec; }
+      .sub, .cat, .note { fill: #c3c2b7; }
+      .bar { fill: #3987e5; }
+      .axis { stroke: #4a4a46; }
+    }
+  </style>
+  <rect class="surface" x="1" y="1" width="1118" height="358" rx="16"/>
+  <text x="40" y="46" class="title">One skill run: Study A (NCT04074161)</text>
+  <text x="40" y="72" class="sub">75 TS rows written; 14 flagged for
+    programmer review. Config: STUDYID and the template defaults only.</text>
+  <text x="40" y="116" class="panel">Rows by how the value was decided</text>
+  <text x="40" y="157" class="cat">Stated in protocol</text>
+  <path class="bar" d="M250 142 h256.0 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-256.0 z"><title>Stated in protocol: 45</title></path>
+  <text x="518.0" y="157" class="val">45</text>
+  <text x="40" y="197" class="cat">Derived by rule</text>
+  <path class="bar" d="M250 182 h59.55555555555556 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-59.55555555555556 z"><title>Derived by rule: 11</title></path>
+  <text x="321.55555555555554" y="197" class="val">11</text>
+  <text x="40" y="237" class="cat">Default rule</text>
+  <path class="bar" d="M250 222 h13.333333333333332 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-13.333333333333332 z"><title>Default rule: 3</title></path>
+  <text x="275.3333333333333" y="237" class="val">3</text>
+  <text x="40" y="277" class="cat">From study config</text>
+  <path class="bar" d="M250 262 h7.555555555555555 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-7.555555555555555 z"><title>From study config: 2</title></path>
+  <text x="269.55555555555554" y="277" class="val">2</text>
+  <text x="40" y="317" class="cat">⚠ FLAG for review</text>
+  <path class="bar flag" d="M250 302 h76.88888888888889 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-76.88888888888889 z"><title>⚠ FLAG for review: 14</title></path>
+  <text x="338.8888888888889" y="317" class="val">14</text>
+  <line class="axis" x1="250" y1="136" x2="250" y2="336"/>
+  <text x="600" y="116" class="panel">Why the 14 rows were flagged</text>
+  <text x="600" y="157" class="cat">Study config value missing</text>
+  <path class="bar" d="M810 142 h48.0 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-48.0 z"><title>Study config value missing: 9</title></path>
+  <text x="870.0" y="157" class="val">9</text>
+  <text x="600" y="197" class="cat">External code not available</text>
+  <path class="bar" d="M810 182 h13.333333333333332 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-13.333333333333332 z"><title>External code not available: 3</title></path>
+  <text x="835.3333333333334" y="197" class="val">3</text>
+  <text x="600" y="237" class="cat">Protocol needs a decision</text>
+  <path class="bar" d="M810 222 h7.555555555555555 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 h-7.555555555555555 z"><title>Protocol needs a decision: 2</title></path>
+  <text x="829.5555555555555" y="237" class="val">2</text>
+  <line class="axis" x1="810" y1="136" x2="810" y2="256"/>
+  <text x="600" y="300" class="note">
+    Config values (dates, enrollment, countries) are supplied by the</text>
+  <text x="600" y="318" class="note">
+    programmer; codes come only from pinned files or exact lookups.</text>
+</svg>

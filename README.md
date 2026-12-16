@@ -1,124 +1,111 @@
 # Trial Design Workflow
 
-**From a study protocol to a traceable Trial Summary draft.**
+**From a study protocol to a complete SDTM Trial Summary (TS) domain in one run.**
 
-Built for statistical programmers working on the CDISC SDTM Trial Summary (TS)
-domain. The project brings protocol review, parameter selection, terminology
-mapping and QC into one workflow, with the evidence and reasoning kept alongside
-the draft for programmer review.
+Built for statistical programmers. A Claude Code skill reads the protocol and
+chooses each TS value. Scripts attach every code from pinned files, check the
+rows and write `ts.xlsx`. Rows that need a human are flagged and listed first.
+The result is a draft for programmer review, not a submission-ready dataset.
 
-The end-to-end workflow is being developed in stages. **The v3 Master Lookup is
-approved, and Steps 1–4 are available as development workflows, including the
-exception-first Excel review workbook.** Real-study evaluation remains open.
+[![The TS domain skill: Claude reads the local protocol PDF by section and writes params.json; build_ts.py attaches codes from pinned files, checks the rows and writes ts.xlsx with TS and Notes sheets; an optional study_config.yaml supplies study-level values; the programmer reviews the flagged rows.](docs/ts-workflow.svg)](docs/ts-workflow.svg)
 
-## How the workflow works
+## How it works
 
-[![Trial Design Workflow: an authorized protocol becomes evidence-linked Study Facts, followed by rule-based parameter selection, TS mapping and generation, and QC with Excel review. The approved Master Lookup supplies the selection and mapping rules. Steps 1–4 are development workflows.](docs/ts-workflow.svg)](docs/ts-workflow.svg)
-
-| Step | What happens | What you get |
+| Step | Who | What happens |
 | --- | --- | --- |
-| **0 · Establish the rules** | Use the approved Master Lookup to define each candidate parameter's meaning, applicability, value source and terminology. | A shared, versioned basis for programming decisions. |
-| **1 · Read the protocol** | Extract study facts and retain the exact supporting text and page location. Keep conflicting statements and missing information visible. | Study Facts with evidence and review findings. |
-| **2 · Select parameters** | Evaluate the facts against the lookup rules. Record why a parameter applies, does not apply, or needs more information. | A study-specific selection and an audit of every candidate parameter. |
-| **3 · Build TS records** | Map supported values using the selected terminology and documented derivations, then assign a stable record order. | Reproducible TS record proposals with traceability. |
-| **4 · Check and review** | Check structure, terminology, consistency and evidence. Present unresolved issues first. | A TS draft, an exception list and supporting review material. |
+| **1 · Read** | Claude | Reads the protocol by section (synopsis, design, eligibility, treatment, statistics), guided by one card per TS parameter. |
+| **2 · Decide** | Claude | Writes `params.json`: one entry per value with its page and exact quote, the derivation rule, or the default rule. |
+| **3 · Build** | Script | `build_ts.py` attaches TSVALCD, TSVCDREF and TSVCDVER from pinned files, checks ISO 8601 values, splits long text, assigns TSSEQ and runs QC. An error sends Claude back to fix `params.json` once. |
+| **4 · Review** | Programmer | Opens `ts.xlsx`: the **TS** sheet has the submission columns; the **Notes** sheet shows where each value came from, with flagged rows first. |
 
-**AI proposes study facts. Versioned rules determine parameter selection and value
-mapping. Statistical programmers review the interpretation and the draft.**
+**Claude decides values. Scripts attach every code. Programmers review the flags.**
 
-## What this looks like in practice
+## Run it
 
-Suppose a protocol states: *“A total of 120 participants are planned for enrollment.”*
+Set up once (Python 3.11+ and [uv](https://docs.astral.sh/uv/)):
 
-The extraction step retains **120 as a planned-enrollment proposal**, together with
-that exact quote and its page location. The selection and mapping steps
-assess its use for `PLANSUB` under the lookup's definition and study context.
+```sh
+uv sync --locked
+```
 
-If another section gives a different number, both statements stay available for
-review. If actual enrollment is unavailable, it remains a separate information
-request; the planned count does not fill `ACTSUB`.
+In Claude Code, from the repository root, ask for it in plain words, for example
+*"Use the ts-domain skill on protocols/my-study.pdf"*. The skill lives in
+[`skill/ts-domain/`](skill/ts-domain/SKILL.md) and is linked from `.claude/skills/`.
+Give it an optional [`study_config.yaml`](skill/ts-domain/templates/study_config.yaml)
+with what a protocol cannot tell: actual enrollment, study dates, countries, the
+sponsor's D-U-N-S number and any verified external codes.
 
-The same approach applies to study phase, randomization, blinding, interventions,
-objectives, durations and other study characteristics: keep the source, apply the
-relevant rule, and make uncertainty visible.
+The build step can also be run directly on a saved `params.json`:
 
-## What you will review
+```sh
+uv run --locked python skill/ts-domain/scripts/build_ts.py \
+  --params work/params.json --config work/study_config.yaml --output work/ts.xlsx --xpt
+```
 
-The [Step 4 review workbook](docs/step-4-review.md) opens with exceptions, followed
-by the TS draft and its supporting material.
+Rebuilding from the same `params.json` gives a byte-identical workbook. The input
+format and every QC rule are in [build.md](skill/ts-domain/reference/build.md).
 
-| Sheet | What it helps you answer |
-| --- | --- |
-| **Exceptions** | What needs attention, and what information is needed next? |
-| **TS_Draft** | What TS records have been proposed for this study? |
-| **Parameter_Audit** | Why was each candidate parameter included, excluded or left unresolved? |
-| **Study_Facts** | What was extracted, and where are the conflicting or missing facts? |
-| **Evidence** | Which exact source statements support the proposals? |
-| **Run_Info** | Which documents, standards and rules were used? |
+## Which parameters
 
-Saved facts, decisions and QC findings accompany the workbook so the same
-inputs can reproduce the same logical results. Workbook edits are review
-annotations; they do not automatically approve values or change the saved inputs.
+| Tier | Rows | Source |
+| --- | --- | --- |
+| **1 · Must** | Always present; a missing value is a flagged row | FDA Study Data Technical Conformance Guide v6.3, Appendix B, "Y" (38 parameters) |
+| **2 · Design-driven** | Present when the design calls for it (e.g. INTMODEL for interventional studies) | sdTCG v6.3 Appendix B, "Conditional" (25 parameters) |
+| **3 · Optional** | Only when the sponsor elects it in `study_config.yaml` | Every other TSPARMCD in CDISC CT; cards exist for DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP |
+
+The 63 Appendix B rows were read from the local PDF with their page numbers
+([profile](skill/ts-domain/reference/fda-sdtcg-v6.3-clinical.json)).
+
+## Where the codes come from
+
+- **CDISC CT 2026-09-25**: a pinned subset with synonyms. The script matches the
+  exact submission value, then an exact synonym, then the same text ignoring case
+  and spacing. A value that is not in its parameter's own codelist stops the build.
+- **ISO 3166-1** country codes from a pinned release of Debian `iso-codes`.
+- **UNII, SNOMED CT, MED-RT, D-U-N-S**: only from `study_config.yaml` or an exact-name
+  lookup with its source recorded. Otherwise the row is flagged.
+
+How each TSVCDREF and TSVALCD rule follows SDTMIG v3.4 and sdTCG v6.3, with page
+citations, is in [dictionaries.md](skill/ts-domain/reference/dictionaries.md).
+
+## First run
+
+[![One skill run on Study A (NCT04074161): 75 TS rows; 45 stated in the protocol, 11 derived by rule, 3 default, 2 from config and 14 flagged. Of the 14 flags, 9 are missing study config values, 3 are external codes not available and 2 need a protocol decision.](docs/figures/study-a-run.svg)](docs/figures/study-a-run.svg)
+
+On a public protocol (STEP 8, NCT04074161) with only STUDYID and the template
+defaults in the config, the skill wrote 75 rows in one build. Every quote matched
+the protocol text word for word. Nine of the 14 flags are study-level values a filled config
+would supply. **No accuracy figure is claimed:** a comparison with hand-made
+reference TS datasets is still to come.
 
 ## Where the project stands
 
-| Component | Current status |
+| Milestone | Status |
 | --- | --- |
-| **Master Lookup · Step 0** | **Approved v3 baseline.** Covers all 133 candidate parameters in the selected CT release, with 282 exact response mappings and a separate 11-variable TS metadata table. |
-| **Study Facts · Step 1** | **Development workflow available.** Prepare a local protocol, validate a saved AI response or run the limited regex extractor, inspect findings, and replay the results. |
-| **Parameter selection · Step 2** | **Development workflow available.** Evaluate all candidates against the pinned rules, with explicit unknowns and a complete decision audit. |
-| **TS mapping and generation · Step 3** | **Development workflow available.** Generate supported TS record proposals from documented reviewed inputs, with exact mappings and a source/rule trace. |
-| **QC and the new Excel review workbook · Step 4** | **Development workflow available.** Recheck saved results, open blocking findings first, and review the six-sheet workbook with its reproducible JSON bundle. |
+| S1 · FDA tier profile and 69 parameter cards | Done |
+| S2 · Pinned CT subset, country list, code routing with page citations | Done |
+| S3 · `build_ts.py`: codes, long text, QC, `ts.xlsx` and `ts.xpt` | Done |
+| S4 · `SKILL.md`, section map, config template, end-to-end run | Done |
+| S5 · Evaluation against reference TS on 5–10 public protocols | Waiting for reference TS |
+| S6 · README and figures | This page |
 
-The lookup covers the full candidate universe for review; **133 candidates does
-not mean 133 parameters belong in every study**. Approval of the lookup establishes
-the rules baseline; extracted study facts and study-specific values retain their
-own review states.
+Open items are tracked in [known limitations](docs/known-limitations.md).
 
-Study A is the development case. Study B remains held out for later evaluation.
-Clinical extraction accuracy has not yet been established against a frozen,
-human-reviewed reference set.
+## Scope
 
-## Try the current workflow
+TS only, SDTMIG v3.4 with SDTM 2.0 and CDISC CT 2026-09-25, FDA as the only
+regulatory profile. Not in scope: TA/TE/TV/TI and other domains, Define-XML,
+Pinnacle 21 runs, approval workflows and other regulators' profiles. Protocols
+and licensed standards stay local and are never committed.
 
-1. **Explore the approved rules.** Read the [Master Lookup guide](docs/step-0-full-lookup.md).
-   After local setup, the readable lookup is in
-   `outputs/clinical-ts-v3/review/master_lookup_review.md` (also available as CSV).
-2. **Prepare an authorized protocol.** Follow the [Study Facts guide](docs/step-1-study-facts.md)
-   to retain the document's page text and prepare an extraction request.
-3. **Extract and inspect facts.** Supply a saved response from an explicitly
-   authorized AI session, or choose the limited regex fallback. Review the fact
-   proposals, exact evidence, conflicts and unsupported-source findings.
-4. **Select and generate.** Supply documented [reviewed structured inputs](docs/steps-2-3.md)
-   to evaluate applicability and generate supported TS record proposals. Unreviewed
-   AI proposals keep their pending status; missing values remain exceptions.
-5. **Open the review workbook.** Follow the [QC and Excel guide](docs/step-4-review.md)
-   to export the saved generation bundle. Start with Exceptions, then inspect the
-   draft, full parameter audit and exact evidence.
-6. **Replay the run.** Check that the saved inputs reproduce the same facts,
-   parameter decisions and logical TS records.
+The earlier staged pipeline (Master Lookup, Study Facts, selection, generation and
+a six-sheet review workbook) is frozen but still works; see
+[its former README](docs/history/steps-0-4-readme.md).
 
-The current package does not call a model API or upload your protocol. You choose
-and authorize the extraction session separately. Today, the new workflow produces
-Study Facts, parameter decisions, supported TS record proposals, trace files and
-the Excel review bundle. Missing study review inputs can leave TS_Draft empty;
-the workbook still presents the pending facts and parameter decisions.
+## Further reading
 
-An [earlier candidate-workbook workflow](docs/history/legacy-workbook.md) remains
-available for compatibility. It produces the historical 129-row candidate workbook
-and is separate from the staged workflow described above.
-
-## Scope and further reading
-
-The first deliverable is a **TS draft for programmer review**, using SDTM 2.0,
-SDTMIG 3.4 and the selected CT 2026-09-25 release. The current scope is TS only,
-without a regulator-specific submission profile. Other Trial Design domains,
-submission-ready XPT and Define-XML are outside this MVP.
-
+- [Skill instructions](skill/ts-domain/SKILL.md) and [reference data](skill/ts-domain/reference/README.md)
+- [One-click skill plan](docs/plans/TS_one_click_skill_plan.md) and [parameter tiers plan](docs/plans/TS_parameter_tiers_plan.md)
 - [Setup and developer notes](docs/development.md)
-- [Approved Master Lookup and build instructions](docs/step-0-full-lookup.md)
-- [Study Facts extraction and replay](docs/step-1-study-facts.md)
-- [Parameter selection and TS generation](docs/steps-2-3.md)
-- [QC and Excel review](docs/step-4-review.md)
-- [Known limitations and remaining work](docs/known-limitations.md)
+- [Known limitations](docs/known-limitations.md)
 - [Documentation index](docs/README.md)
