@@ -1,0 +1,41 @@
+{
+  "ct": {
+    "release": "2026-09-25",
+    "source_filename": "SDTM_CT_2026-09-25.xlsx",
+    "source_sha256": "e618da4b0d22ea270d7c948a3f1be1c19ed6d43d95eb6c114db1356aa896ef33",
+    "file": "ct/sdtm-ct-2026-09-25.csv",
+    "sha256": "33498f446bab46aae33d36878ab4243673820161a9b17b9f98db1d904bdefa99",
+    "codelists": [
+      "C160923",
+      "C160924",
+      "C160925",
+      "C160926",
+      "C66729",
+      "C66732",
+      "C66735",
+      "C66736",
+      "C66737",
+      "C66738",
+      "C66739",
+      "C66742",
+      "C66785",
+      "C66788",
+      "C67152",
+      "C71113",
+      "C71620",
+      "C99076",
+      "C99077",
+      "C99078"
+    ]
+  },
+  "countries": {
+    "title": "Debian iso-codes v4.20.1 (2026-01-01), ISO 3166-1",
+    "source_url": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-1.json",
+    "retrieved": "2026-12-16",
+    "source_filename": "iso_3166-1.json",
+    "source_sha256": "f01b812b57fba9f31ff621bf33e7c7570a01964dbeb5be2167e94decf538c89f",
+    "file": "iso3166-alpha3.csv",
+    "sha256": "2a73d94d178c63226aadeeeab166790e25a73b9a662ad147fd837ba63b58036a",
+    "count": 249
+  }
+}

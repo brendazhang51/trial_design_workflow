@@ -86,8 +86,9 @@
   value_type: external
   codelist: null
   dictionary: UNII
-  guidance: Protocol-defined therapeutically active comparator names and roles. A placebo
-    is not automatically an active comparator; coding requires an authorized reference.
+  guidance: Comparator named in the design, one row per comparator. An active comparator
+    is coded with its UNII. A placebo comparator is TSVAL PLACEBO with blank TSVALCD and
+    TSVCDREF (user decision D1, 2026-12-16).
   default: null
   multiple: true
 - tsparmcd: DCUTDESC

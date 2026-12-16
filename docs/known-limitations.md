@@ -36,7 +36,9 @@ the frozen Step 0–4 package. Skill-specific status:
 | Tier source | FDA sdTCG v6.3 Appendix B (clinical, printed pp. 76–78) read from the local PDF; 38 `Y` / 25 `Conditional`, matching the plan | FDA-only; other regulators would need their own profile |
 | Tier 3 | Produced only when the sponsor elects it; cards exist for DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP | More Tier 3 cards as sponsors need them |
 | ECG lead and read method | EGLEADPR and EGRDMETH have no codetable response codelist; values are flagged, not coded | A pinned response source if FDA or CDISC names one |
-| Dictionary routing (plan §6) | THERAREA, FCNTRY, REGID and placebo COMPTRT checks are open | Resolve in S2 from SDTMIG v3.4 and sdTCG v6.3 with page citations |
+| Dictionary routing (plan §6) | Resolved with SDTMIG v3.4 / sdTCG v6.3 page citations in `skill/ts-domain/reference/dictionaries.md`; placebo COMPTRT is `PLACEBO` with blank codes (user decision D1) | — |
+| Country list | Debian iso-codes v4.20.1 (ISO 3166-1, 249 entries); a country not in it fails validation | Refresh when ISO 3166-1 changes |
+| FDA Data Standards Catalog | Optional (user decision 2026-12-16); SDTMVER/SDTIGVER use the user's 2.0/3.4, which are CT submission values | Only if exact catalog terms must be confirmed |
 
 For a new unresolved case, retain the affected parameter/fact, exact source
 locator, what cannot be determined, required material and next action in structured
