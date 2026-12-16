@@ -1,0 +1,19 @@
+# Synthetic study configuration; every value and code is fake.
+studyid: SYN-001
+sponsor_duns: "000000000"
+fcntry: [USA, Canada]
+sstdtc: 2026-01-12
+sendtc: null
+dcutdtc: 2026-06-30
+dcutdesc: PRIMARY ANALYSIS
+actsub: 118
+ongosind: N
+pipind: N
+pdpstind: N
+ct_release: 2026-09-25
+tier3: [DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP]
+external_codes:
+  TRT:
+    - {tsval: Synthamab, code: SYNTH00001}
+  TDIGRP:
+    - {tsval: Synthetic disease, code: "100000001", version: "2026-09"}

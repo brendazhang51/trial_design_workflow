@@ -7,6 +7,7 @@
 | `iso3166-alpha3.csv` | 249 ISO 3166-1 alpha-3 codes with name, common name and official name | Debian iso-codes v4.20.1 `data/iso_3166-1.json`, by `scripts/build_ct_subset.py` |
 | `sources.json` | Release, source file names and SHA-256 of both inputs and outputs | `scripts/build_ct_subset.py` |
 | `dictionaries.md` | Where TSVALCD, TSVCDREF and TSVCDVER come from, with SDTMIG v3.4 and sdTCG v6.3 page citations | Written from those sources |
+| `build.md` | params.json and study_config.yaml contract, output layout and QC for `scripts/build_ts.py` | Written for S3 |
 | `parameters.yaml` | One card per TSPARMCD the skill handles: all Tier 1 and Tier 2, plus common Tier 3 (DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP) | Generated once by `tools/bootstrap_parameter_cards.py`, then hand-edited |
 
 Every parameter not in Appendix B is Tier 3 and is produced only when the sponsor
