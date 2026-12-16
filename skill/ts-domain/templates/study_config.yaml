@@ -1,0 +1,25 @@
+# Study-level values a protocol cannot give. Every field is optional:
+# a missing value for a Tier 1 parameter becomes a flagged row, never a guess.
+studyid: null            # STUDYID for every TS row, e.g. ABC-123
+sponsor_duns: null       # 9-digit D-U-N-S number of the sponsor, quoted: "123456789"
+regid: []                # registry IDs; replaces what the protocol states, e.g. [NCT01234567]
+fcntry: []               # planned site countries, names or alpha-3, e.g. [USA, Canada]
+sstdtc: null             # earliest informed-consent date of any enrolled subject, YYYY-MM-DD
+sendtc: null             # study end date, YYYY-MM-DD
+dcutdtc: null            # data cutoff date, YYYY-MM-DD
+dcutdesc: null           # data cutoff description, e.g. PRIMARY ANALYSIS
+actsub: null             # actual number of subjects enrolled
+ongosind: null           # Y or N: study ongoing at the data cutoff
+pipind: null             # Y or N: part of an EU Paediatric Investigation Plan
+pdpstind: null           # Y or N: pediatric postmarketing study
+sdtmver: "2.0"           # SDTM version (user decision 2026-12-16)
+sdtigver: "3.4"          # SDTMIG version (user decision 2026-12-16)
+sprefid: null            # sponsor study reference ID, only if it differs from studyid
+ctaug: []                # CDISC TA user guides used, exact CT terms
+fdatchsp: []             # FDA technical specifications used, exact CT terms
+ct_release: 2026-09-25   # must match the pinned CT
+tier3: [DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP]   # sponsor-elected Tier 3 parameters
+external_codes: {}       # codes you have verified; format as in SDTMIG v3.4 TS Example 1 (p.420):
+#   TRT: [{tsval: Gabapentin, code: 6CW7F3G59X}]
+#   INDIC: [{tsval: Tonic-Clonic Epilepsy (Disorder), code: "352818000", version: "2011-03"}]
+dm_path: null            # not implemented yet
