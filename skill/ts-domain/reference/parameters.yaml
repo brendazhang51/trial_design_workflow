@@ -8,9 +8,8 @@
   value_type: integer
   codelist: null
   dictionary: null
-  guidance: Actual enrolled-subject count from documented study data; include enrolled non-randomized
-    subjects where the CT definition applies. Never substitute planned enrollment or an assumed
-    registry count.
+  guidance: Actual number of subjects enrolled, from study_config.yaml actsub. Never copy
+    PLANSUB.
   default: null
   multiple: false
 - tsparmcd: ADAPT
@@ -24,9 +23,9 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Protocol's prospectively planned adaptation opportunity and hypotheses; include
-    Y or N, not only adaptive studies. An unplanned protocol amendment is not sufficient evidence
-    of adaptive design. Default N when the protocol is silent.
+  guidance: Y if the protocol prospectively plans adaptations (e.g. sample-size re-estimation,
+    arm dropping, adaptive randomization); otherwise N. A protocol amendment alone is not
+    adaptive design. Default N when the protocol is silent.
   default: N
   multiple: false
 - tsparmcd: ADDON
@@ -40,9 +39,9 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Protocol evidence that a study product is added to an existing regimen while products
-    remain discrete; include Y or N. Do not equate any concomitant medication with add-on
-    design. Default N when the protocol is silent.
+  guidance: Y if study treatment is added on top of an existing therapy that subjects keep
+    taking (e.g. 'added to metformin'); otherwise N. Ordinary allowed concomitant medication
+    is not add-on. If Y, also give CURTRT. Default N when the protocol is silent.
   default: N
   multiple: false
 - tsparmcd: AGEMAX
@@ -56,8 +55,8 @@
   value_type: duration
   codelist: null
   dictionary: null
-  guidance: Explicit protocol upper age limit and original unit. An affirmative no-upper-limit
-    statement requires separate null-flavor review; missing extraction cannot become PINF.
+  guidance: Upper age limit from inclusion criteria as ISO 8601 (e.g. P75Y). If eligibility
+    states no upper limit, or only a lower limit, give TSVALNF PINF (SDTMIG Assumption 10).
   default: null
   multiple: false
 - tsparmcd: AGEMIN
@@ -71,8 +70,8 @@
   value_type: duration
   codelist: null
   dictionary: null
-  guidance: Explicit protocol lower age limit and unit; preserve age precision and eligibility
-    exceptions rather than guessing a duration.
+  guidance: Lower age limit from inclusion criteria as ISO 8601, keeping the protocol unit
+    (P18Y, P6M).
   default: null
   multiple: false
 - tsparmcd: COMPTRT
@@ -86,9 +85,9 @@
   value_type: external
   codelist: null
   dictionary: UNII
-  guidance: Comparator named in the design, one row per comparator. An active comparator
-    is coded with its UNII. A placebo comparator is TSVAL PLACEBO with blank TSVALCD and
-    TSVCDREF (user decision D1, 2026-12-16).
+  guidance: 'Each comparator named in the design, one row each. Active comparator: substance
+    name, with its UNII from config or an exact lookup. Placebo: PLACEBO with no code (user
+    decision D1, 2026-12-16).'
   default: null
   multiple: true
 - tsparmcd: DCUTDESC
@@ -101,9 +100,8 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Documented purpose/description of each analysis data cutoff, linked to that actual
-    cutoff ID; distinguish primary, interim and other analysis cuts. FDA note: GRPID relates
-    DCUTDTC to DCUTDESC.'
+  guidance: 'Purpose of the data cutoff (e.g. PRIMARY ANALYSIS), from study_config.yaml. FDA:
+    TSGRPID relates DCUTDTC to DCUTDESC.'
   default: null
   multiple: true
 - tsparmcd: DCUTDTC
@@ -116,9 +114,8 @@
   value_type: date
   codelist: null
   dictionary: null
-  guidance: 'Documented analysis cutoff event used to determine included data. It is not automatically
-    study end or database lock and is not inferred from a protocol schedule. FDA note: GRPID
-    relates DCUTDTC to DCUTDESC.'
+  guidance: 'Data cutoff date for this submission, from study_config.yaml (ISO 8601). FDA:
+    TSGRPID relates DCUTDTC to DCUTDESC.'
   default: null
   multiple: true
 - tsparmcd: EXTTIND
@@ -132,8 +129,9 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Protocol description establishing whether this is an extension trial; a follow-up
-    visit alone is not an extension trial. Default N when the protocol is silent.
+  guidance: Y if this trial is an extension of an earlier trial (subjects roll over from a
+    parent study); otherwise N. A follow-up period is not an extension. Default N when the
+    protocol is silent.
   default: N
   multiple: false
 - tsparmcd: FCNTRY
@@ -146,9 +144,8 @@
   value_type: external
   codelist: null
   dictionary: ISO 3166-1 alpha-3
-  guidance: 'Planned facility-country list supported by documented IRB approval. A tentative
-    protocol country list alone does not establish the CT definition; country coding requires
-    an authorized reference. FDA note: Use as many rows as needed.'
+  guidance: Planned site countries from study_config.yaml fcntry, one row each; names or alpha-3
+    codes are accepted.
   default: null
   multiple: true
 - tsparmcd: HLTSUBJI
@@ -161,9 +158,8 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Eligibility permits persons without the studied or related conditions/symptoms.
-    Distinguish permission from actual healthy enrollment and from whether a preventive indication
-    exists.
+  guidance: Y if healthy subjects are enrolled (e.g. phase 1 healthy volunteers, vaccine prevention);
+    N if subjects must have the condition under study. If N, also give TDIGRP.
   default: null
   multiple: false
 - tsparmcd: LENGTH
@@ -177,9 +173,9 @@
   value_type: duration
   codelist: null
   dictionary: null
-  guidance: 'Planned observation length for one subject, not total calendar trial duration,
-    treatment duration, actual subject follow-up or registry date subtraction. Derived: sum
-    of planned periods per subject (screening + treatment + follow-up) as an ISO 8601 duration.'
+  guidance: Planned time for one subject from screening to end of follow-up, as ISO 8601 (e.g.
+    screening 2 weeks + treatment 68 weeks + follow-up 7 weeks = P77W). Not calendar duration
+    of the whole trial.
   default: null
   multiple: false
 - tsparmcd: NARMS
@@ -193,9 +189,8 @@
   value_type: integer
   codelist: null
   dictionary: null
-  guidance: 'Explicit planned intervention-group count or a complete reviewed arm specification.
-    Do not count screening rows, treatment periods or partial arm mentions as arms. Derived:
-    count of planned arms in the design section.'
+  guidance: Number of planned arms in the design (e.g. drug and placebo = 2). List the arms
+    in params.json arms; the script checks the count.
   default: null
   multiple: false
 - tsparmcd: NCOHORT
@@ -209,8 +204,8 @@
   value_type: integer
   codelist: null
   dictionary: null
-  guidance: Complete protocol-defined groups/cohorts for the study; distinguish cohorts from
-    treatment arms and do not count a partial extracted list.
+  guidance: Number of groups or cohorts; for a simple parallel design this equals the number
+    of arms. Use the protocol's cohorts if it defines them separately.
   default: null
   multiple: false
 - tsparmcd: OBJPRIM
@@ -224,9 +219,8 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Main protocol scientific questions. IG Assumption 14 requires objectives review
-    when primary designation is unclear; preserve that situation as a review exception rather
-    than arbitrarily assigning rank. FDA note: Use as many rows as needed.'
+  guidance: Primary objective text, one row per objective, as stated. If the protocol does
+    not mark which objectives are primary, give all as OBJPRIM (SDTMIG Assumption 14).
   default: null
   multiple: true
 - tsparmcd: OBJSEC
@@ -240,8 +234,7 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Protocol-designated supportive/ancillary scientific questions, not outcome measurement
-    names or endpoints mislabeled as objectives. FDA note: Use as many rows as needed.'
+  guidance: Secondary objectives, one row each, as stated. Do not use endpoint text.
   default: null
   multiple: true
 - tsparmcd: ONGOSIND
@@ -254,8 +247,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Documented current study-conduct status at the run's source cutoff; protocol intent
-    or a cached registry posting is not automatically actual study status.
+  guidance: Y if the study is still ongoing at the data cutoff, from study_config.yaml ongosind.
   default: null
   multiple: false
 - tsparmcd: OUTMSPRI
@@ -269,9 +261,8 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'All measures assessing primary objectives per IG Assumptions 15-16, retaining
-    objective association, time point and analysis method; no first-outcome-only shortcut.
-    FDA note: Use as many rows as needed.'
+  guidance: Primary endpoints, one row each, short text as stated (e.g. 'Change in body weight
+    from baseline to week 68').
   default: null
   multiple: true
 - tsparmcd: PDPSTIND
@@ -284,8 +275,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Documented pediatric postmarket regulatory study classification, not merely a
-    pediatric enrollment population.
+  guidance: Y if this is a pediatric postmarketing study, from study_config.yaml pdpstind.
   default: null
   multiple: false
 - tsparmcd: PDSTIND
@@ -298,9 +288,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: 'Explicit pediatric study population/design; mixed adult/pediatric eligibility
-    requires review and an identified age convention rather than a universal guessed threshold.
-    Derived: N when AGEMIN >= P18Y; otherwise read eligibility.'
+  guidance: 'Y if the study enrolls children. Derived: N when AGEMIN is P18Y or more.'
   default: null
   multiple: false
 - tsparmcd: PIPIND
@@ -313,8 +301,8 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Authorized pediatric investigation-plan records establishing study participation,
-    independently of pediatric eligibility.
+  guidance: Y if the study is part of an EU Paediatric Investigation Plan, from study_config.yaml
+    pipind.
   default: null
   multiple: false
 - tsparmcd: PLANSUB
@@ -328,8 +316,8 @@
   value_type: integer
   codelist: null
   dictionary: null
-  guidance: Protocol planned sample size for a clearly identified study population; preserve
-    cohort exceptions and distinguish screened, enrolled and randomized targets.
+  guidance: Planned number of subjects to enroll or randomize, from the synopsis or sample-size
+    section. If sections differ, use the synopsis and flag.
   default: null
   multiple: false
 - tsparmcd: RDIND
@@ -343,9 +331,8 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Qualified documented rare-disease classification with its governing definition/context;
-    do not infer rarity from a disease name or apply an uncited population threshold. Default
-    N when the protocol is silent.
+  guidance: Y only if the protocol says the condition is a rare or orphan disease; otherwise
+    N. Default N when the protocol is silent.
   default: N
   multiple: false
 - tsparmcd: REGID
@@ -359,9 +346,8 @@
   value_type: external
   codelist: null
   dictionary: registry
-  guidance: 'Identifiers actually assigned by named registries in authorized saved source
-    records per IG Assumption 18. Preserve registry reference and identifier, without treating
-    registry dates as SDTM dates or adding an adapter. FDA note: Use as many rows as needed.'
+  guidance: Registry identifiers on the title page or synopsis (NCT..., EudraCT, CTIS, jRCT),
+    one row each. For a non-NCT ID, set reference to the registry's DICTNAM name.
   default: null
   multiple: true
 - tsparmcd: SDTIGVER
@@ -374,10 +360,8 @@
   value_type: codelist
   codelist: C160924
   dictionary: null
-  guidance: 'SDTMIG version used for the study. FDA note: The value should be the exact term
-    listed in the FDA Data Standards Catalog in Column F. If multiple SDTM IG Versions are
-    used for a study the every version should be listed on each row. Default 3.4 (user decision
-    2026-12-16) unless config differs.'
+  guidance: 'SDTMIG version: 3.4 unless study_config.yaml sdtigver differs (user decision
+    2026-12-16). FDA asks for the FDA Data Standards Catalog term.'
   default: '3.4'
   multiple: false
 - tsparmcd: SDTMVER
@@ -390,10 +374,8 @@
   value_type: codelist
   codelist: C160923
   dictionary: null
-  guidance: 'SDTM model version used for the study. FDA note: The value should be the exact
-    term listed in the FDA Data Standards Catalog in Column E. If multiple SDTM Versions are
-    used for a study the every version should be listed on each row. Default 2.0 (user decision
-    2026-12-16) unless config differs.'
+  guidance: 'SDTM version: 2.0 unless study_config.yaml sdtmver differs (user decision 2026-12-16).
+    FDA asks for the FDA Data Standards Catalog term.'
   default: '2.0'
   multiple: false
 - tsparmcd: SENDTC
@@ -406,9 +388,8 @@
   value_type: date
   codelist: null
   dictionary: null
-  guidance: Date the final study data item was collected from the last participant, using
-    the protocol's applicable last-data definition. Not data cutoff, database lock, planned
-    completion or registry completion date by default.
+  guidance: Study end date (last subject's last data), from study_config.yaml sendtc. Never
+    use a planned or registry date.
   default: null
   multiple: false
 - tsparmcd: SEXPOP
@@ -421,9 +402,8 @@
   value_type: codelist
   codelist: C66732
   dictionary: null
-  guidance: Protocol eligible subject sex population, not the observed distribution or an
-    inferred gender identity; mixed eligibility needs exact codelist mapping. Default BOTH
-    when the protocol is silent.
+  guidance: BOTH, F or M from eligibility. Default BOTH when eligibility does not restrict
+    sex.
   default: BOTH
   multiple: false
 - tsparmcd: SPONSOR
@@ -436,8 +416,8 @@
   value_type: external
   codelist: null
   dictionary: D-U-N-S NUMBER
-  guidance: Identified entity responsible for study initiation, management or financing. This
-    draft preserves the documented organization name uncoded; do not invent a D-U-N-S identifier.
+  guidance: Sponsor company named on the title page. Its D-U-N-S number comes from study_config.yaml
+    sponsor_duns.
   default: null
   multiple: true
 - tsparmcd: SSTDTC
@@ -450,9 +430,8 @@
   value_type: date
   codelist: null
   dictionary: null
-  guidance: Earliest informed-consent date among enrolled subjects, excluding screen failures;
-    for studies without informed consent, use the applicable treatment date per the CT definition.
-    Preserve source eligibility and precision; never automatically map registry start date.
+  guidance: Earliest informed-consent date of any enrolled subject, from study_config.yaml
+    sstdtc (sdTCG section 4.1.1.3).
   default: null
   multiple: false
 - tsparmcd: STOPRULE
@@ -466,9 +445,9 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Rules or conditions terminating the clinical trial, not individual-subject withdrawal
-    criteria or investigational-product discontinuation alone. FDA note: If no stopping rule,
-    STOPRULE = ‘NONE’.'
+  guidance: Rules for stopping the whole trial (e.g. futility or safety interim analysis),
+    short text. NONE only if the protocol says there are no stopping rules. Subject withdrawal
+    criteria are not stopping rules.
   default: null
   multiple: true
 - tsparmcd: STYPE
@@ -482,8 +461,8 @@
   value_type: codelist
   codelist: C99077
   dictionary: null
-  guidance: Protocol nature of investigation, keeping the reviewed interventional/observational
-    classification distinct from a registry's acquisition metadata.
+  guidance: INTERVENTIONAL when subjects are assigned treatment by the protocol; OBSERVATIONAL
+    otherwise.
   default: null
   multiple: false
 - tsparmcd: TBLIND
@@ -497,9 +476,9 @@
   value_type: codelist
   codelist: C66735
   dictionary: null
-  guidance: Protocol awareness of subjects/personnel regarding interventions or assessments,
-    including open label. Mixed parts or roles require review rather than selecting the strongest
-    blinding keyword.
+  guidance: 'Masking of subjects and investigators for the main treatment period: DOUBLE BLIND,
+    SINGLE BLIND, OPEN LABEL, ... (''double-masked'' = DOUBLE BLIND). An open-label extension
+    does not change it. If parts differ, use the main part and flag.'
   default: null
   multiple: false
 - tsparmcd: TCNTRL
@@ -513,9 +492,8 @@
   value_type: codelist
   codelist: C66785
   dictionary: null
-  guidance: Protocol comparator/control design, preserving multiple control types and using
-    only verified codelist terms; no-control status is not inferred from a missing comparator
-    extraction.
+  guidance: 'Control type(s): PLACEBO, ACTIVE, DOSE RESPONSE, NONE, ... One row per control
+    type.'
   default: null
   multiple: true
 - tsparmcd: THERAREA
@@ -529,8 +507,8 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: Study-owner documented therapeutic-area categorization. Preserve its name as an
-    uncoded project review proposal; no AI-inferred specialty or guessed ontology code.
+  guidance: Therapeutic area as stated in the protocol, or the medical specialty of the indication
+    (e.g. Obesity, Oncology). Free text; no code.
   default: null
   multiple: true
 - tsparmcd: TITLE
@@ -544,8 +522,7 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Sponsor-defined study title from the identified protocol version; preserve text
-    and report conflicting titles or source versions. FDA note: Use as many rows as needed.'
+  guidance: Full protocol title from the title page, as written.
   default: null
   multiple: true
 - tsparmcd: TPHASE
@@ -559,9 +536,8 @@
   value_type: codelist
   codelist: C66737
   dictionary: null
-  guidance: Protocol development phase with exact pinned response mapping; mixed phases need
-    an authorized term. NOT APPLICABLE requires affirmative evidence and is never supplied
-    merely because phase was not found.
+  guidance: Phase from the title page or synopsis as the CT term (Phase 3 = PHASE III TRIAL).
+    NOT APPLICABLE only if the protocol says so.
   default: null
   multiple: false
 - tsparmcd: TTYPE
@@ -575,9 +551,8 @@
   value_type: codelist
   codelist: C66739
   dictionary: null
-  guidance: 'Nature of the interventional investigation, allowing multiple documented purposes
-    such as safety and efficacy per IG Assumption 12; do not force a single type. FDA note:
-    Use as many rows as needed.'
+  guidance: Purpose of the trial, one row per type stated (EFFICACY, SAFETY, PHARMACOKINETIC,
+    ...), usually read from the objectives.
   default: null
   multiple: true
 - tsparmcd: CRMDUR
@@ -590,8 +565,8 @@
   value_type: duration
   codelist: null
   dictionary: null
-  guidance: 'Protocol minimum interval required to confirm response; not an observed response
-    duration and not a follow-up period. FDA note: If applicable.'
+  guidance: Minimum duration to confirm a response (e.g. RECIST confirmation at least 4 weeks
+    later), ISO 8601. Only when the protocol defines it.
   default: null
   multiple: false
 - tsparmcd: CTAUG
@@ -604,10 +579,8 @@
   value_type: codelist
   codelist: C160925
   dictionary: null
-  guidance: 'Study implementation manifest documenting each CDISC TAUG and version actually
-    used; do not substitute a suggested future guide. FDA note: If applicable. the value should
-    be the exact listing as in section 5.2 of the Technical Conformance Guide. Use as many
-    rows as needed.'
+  guidance: CDISC Therapeutic Area User Guide(s) used, from study_config.yaml ctaug, as the
+    exact CT term.
   default: null
   multiple: true
 - tsparmcd: CURTRT
@@ -621,9 +594,8 @@
   value_type: external
   codelist: null
   dictionary: UNII
-  guidance: 'Protocol-specified background standard-of-care medication, not all concomitant
-    medications and not inferred solely from ADDON. External coded values require a selected
-    authorized dictionary. FDA note: Where ADDON = ‘Y’. Use as many rows as needed.'
+  guidance: Background therapy subjects continue during the study (when ADDON = Y), one row
+    per substance, with UNII from config or an exact lookup.
   default: null
   multiple: true
 - tsparmcd: EGBLIND
@@ -637,9 +609,8 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: 'ECG core-lab reading charter and execution records establishing actual assessor
-    blinding to identity, time and treatment; protocol intended blinding alone is not actual
-    execution. FDA note: For QTc evaluation per ICH E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only (ICH E14): Y if ECG readers are blinded to treatment and time
+    point.'
   default: null
   multiple: false
 - tsparmcd: EGCTMON
@@ -653,9 +624,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: 'ECG acquisition/processing documentation establishing whether 10-second ECGs
-    were extracted from continuous recordings; do not infer from equipment brand. FDA note:
-    For QTc evaluation per ICH E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only: Y if ECGs are extracted from continuous (Holter) recordings.'
   default: null
   multiple: false
 - tsparmcd: EGLEADPR
@@ -669,9 +638,8 @@
   value_type: external
   codelist: null
   dictionary: unselected
-  guidance: 'Protocol or referenced ECG charter''s planned primary lead for interval measurement;
-    lead terminology/reference remains explicitly unselected until source review. FDA note:
-    For QTc evaluation per ICH E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only: planned primary ECG lead (e.g. Lead II). No response terminology
+    is pinned, so the row is flagged.'
   default: null
   multiple: false
 - tsparmcd: EGLEADSM
@@ -685,9 +653,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: 'ECG reading records establishing whether the same lead was actually used for
-    all interval measurements; not simply the planned primary lead. FDA note: For QTc evaluation
-    per ICH E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only: Y if the same lead is used for all interval measurements.'
   default: null
   multiple: false
 - tsparmcd: EGRDMETH
@@ -701,9 +667,8 @@
   value_type: external
   codelist: null
   dictionary: unselected
-  guidance: 'ECG vendor/core-lab documentation of the degree of automation used in reading.
-    Do not equate an algorithm''s availability with its actual use; terminology remains manual.
-    FDA note: For QTc evaluation per ICH E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only: ECG reading method (manual, semi-automated, automated). No
+    response terminology is pinned, so the row is flagged.'
   default: null
   multiple: false
 - tsparmcd: EGREPLBL
@@ -717,9 +682,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: 'ECG acquisition records establishing replicate ECGs at baseline time points;
-    protocol planned triplicates are not proof they were collected. FDA note: For QTc evaluation
-    per ICH E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only: Y if replicate ECGs are planned at baseline.'
   default: null
   multiple: false
 - tsparmcd: EGREPLTR
@@ -733,9 +696,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: 'ECG acquisition records establishing replicates at on-treatment time points,
-    independently from baseline replicate collection. FDA note: For QTc evaluation per ICH
-    E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only: Y if replicate ECGs are planned on treatment.'
   default: null
   multiple: false
 - tsparmcd: EGTWVALG
@@ -749,9 +710,7 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Actual ECG reading algorithm used to identify T-wave end, including documented
-    version if supplied; do not invent an algorithm from device or vendor identity. FDA note:
-    For QTc evaluation per ICH E14 or ICH E14/S7B Q&As'
+  guidance: 'QTc studies only: algorithm used to find the end of the T wave, as stated.'
   default: null
   multiple: false
 - tsparmcd: FDATCHSP
@@ -764,10 +723,8 @@
   value_type: codelist
   codelist: C160926
   dictionary: null
-  guidance: 'Documented technical specification actually used by the implementation. Supplied
-    CNEW response rows remain unresolved, not invented codes. FDA note: If applicable. the
-    value should be the exact listing as in the appendix of the Technical Conformance Guide.
-    Use as many rows as needed.'
+  guidance: FDA technical specification(s) the data follow, from study_config.yaml fdatchsp,
+    as the exact CT term.
   default: null
   multiple: true
 - tsparmcd: INDIC
@@ -781,9 +738,9 @@
   value_type: external
   codelist: null
   dictionary: SNOMED
-  guidance: 'Protocol condition the trial intends to investigate/address, including preventive
-    indications. Retain narrative; any coded terminology is separately authorized. Healthy-subject
-    status alone never supplies NA. FDA note: For a healthy volunteer study, TSVALNF = ''NA''.'
+  guidance: 'Condition the treatment is intended to treat or prevent, one row each, with SNOMED
+    CT code from config or an exact lookup. Healthy-volunteer study with no indication: TSVALNF
+    NA (SDTMIG Assumption 17).'
   default: null
   multiple: true
 - tsparmcd: INTMODEL
@@ -797,9 +754,7 @@
   value_type: codelist
   codelist: C99076
   dictionary: null
-  guidance: 'Protocol strategy for assigning interventions, including multi-part designs;
-    ambiguous mixed models require review instead of selecting the first recognized keyword.
-    FDA note: Where STYPE = ‘INTERVENTIONAL’.'
+  guidance: PARALLEL, CROSS-OVER, FACTORIAL, SINGLE GROUP or SEQUENTIAL, from the design section.
   default: null
   multiple: false
 - tsparmcd: INTTYPE
@@ -813,9 +768,7 @@
   value_type: codelist
   codelist: C99078
   dictionary: null
-  guidance: 'Kind of each investigated product/procedure from protocol evidence. The supplied
-    OTHER association fails exact CT verification and must not be guessed or mapped to PROCEDURE.
-    FDA note: Where STYPE = ‘INTERVENTIONAL’.'
+  guidance: Type of each intervention (DRUG, BIOLOGIC, DEVICE, ...), one row per type.
   default: null
   multiple: true
 - tsparmcd: OUTMSEXP
@@ -829,9 +782,7 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Prespecified exploratory outcome measures linked to exploratory objectives, excluding
-    post-hoc measures; do not collapse distinct times or methods. FDA note: If applicable.
-    Use as many rows as needed.'
+  guidance: Exploratory endpoints, one row each, when the protocol lists them.
   default: null
   multiple: true
 - tsparmcd: OUTMSSEC
@@ -845,9 +796,7 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Prespecified secondary outcome measures linked to secondary objectives, including
-    multiple measures and the same measure reused at different times or analyses. FDA note:
-    Use as many rows as needed.'
+  guidance: Secondary endpoints, one row each. Long lists stay complete; do not summarize.
   default: null
   multiple: true
 - tsparmcd: PCLAS
@@ -860,9 +809,8 @@
   value_type: external
   codelist: null
   dictionary: MED-RT
-  guidance: 'Authorized product classification source and version matching the actual investigational
-    product; no invented pharmacologic class, MED-RT code or dictionary version. FDA note:
-    If STYPE = ‘INTERVENTIONAL’ and where applicable for INTTYPE.'
+  guidance: Established pharmacologic class of each investigational product, with its MED-RT
+    code from config or an exact lookup (sdTCG section 6.1.7). Leave out if no class is established.
   default: null
   multiple: true
 - tsparmcd: RANDQT
@@ -876,11 +824,8 @@
   value_type: decimal
   codelist: null
   dictionary: null
-  guidance: 'Planned subjects exposed to investigational therapy independent of dose or other
-    factors divided by total planned subjects, in the same population. Do not use one divided
-    by the number of arms. FDA note: Where ‘1’ denotes all subjects randomized to the investigational
-    treatment. Derived: share of subjects randomized to investigational treatment from the
-    allocation ratio (1 = all subjects).'
+  guidance: Share of subjects randomized to investigational treatment, as a decimal (1:1 drug:placebo
+    = 0.5; 2:1 = 0.67; all on drug = 1).
   default: null
   multiple: false
 - tsparmcd: RLPSCRIT
@@ -893,8 +838,7 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Protocol-adopted standard for determining disease relapse, including any referenced
-    instrument/version and thresholds. FDA note: If applicable.'
+  guidance: Relapse criteria as defined in the protocol, short text. Only when defined.
   default: null
   multiple: true
 - tsparmcd: SDMDUR
@@ -907,8 +851,7 @@
   value_type: duration
   codelist: null
   dictionary: null
-  guidance: 'Protocol minimum interval needed to meet stable-disease definition, distinct
-    from observed disease control duration or scheduled visit spacing. FDA note: If applicable.'
+  guidance: Minimum duration to qualify as stable disease, ISO 8601. Only when defined.
   default: null
   multiple: false
 - tsparmcd: SPREFID
@@ -921,8 +864,8 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Sponsor''s actual study reference identifier; it can differ from STUDYID and
-    must not be filled by copying STUDYID without evidence. FDA note: If applicable.'
+  guidance: Sponsor study reference ID, from study_config.yaml sprefid, only when it differs
+    from STUDYID.
   default: null
   multiple: false
 - tsparmcd: STRATFCT
@@ -936,9 +879,8 @@
   value_type: text
   codelist: null
   dictionary: null
-  guidance: 'Protocol factors explicitly used in randomization to balance arms; prognostic
-    covariates mentioned only for analysis are not automatically stratification factors. FDA
-    note: If applicable. Use as many rows as needed.'
+  guidance: Each randomization stratification factor, one row each (e.g. REGION). Covariates
+    used only in analysis are not stratification factors.
   default: null
   multiple: true
 - tsparmcd: TDIGRP
@@ -951,9 +893,8 @@
   value_type: external
   codelist: null
   dictionary: SNOMED
-  guidance: 'Documented grouping of enrolled individuals by shared procedure, disease or absence
-    thereof, distinct from the condition the intervention intends to address; external coding
-    requires an authorized reference. FDA note: Where HLTSUBJI = ‘N’.'
+  guidance: Diagnosis subjects must have (when HLTSUBJI = N), with SNOMED CT code from config
+    or an exact lookup.
   default: null
   multiple: true
 - tsparmcd: TRT
@@ -967,9 +908,8 @@
   value_type: external
   codelist: null
   dictionary: UNII
-  guidance: 'Protocol-defined investigational drug, device, therapy, procedure or process,
-    not restricted to drug studies. Retain names; external coding is separately authorized
-    and is not automatically UNII. FDA note: If STYPE = ‘INTERVENTIONAL’.'
+  guidance: Each investigational product, one row per active moiety, with UNII from config
+    or an exact lookup (sdTCG section 6.1.5).
   default: null
   multiple: true
 - tsparmcd: DOSE
@@ -982,8 +922,8 @@
   value_type: decimal
   codelist: null
   dictionary: null
-  guidance: Protocol planned quantity per single administration for the exact intervention/regimen/dose
-    level, with explicit unit; never substitute total daily or cumulative dose.
+  guidance: Planned dose per administration as a number (e.g. 2.4), one row per dose level;
+    tie to DOSFRQ/DOSU with tsgrpid when several regimens exist.
   default: null
   multiple: true
 - tsparmcd: DOSFRQ
@@ -996,9 +936,7 @@
   value_type: codelist
   codelist: C71113
   dictionary: null
-  guidance: Protocol number of administrations per interval, retaining interval and any as-needed
-    rules. Frequency coding needs an explicit terminology contract; do not confuse frequency
-    with dose amount.
+  guidance: Dosing frequency as the CT term (QD, BID, Q24H, EVERY WEEK, ...).
   default: null
   multiple: true
 - tsparmcd: DOSU
@@ -1011,8 +949,7 @@
   value_type: codelist
   codelist: C71620
   dictionary: null
-  guidance: Explicit dose unit paired with dose amount and the same regimen. Unit-code/reference
-    selection is manual until authorized; no mass/volume conversion without a versioned rule.
+  guidance: Dose unit as the CT term (mg, ug, mL, ...).
   default: null
   multiple: true
 - tsparmcd: RANDOM
@@ -1026,8 +963,7 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Explicit protocol assignment by chance versus non-randomized assignment; both
-    Y and N are meaningful values, so N does not exclude RANDOM.
+  guidance: Y if subjects are randomized; otherwise N.
   default: null
   multiple: false
 - tsparmcd: ROUTE
@@ -1040,8 +976,7 @@
   value_type: codelist
   codelist: C66729
   dictionary: null
-  guidance: Documented route for the matching intervention/regimen. Route codes/reference
-    need explicit source selection; do not infer route from dosage form.
+  guidance: Route of administration as the CT term (ORAL, SUBCUTANEOUS, INTRAVENOUS, ...).
   default: null
   multiple: true
 - tsparmcd: TINDTP
@@ -1055,7 +990,6 @@
   value_type: codelist
   codelist: C66736
   dictionary: null
-  guidance: Planned purpose of therapy/device/agent, such as prevention or treatment, from
-    protocol objectives; do not equate indication, phase or actual outcome with intent.
+  guidance: 'Intent of the trial: TREATMENT, PREVENTION, DIAGNOSIS, ... from the objectives.'
   default: null
   multiple: true

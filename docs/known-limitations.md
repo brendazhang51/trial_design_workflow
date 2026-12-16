@@ -39,6 +39,7 @@ the frozen Step 0–4 package. Skill-specific status:
 | Dictionary routing (plan §6) | Resolved with SDTMIG v3.4 / sdTCG v6.3 page citations in `skill/ts-domain/reference/dictionaries.md`; placebo COMPTRT is `PLACEBO` with blank codes (user decision D1) | — |
 | Country list | Debian iso-codes v4.20.1 (ISO 3166-1, 249 entries); a country not in it fails validation | Refresh when ISO 3166-1 changes |
 | TS build (S3) | `build_ts.py` codes, splits, orders and checks rows; output is byte-stable; see `skill/ts-domain/reference/build.md` | DM-based SSTDTC/ACTSUB derivation (`dm_path`) is not implemented |
+| End-to-end run (S4) | Study A (NCT04074161, public ClinicalTrials.gov protocol) on 2026-12-16 with only STUDYID in config: 75 rows, Tier 1 coverage 26/38, 14 flags (9 missing config values; TBLIND mixed blinding; STOPRULE NONE to confirm; INDIC/TDIGRP SNOMED and SPONSOR D-U-N-S codes). Output stays under ignored `outputs/` | Accuracy against a hand-made reference TS is S5 |
 | XPT | Project-written SAS V5 writer, checked by reading back with pandas | No Pinnacle 21 or SAS validation |
 | Null flavours | Only AGEMAX `PINF` and healthy-volunteer INDIC `NA`, from SDTMIG Assumptions 10 and 17 | Other null flavours need a cited rule first |
 | FDA Data Standards Catalog | Optional (user decision 2026-12-16); SDTMVER/SDTIGVER use the user's 2.0/3.4, which are CT submission values | Only if exact catalog terms must be confirmed |
