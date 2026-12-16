@@ -1,0 +1,39 @@
+{
+  "ct": {
+    "release": "2026-09-25",
+    "source_filename": "SDTM_CT_2026-09-25.xlsx",
+    "source_sha256": "e618da4b0d22ea270d7c948a3f1be1c19ed6d43d95eb6c114db1356aa896ef33",
+    "file": "ct/sdtm-ct-2026-09-25.csv",
+    "sha256": "33498f446bab46aae33d36878ab4243673820161a9b17b9f98db1d904bdefa99",
+    "codelists": [
+      "C160923",
+      "C160924",
+      "C160925",
+      "C160926",
+      "C66729",
+      "C66732",
+      "C66735",
+      "C66736",
+      "C66737",
+      "C66738",
+      "C66739",
+      "C66742",
+      "C66785",
+      "C66788",
+      "C67152",
+      "C71113",
+      "C71620",
+      "C99076",
+      "C99077",
+      "C99078"
+    ]
+  },
+  "countries": {
+    "title": "UN Statistics Division, Countries or areas and their codes (ISO 3166-1 alpha-3), workbook created 2008-02-01",
+    "source_filename": "country_code_web.xls",
+    "source_sha256": "687f832116b023008aa27c576f1a128f88e7a0452cc6539d68096a9fae34f766",
+    "file": "iso3166-alpha3.csv",
+    "sha256": "3126fce8b28ffd75a3befd2db31e767a61648194cfc6b9d326b48b8e388cdd97",
+    "count": 236
+  }
+}

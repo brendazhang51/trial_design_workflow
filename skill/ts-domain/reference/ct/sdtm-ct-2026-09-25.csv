@@ -1,0 +1,1674 @@
+codelist,codelist_name,extensible,code,submission_value,synonyms,preferred_term
+C160923,SDTM Version Response,Yes,C161425,1.1,SDTM Version 1.1,CDISC SDTM Model Version 1.1
+C160923,SDTM Version Response,Yes,C161426,1.2,SDTM Version 1.2,CDISC SDTM Model Version 1.2
+C160923,SDTM Version Response,Yes,C161427,1.3,SDTM Version 1.3,CDISC SDTM Model Version 1.3
+C160923,SDTM Version Response,Yes,C161428,1.4,SDTM Version 1.4,CDISC SDTM Model Version 1.4
+C160923,SDTM Version Response,Yes,C161429,1.5,SDTM Version 1.5,CDISC SDTM Model Version 1.5
+C160923,SDTM Version Response,Yes,C161430,1.6,SDTM Version 1.6,CDISC SDTM Model Version 1.6
+C160923,SDTM Version Response,Yes,C161431,1.7,SDTM Version 1.7,CDISC SDTM Model Version 1.7
+C160923,SDTM Version Response,Yes,C189639,2.0,SDTM Version 2.0,CDISC SDTM Model Version 2.0
+C160924,SDTMIG Version Response,Yes,C161432,3.1.1,SDTMIG Version 3.1.1,CDISC SDTM Implementation Guide Version 3.1.1
+C160924,SDTMIG Version Response,Yes,C161433,3.1.2,SDTMIG Version 3.1.2,CDISC SDTM Implementation Guide Version 3.1.2
+C160924,SDTMIG Version Response,Yes,C161435,3.1.3,SDTMIG Version 3.1.3,CDISC SDTM Implementation Guide Version 3.1.3
+C160924,SDTMIG Version Response,Yes,C161436,3.2,SDTMIG Version 3.2,CDISC SDTM Implementation Guide Version 3.2
+C160924,SDTMIG Version Response,Yes,C161437,3.3,SDTMIG Version 3.3,CDISC SDTM Implementation Guide Version 3.3
+C160924,SDTMIG Version Response,Yes,C189638,3.4,SDTMIG Version 3.4,CDISC SDTM Implementation Guide Version 3.4
+C160924,SDTMIG Version Response,Yes,C161434,Version 3.1.2 Amendment 1,SDTMIG Version 3.1.2 Amendment 1,CDISC SDTM Implementation Guide Version 3.1.2 Amendment 1
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177935,Acute Kidney Injury Therapeutic Area User Guide v1.0,,CDISC Acute Kidney Injury Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161458,Alzheimer's Therapeutic Area User Guide v1.0,,CDISC Alzheimer's Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161459,Alzheimer's Therapeutic Area User Guide v2.0,,CDISC Alzheimer's Therapeutic Area User Guide Version 2.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161460,Asthma Therapeutic Area User Guide v1.0,,CDISC Asthma Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161461,Breast Cancer Therapeutic Area User Guide v1.0,,CDISC Breast Cancer Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177936,CDAD Therapeutic Area User Guide v1.0,Clostridium difficile-associated Diarrhea Therapeutic Area User Guide v1.0,CDISC CDAD Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161464,COPD Therapeutic Area User Guide v1.0,,CDISC COPD Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161462,Cardiovascular Studies Therapeutic Area User Guide v1.0,,CDISC Cardiovascular Studies Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161438,Chronic Hepatitis C Therapeutic Area User Guide v1.0,,CDISC Chronic Hepatitis C Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161463,Colorectal Cancer Therapeutic Area User Guide v1.0,,CDISC Colorectal Cancer Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177937,Crohn's Disease Therapeutic Area User Guide v1.0,,CDISC Crohn's Disease Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177938,Diabetes - Type 1 Therapeutic Area User Guide v1.0 - Pediatrics and Devices Modules,,CDISC Type 1 Diabetes Therapeutic Area User Guide v1.0 - Pediatrics and Devices Modules
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161313,Diabetes Therapeutic Area User Guide v1.0 - Supplement for ADaM,,CDISC Diabetes Therapeutic Area User Guide Version 1.0 - Supplement for ADaM
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161439,Diabetic Kidney Disease Therapeutic Area User Guide v1.0,,CDISC Diabetic Kidney Disease Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161440,Duchenne Muscular Dystrophy Therapeutic Area User Guide v1.0,,CDISC Duchenne Muscular Dystrophy Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161441,Dyslipidemia Therapeutic Area User Guide v1.0,,CDISC Dyslipidemia Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161442,Ebola Therapeutic Area User Guide v1.0,,CDISC Ebola Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161465,HIV Therapeutic Area User Guide v1.0,,CDISC HIV Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177939,Heart Failure Therapeutic Area User Guide v1.0,,CDISC Heart Failure Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161466,Huntington's Disease Therapeutic Area User Guide v1.0,,CDISC Huntington's Disease Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161444,Influenza Therapeutic Area User Guide v1.0,,CDISC Influenza Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161443,Influenza Therapeutic Area User Guide v1.1,,CDISC Influenza Therapeutic Area User Guide Version 1.1
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177944,Interim User Guide for COVID-19 v1.0,,CDISC Interim User Guide for COVID-19 v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161445,Kidney Transplant Therapeutic Area User Guide v1.0,,CDISC Kidney Transplant Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177940,Lung Cancer Therapeutic Area User Guide v1.0,,CDISC Lung Cancer Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161446,Major Depressive Disorder Therapeutic Area User Guide v1.0,,CDISC Major Depressive Disorder Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161447,Malaria Therapeutic Area User Guide v1.0,,CDISC Malaria Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161467,Multiple Sclerosis Therapeutic Area User Guide v1.0,,CDISC Multiple Sclerosis Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177941,Nutrition Therapeutic Area User Guide v1.0,,CDISC Nutrition Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161468,Pain Therapeutic Area User Guide v1.0,,CDISC Pain Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161469,Pain Therapeutic Area User Guide v1.1,,CDISC Pain Therapeutic Area User Guide Version 1.1
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161470,Parkinson's Disease Therapeutic Area User Guide v1.0,,CDISC Parkinson's Disease Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161471,Polycystic Kidney Disease (PKD) Therapeutic Area User Guide v1.0,,CDISC Polycystic Kidney Disease (PKD) Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161472,Post Traumatic Stress Disorder Therapeutic Area User Guide v1.0,,CDISC Post Traumatic Stress Disorder Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161448,Prostate Cancer Therapeutic Area User Guide v1.0,,CDISC Prostate Cancer Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177942,Psoriasis Therapeutic Area User Guide v1.0,,CDISC Psoriasis Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161449,QT Studies Therapeutic Area User Guide v1.0,,CDISC QT Studies Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161450,Rheumatoid Arthritis Therapeutic Area User Guide v1.0,,CDISC Rheumatoid Arthritis Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161452,Schizophrenia Therapeutic Area User Guide v1.0,,CDISC Schizophrenia Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161451,Schizophrenia Therapeutic Area User Guide v1.1,,CDISC Schizophrenia Therapeutic Area User Guide Version 1.1
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C177943,Traditional Chinese Medicine - Coronary Artery Disease-Angina Therapeutic Area User Guide v1.0,,CDISC Traditional Chinese Medicine - Coronary Artery Disease-Angina Therapeutic Area User Guide v1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161453,Traumatic Brain Injury Therapeutic Area User Guide v1.0,,CDISC Traumatic Brain Injury Therapeutic Area User Guide Version 1.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161454,Tuberculosis Therapeutic Area User Guide v2.0,,CDISC Tuberculosis Therapeutic Area User Guide Version 2.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161455,Vaccines Therapeutic Area User Guide v1.1,,CDISC Vaccines Therapeutic Area User Guide Version 1.1
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161457,Virology Therapeutic Area User Guide v2.0,,CDISC Virology Therapeutic Area User Guide Version 2.0
+C160925,CDISC Therapeutic Area User Guide Response,Yes,C161456,Virology Therapeutic Area User Guide v2.1,,CDISC Virology Therapeutic Area User Guide Version 2.1
+C160926,FDA Technical Specification Response,Yes,C161475,Clinical Endpoint BE Studies v1.0,,US FDA Clinical Endpoint BE Studies v1.0
+C160926,FDA Technical Specification Response,Yes,C161473,HIV Technical Specifications Guidance v1.0,,US FDA HIV Technical Specifications Guidance v1.0
+C160926,FDA Technical Specification Response,Yes,C161476,Study Data Technical Conformance Guide v4.2.1,,US FDA Study Data Technical Conformance Guide v4.2.1
+C160926,FDA Technical Specification Response,Yes,C165874,Study Data Technical Conformance Guide v4.3,,FDA Study Data Technical Conformance Guide v4.3
+C160926,FDA Technical Specification Response,Yes,C170572,Study Data Technical Conformance Guide v4.4,,FDA Study Data Technical Conformance Guide v4.4
+C160926,FDA Technical Specification Response,Yes,C174287,Study Data Technical Conformance Guide v4.5,,Study Data Technical Conformance Guide v4.5
+C160926,FDA Technical Specification Response,Yes,C177946,Study Data Technical Conformance Guide v4.5.1,,Study Data Technical Conformance Guide v4.5.1
+C160926,FDA Technical Specification Response,Yes,C181322,Study Data Technical Conformance Guide v4.6,,Study Data Technical Conformance Guide v4.6
+C160926,FDA Technical Specification Response,Yes,C181323,Study Data Technical Conformance Guide v4.7,,Study Data Technical Conformance Guide v4.7
+C160926,FDA Technical Specification Response,Yes,C187752,Study Data Technical Conformance Guide v4.8,,Study Data Technical Conformance Guide v4.8
+C160926,FDA Technical Specification Response,Yes,C209546,Study Data Technical Conformance Guide v4.9,,Study Data Technical Conformance Guide v4.9
+C160926,FDA Technical Specification Response,Yes,C209547,Study Data Technical Conformance Guide v5.0,,Study Data Technical Conformance Guide v5.0
+C160926,FDA Technical Specification Response,Yes,C209548,Study Data Technical Conformance Guide v5.1,,Study Data Technical Conformance Guide v5.1
+C160926,FDA Technical Specification Response,Yes,C209549,Study Data Technical Conformance Guide v5.2,,Study Data Technical Conformance Guide v5.2
+C160926,FDA Technical Specification Response,Yes,C209550,Study Data Technical Conformance Guide v5.3,,Study Data Technical Conformance Guide v5.3
+C160926,FDA Technical Specification Response,Yes,C209551,Study Data Technical Conformance Guide v5.4,,Study Data Technical Conformance Guide v5.4
+C160926,FDA Technical Specification Response,Yes,C209552,Study Data Technical Conformance Guide v5.5,,Study Data Technical Conformance Guide v5.5
+C160926,FDA Technical Specification Response,Yes,C209553,Study Data Technical Conformance Guide v5.6,,Study Data Technical Conformance Guide v5.6
+C160926,FDA Technical Specification Response,Yes,C209554,Study Data Technical Conformance Guide v5.7,,Study Data Technical Conformance Guide v5.7
+C160926,FDA Technical Specification Response,Yes,C225588,Study Data Technical Conformance Guide v5.8,,FDA Study Data Technical Conformance Guide v5.8
+C160926,FDA Technical Specification Response,Yes,C225589,Study Data Technical Conformance Guide v5.9,,FDA Study Data Technical Conformance Guide v5.9
+C160926,FDA Technical Specification Response,Yes,C225590,Study Data Technical Conformance Guide v6.0,,FDA Study Data Technical Conformance Guide v6.0
+C160926,FDA Technical Specification Response,Yes,C161474,Vaccines Technical Specification Guidance v1.0,,US FDA Vaccines Technical Specification Guidance v1.0
+C160926,FDA Technical Specification Response,Yes,C228252,Vaccines Technical Specification Guidance v2.0,,Vaccines Technical Specification Guidance v2.0
+C160926,FDA Technical Specification Response,Yes,C228251,Vaccines Technical Specification Guidance v2.1,,Vaccines Technical Specification Guidance v2.1
+C66729,Route of Administration Response,Yes,C38192,AURICULAR (OTIC),,Auricular Route of Administration
+C66729,Route of Administration Response,Yes,C38193,BUCCAL,,Buccal Route of Administration
+C66729,Route of Administration Response,Yes,C38194,CONJUNCTIVAL,,Conjunctival Route of Administration
+C66729,Route of Administration Response,Yes,C38675,CUTANEOUS,,Cutaneous Route of Administration
+C66729,Route of Administration Response,Yes,C38197,DENTAL,,Dental Route of Administration
+C66729,Route of Administration Response,Yes,C78373,DIETARY,,Dietary Route of Administration
+C66729,Route of Administration Response,Yes,C38633,ELECTRO-OSMOSIS,,Electro-osmosis Route of Administration
+C66729,Route of Administration Response,Yes,C38205,ENDOCERVICAL,Intracervical Route of Administration,Endocervical Route of Administration
+C66729,Route of Administration Response,Yes,C38206,ENDOSINUSIAL,,Endosinusial Route of Administration
+C66729,Route of Administration Response,Yes,C38208,ENDOTRACHEAL,Intratracheal Route of Administration,Endotracheal Route of Administration
+C66729,Route of Administration Response,Yes,C38209,ENTERAL,,Enteral Route of Administration
+C66729,Route of Administration Response,Yes,C38210,EPIDURAL,,Epidural Route of Administration
+C66729,Route of Administration Response,Yes,C38211,EXTRA-AMNIOTIC,,Extraamniotic Route of Administration
+C66729,Route of Administration Response,Yes,C38212,EXTRACORPOREAL,,Extracorporeal Circulation Route of Administration
+C66729,Route of Administration Response,Yes,C202447,GASTROJEJUNAL,,Gastrojejunal Route of Administration
+C66729,Route of Administration Response,Yes,C38200,HEMODIALYSIS,,Administration via Hemodialysis
+C66729,Route of Administration Response,Yes,C85516,IMMERSION,Submersion Route of Administration,Immersion Route of Exposure
+C66729,Route of Administration Response,Yes,C38215,INFILTRATION,,Infiltration Route of Administration
+C66729,Route of Administration Response,Yes,C38219,INTERSTITIAL,,Interstitial Route of Administration
+C66729,Route of Administration Response,Yes,C38220,INTRA-ABDOMINAL,,Intraabdominal Route of Administration
+C66729,Route of Administration Response,Yes,C38221,INTRA-AMNIOTIC,,Intraamniotic Route of Administration
+C66729,Route of Administration Response,Yes,C38222,INTRA-ARTERIAL,,Intraarterial Route of Administration
+C66729,Route of Administration Response,Yes,C38223,INTRA-ARTICULAR,,Intraarticular Route of Administration
+C66729,Route of Administration Response,Yes,C38224,INTRABILIARY,,Intrabiliary Route of Administration
+C66729,Route of Administration Response,Yes,C38225,INTRABRONCHIAL,,Intrabronchial Route of Administration
+C66729,Route of Administration Response,Yes,C38226,INTRABURSAL,,Intrabursal Route of Administration
+C66729,Route of Administration Response,Yes,C64984,INTRACAMERAL,,Intracameral Route of Administration
+C66729,Route of Administration Response,Yes,C38227,INTRACARDIAC,,Intracardiac Route of Administration
+C66729,Route of Administration Response,Yes,C38228,INTRACARTILAGINOUS,,Intracartilaginous Route of Administration
+C66729,Route of Administration Response,Yes,C38229,INTRACAUDAL,,Intracaudal Route of Administration
+C66729,Route of Administration Response,Yes,C38230,INTRACAVERNOUS,,Intracavernous Route of Administration
+C66729,Route of Administration Response,Yes,C38231,INTRACAVITARY,,Intracavitary Route of Administration
+C66729,Route of Administration Response,Yes,C38232,INTRACEREBRAL,,Intracerebral Route of Administration
+C66729,Route of Administration Response,Yes,C38233,INTRACISTERNAL,,Intracisternal Route of Administration
+C66729,Route of Administration Response,Yes,C184707,INTRACOCHLEAR,,Intracochlear Route of Administration
+C66729,Route of Administration Response,Yes,C38234,INTRACORNEAL,,Intracorneal Route of Administration
+C66729,Route of Administration Response,Yes,C38217,"INTRACORONAL, DENTAL",,Intracoronal Dental Route of Administration
+C66729,Route of Administration Response,Yes,C38218,INTRACORONARY,,Intracoronary Route of Administration
+C66729,Route of Administration Response,Yes,C38235,INTRACORPORUS CAVERNOSUM,,Intracorpus Cavernosum Route of Administration
+C66729,Route of Administration Response,Yes,C38238,INTRADERMAL,,Intradermal Route of Administration
+C66729,Route of Administration Response,Yes,C38239,INTRADISCAL,,Intradiscal Route of Administration
+C66729,Route of Administration Response,Yes,C38240,INTRADUCTAL,,Intraductal Route of Administration
+C66729,Route of Administration Response,Yes,C38241,INTRADUODENAL,,Intraduodenal Route of Administration
+C66729,Route of Administration Response,Yes,C38242,INTRADURAL,,Intradural Route of Administration
+C66729,Route of Administration Response,Yes,C38243,INTRAEPIDERMAL,,Intraepidermal Route of Administration
+C66729,Route of Administration Response,Yes,C38245,INTRAESOPHAGEAL,,Intraesophageal Route of Administration
+C66729,Route of Administration Response,Yes,C38246,INTRAGASTRIC,,Intragastric Route of Administration
+C66729,Route of Administration Response,Yes,C38247,INTRAGINGIVAL,,Intragingival Route of Administration
+C66729,Route of Administration Response,Yes,C38248,INTRAHEPATIC,,Intrahepatic Route of Administration
+C66729,Route of Administration Response,Yes,C38249,INTRAILEAL,,Intraileal Route of Administration
+C66729,Route of Administration Response,Yes,C102399,INTRAJEJUNAL,,Intrajejunal Route of Administration
+C66729,Route of Administration Response,Yes,C38250,INTRALESIONAL,,Intralesional Route of Administration
+C66729,Route of Administration Response,Yes,C38251,INTRALUMINAL,,Intraluminal Route of Administration
+C66729,Route of Administration Response,Yes,C38252,INTRALYMPHATIC,,Intralymphatic Route of Administration
+C66729,Route of Administration Response,Yes,C79137,INTRAMAMMARY,,Intramammary Route of Administration
+C66729,Route of Administration Response,Yes,C156590,INTRAMANDIBULAR,,Intramandibular Route of Administration
+C66729,Route of Administration Response,Yes,C38253,INTRAMEDULLARY,,Intramedullary Route of Administration
+C66729,Route of Administration Response,Yes,C38254,INTRAMENINGEAL,,Intrameningeal Route of Administration
+C66729,Route of Administration Response,Yes,C188193,INTRAMURAL,,Intramural Route of Administration
+C66729,Route of Administration Response,Yes,C28161,INTRAMUSCULAR,,Intramuscular Route of Administration
+C66729,Route of Administration Response,Yes,C79141,INTRANODAL,,Intranodal Route of Administration
+C66729,Route of Administration Response,Yes,C38255,INTRAOCULAR,,Intraocular Route of Administration
+C66729,Route of Administration Response,Yes,C64987,INTRAOSSEOUS,,Intraosseous Route of Administration
+C66729,Route of Administration Response,Yes,C38256,INTRAOVARIAN,,Intraovarian Route of Administration
+C66729,Route of Administration Response,Yes,C102400,INTRAPALATAL,,Intrapalatal Route of Administration
+C66729,Route of Administration Response,Yes,C119548,INTRAPARENCHYMAL,,Intraparenchymal Route of Administration
+C66729,Route of Administration Response,Yes,C38257,INTRAPERICARDIAL,,Intrapericardial Route of Administration
+C66729,Route of Administration Response,Yes,C38258,INTRAPERITONEAL,,Intraperitoneal Route of Administration
+C66729,Route of Administration Response,Yes,C38259,INTRAPLEURAL,,Intrapleural Route of Administration
+C66729,Route of Administration Response,Yes,C38260,INTRAPROSTATIC,,Intraprostatic Route of Administration
+C66729,Route of Administration Response,Yes,C38261,INTRAPULMONARY,,Intrapulmonary Route of Administration
+C66729,Route of Administration Response,Yes,C79139,INTRARUMINAL,,Intraruminal Route of Administration
+C66729,Route of Administration Response,Yes,C38262,INTRASINAL,,Intrasinal Route of Administration
+C66729,Route of Administration Response,Yes,C38263,INTRASPINAL,,Intraspinal Route of Administration
+C66729,Route of Administration Response,Yes,C65138,INTRASTOMAL,Administration via Stoma,Administration via Stoma
+C66729,Route of Administration Response,Yes,C142365,INTRASURGICAL SITE,,Intrasurgical Site Route of Administration
+C66729,Route of Administration Response,Yes,C38264,INTRASYNOVIAL,,Intrasynovial Route of Administration
+C66729,Route of Administration Response,Yes,C38265,INTRATENDINOUS,,Intratendinous Route of Administration
+C66729,Route of Administration Response,Yes,C38266,INTRATESTICULAR,,Intratesticular Route of Administration
+C66729,Route of Administration Response,Yes,C128995,INTRATHALAMIC,,Intrathalamic Route of Administration
+C66729,Route of Administration Response,Yes,C38267,INTRATHECAL,,Intrathecal Route of Administration
+C66729,Route of Administration Response,Yes,C38207,INTRATHORACIC,,Endothoracic Route of Administration
+C66729,Route of Administration Response,Yes,C38268,INTRATUBULAR,,Intratubular Route of Administration
+C66729,Route of Administration Response,Yes,C38269,INTRATUMOR,Intratumor Route of Administration,Intratumoral Route of Administration
+C66729,Route of Administration Response,Yes,C38270,INTRATYMPANIC,,Intratympanic Route of Administration
+C66729,Route of Administration Response,Yes,C38272,INTRAUTERINE,,Intrauterine Route of Administration
+C66729,Route of Administration Response,Yes,C128996,INTRAVAGINAL,,Intravaginal Route of Administration
+C66729,Route of Administration Response,Yes,C38273,INTRAVASCULAR,,Intravascular Route of Administration
+C66729,Route of Administration Response,Yes,C38276,INTRAVENOUS,,Intravenous Route of Administration
+C66729,Route of Administration Response,Yes,C38274,INTRAVENOUS BOLUS,,Intravenous Bolus
+C66729,Route of Administration Response,Yes,C38279,INTRAVENOUS DRIP,,Intravenous Drip
+C66729,Route of Administration Response,Yes,C38277,INTRAVENTRICULAR,,Intraventricular Route of Administration
+C66729,Route of Administration Response,Yes,C38278,INTRAVESICAL,,Intravesical Route of Administration
+C66729,Route of Administration Response,Yes,C38280,INTRAVITREAL,,Intravitreal Route of Administration
+C66729,Route of Administration Response,Yes,C38203,IONTOPHORESIS,,Iontophoresis Route of Administration
+C66729,Route of Administration Response,Yes,C38281,IRRIGATION,,Irrigation Route of Administration
+C66729,Route of Administration Response,Yes,C38282,LARYNGEAL,,Laryngeal Route of Administration
+C66729,Route of Administration Response,Yes,C150889,MICRODIALYSIS,,Microdialysis Route of Administration
+C66729,Route of Administration Response,Yes,C38284,NASAL,Intranasal Route of Administration,Nasal Route of Administration
+C66729,Route of Administration Response,Yes,C188189,NASODUODENAL,,Nasoduodenal Route of Administration
+C66729,Route of Administration Response,Yes,C38285,NASOGASTRIC,,Nasogastric Route of Administration
+C66729,Route of Administration Response,Yes,C191350,NASOJEJUNAL,,Nasojejunal Route of Administration
+C66729,Route of Administration Response,Yes,C48623,NOT APPLICABLE,,Route of Administration Not Applicable
+C66729,Route of Administration Response,Yes,C38286,OCCLUSIVE DRESSING TECHNIQUE,,Occlusive Dressing Technique
+C66729,Route of Administration Response,Yes,C38287,OPHTHALMIC,,Ophthalmic Route of Administration
+C66729,Route of Administration Response,Yes,C38288,ORAL,Intraoral Route of Administration; PO,Oral Route of Administration
+C66729,Route of Administration Response,Yes,C78374,ORAL GAVAGE,,Oral Gavage Route of Administration
+C66729,Route of Administration Response,Yes,C188195,OROGASTRIC,,Orogastric Route of Administration
+C66729,Route of Administration Response,Yes,C64906,OROMUCOSAL,,Oromucosal Route of Administration
+C66729,Route of Administration Response,Yes,C38289,OROPHARYNGEAL,,Oropharyngeal Route of Administration
+C66729,Route of Administration Response,Yes,C38291,PARENTERAL,,Parenteral Route of Administration
+C66729,Route of Administration Response,Yes,C38676,PERCUTANEOUS,,Percutaneous Route of Administration
+C66729,Route of Administration Response,Yes,C38292,PERIARTICULAR,,Periarticular Route of Administration
+C66729,Route of Administration Response,Yes,C38677,PERIDURAL,,Peridural Route of Administration
+C66729,Route of Administration Response,Yes,C38293,PERINEURAL,,Perineural Route of Administration
+C66729,Route of Administration Response,Yes,C38294,PERIODONTAL,,Periodontal Route of Administration
+C66729,Route of Administration Response,Yes,C112396,PERIVENOUS,,Perivenous Route of Administration
+C66729,Route of Administration Response,Yes,C172600,PHARYNGEAL,,Pharyngeal Route of Administration
+C66729,Route of Administration Response,Yes,C38295,RECTAL,,Rectal Route of Administration
+C66729,Route of Administration Response,Yes,C38216,RESPIRATORY (INHALATION),,Inhalation Route of Administration
+C66729,Route of Administration Response,Yes,C38296,RETROBULBAR,,Retrobulbar Route of Administration
+C66729,Route of Administration Response,Yes,C38198,SOFT TISSUE,,Soft Tissue Route of Administration
+C66729,Route of Administration Response,Yes,C38297,SUBARACHNOID,,Subarachnoid Route of Administration
+C66729,Route of Administration Response,Yes,C38298,SUBCONJUNCTIVAL,,Subconjunctival Route of Administration
+C66729,Route of Administration Response,Yes,C38299,SUBCUTANEOUS,SC; Subdermal Route of Administration,Subcutaneous Route of Administration
+C66729,Route of Administration Response,Yes,C181523,SUBDURAL,,Subdural Route of Administration
+C66729,Route of Administration Response,Yes,C38300,SUBLINGUAL,,Sublingual Route of Administration
+C66729,Route of Administration Response,Yes,C38301,SUBMUCOSAL,,Submucosal Route of Administration
+C66729,Route of Administration Response,Yes,C79143,SUBRETINAL,,Subretinal Route of Administration
+C66729,Route of Administration Response,Yes,C94636,SUBTENON,,Subtenon Route of Administration
+C66729,Route of Administration Response,Yes,C128997,SUPRACHOROIDAL,,Suprachoroidal Route of Administration
+C66729,Route of Administration Response,Yes,C38304,TOPICAL,TOP,Topical Route of Administration
+C66729,Route of Administration Response,Yes,C38305,TRANSDERMAL,,Transdermal Route of Administration
+C66729,Route of Administration Response,Yes,C221683,TRANSFORAMINAL,,Transforaminal Route of Administration
+C66729,Route of Administration Response,Yes,C111326,TRANSMAMMARY,,Transmammary Route of Administration
+C66729,Route of Administration Response,Yes,C38283,TRANSMUCOSAL,,Mucosal Route of Administration
+C66729,Route of Administration Response,Yes,C38307,TRANSPLACENTAL,,Transplacental Route of Administration
+C66729,Route of Administration Response,Yes,C38308,TRANSTRACHEAL,,Transtracheal Route of Administration
+C66729,Route of Administration Response,Yes,C38309,TRANSTYMPANIC,,Transtympanic Route of Administration
+C66729,Route of Administration Response,Yes,C38310,UNASSIGNED,,Unassigned Route of Administration
+C66729,Route of Administration Response,Yes,C38311,UNKNOWN,,Unknown Route of Administration
+C66729,Route of Administration Response,Yes,C38312,URETERAL,,Ureteral Route of Administration
+C66729,Route of Administration Response,Yes,C38271,URETHRAL,,Intraurethral Route of Administration
+C66729,Route of Administration Response,Yes,C38313,VAGINAL,,Vaginal Route of Administration
+C66732,Sex of Participants Response,No,C49636,BOTH,,Both
+C66732,Sex of Participants Response,No,C16576,F,Female,Female
+C66732,Sex of Participants Response,No,C20197,M,Male,Male
+C66735,Trial Blinding Schema Response,Yes,C15228,DOUBLE BLIND,Double Masked; Double-Masked,Double Blind Study
+C66735,Trial Blinding Schema Response,Yes,C187674,OBSERVER BLIND,,Observer Blind Study
+C66735,Trial Blinding Schema Response,Yes,C49659,OPEN LABEL,,Open Label Study
+C66735,Trial Blinding Schema Response,Yes,C156592,OPEN LABEL TO TREATMENT AND DOUBLE BLIND TO IMP DOSE,,Open Label for Treatment And Double Blind to Dose
+C66735,Trial Blinding Schema Response,Yes,C28233,SINGLE BLIND,Single Masked; Single-Masked,Single Blind Study
+C66736,Trial Intent Type Response,Yes,C15714,BASIC SCIENCE,Basic Research,Basic Research
+C66736,Trial Intent Type Response,Yes,C49654,CURE,,Cure Study
+C66736,Trial Intent Type Response,Yes,C139174,DEVICE FEASIBILITY,,Device Feasibility Study
+C66736,Trial Intent Type Response,Yes,C49653,DIAGNOSIS,,Diagnosis Study
+C66736,Trial Intent Type Response,Yes,C170629,DISEASE MODIFYING,,Disease Modifying Treatment Study
+C66736,Trial Intent Type Response,Yes,C15245,HEALTH SERVICES RESEARCH,,Health Services Research
+C66736,Trial Intent Type Response,Yes,C49655,MITIGATION,,Adverse Effect Mitigation Study
+C66736,Trial Intent Type Response,Yes,C49657,PREVENTION,Prophylaxis Study,Prevention Study
+C66736,Trial Intent Type Response,Yes,C71485,SCREENING,,Screening Study
+C66736,Trial Intent Type Response,Yes,C71486,SUPPORTIVE CARE,,Supportive Care Study
+C66736,Trial Intent Type Response,Yes,C49656,TREATMENT,Therapy Trial,Treatment Study
+C66737,Trial Phase Response,Yes,C54721,EARLY PHASE I,0; Phase 0 Trial; Pre-clinical Trial; Trial Phase 0,Early Phase 1 Trial
+C66737,Trial Phase Response,Yes,C48660,NOT APPLICABLE,NA; Not Applicable,Not Applicable
+C66737,Trial Phase Response,Yes,C15600,PHASE I TRIAL,1; Trial Phase 1,Phase I Trial
+C66737,Trial Phase Response,Yes,C15693,PHASE I/II TRIAL,1-2; Trial Phase 1-2,Phase I/II Trial
+C66737,Trial Phase Response,Yes,C198366,PHASE I/II/III TRIAL,1/2/3; Trial Phase 1/2/3,Phase I/II/III Trial
+C66737,Trial Phase Response,Yes,C198367,PHASE I/III TRIAL,1/3; Trial Phase 1/3,Phase I/III Trial
+C66737,Trial Phase Response,Yes,C199990,PHASE IA TRIAL,1A; Trial Phase 1A,Phase Ia Trial
+C66737,Trial Phase Response,Yes,C199989,PHASE IB TRIAL,1B; Trial Phase 1B,Phase Ib Trial
+C66737,Trial Phase Response,Yes,C15601,PHASE II TRIAL,2; Trial Phase 2,Phase II Trial
+C66737,Trial Phase Response,Yes,C15694,PHASE II/III TRIAL,2-3; Trial Phase 2-3,Phase II/III Trial
+C66737,Trial Phase Response,Yes,C49686,PHASE IIA TRIAL,2A; Trial Phase 2A,Phase IIa Trial
+C66737,Trial Phase Response,Yes,C49688,PHASE IIB TRIAL,2B; Trial Phase 2B,Phase IIb Trial
+C66737,Trial Phase Response,Yes,C15602,PHASE III TRIAL,3; Trial Phase 3,Phase III Trial
+C66737,Trial Phase Response,Yes,C49687,PHASE IIIA TRIAL,3A; Trial Phase 3A,Phase IIIa Trial
+C66737,Trial Phase Response,Yes,C49689,PHASE IIIB TRIAL,3B; Trial Phase 3B,Phase IIIb Trial
+C66737,Trial Phase Response,Yes,C15603,PHASE IV TRIAL,4; Trial Phase 4,Phase IV Trial
+C66737,Trial Phase Response,Yes,C47865,PHASE V TRIAL,5; Trial Phase 5,Phase V Trial
+C66738,Trial Summary Parameter Test Code,Yes,C98703,ACTSUB,Actual Number of Subjects,Actual Subject Number
+C66738,Trial Summary Parameter Test Code,Yes,C146995,ADAPT,Adaptive Design,Adaptive Study Design Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C49703,ADDON,Added on to Existing Treatments,Test Product Added to Existing Treatment
+C66738,Trial Summary Parameter Test Code,Yes,C49694,AGEMAX,Planned Maximum Age of Subjects,Planned Maximum Age of Subjects
+C66738,Trial Summary Parameter Test Code,Yes,C49693,AGEMIN,Planned Minimum Age of Subjects,Planned Minimum Age of Subjects
+C66738,Trial Summary Parameter Test Code,Yes,C204581,APPLCNT,Applicant; Applicant Organization; Applicant Organization Name,US FDA Tobacco Product Applicant
+C66738,Trial Summary Parameter Test Code,Yes,C127777,BRDNAIND,Biospecimen Retention Contains DNA Ind,Retained Biospecimen Contains DNA Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C164620,BRIND,Biospecimen Retention Indicator,Biospecimen Retention Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C214750,CAGTNAM,Challenge Agent Name,Challenge Agent Name
+C66738,Trial Summary Parameter Test Code,Yes,C127788,CITNSTDY,Citation Used in Study,Clinical Study Citation
+C66738,Trial Summary Parameter Test Code,Yes,C127789,CMSPSTAT,Commercial Sponsor Status,Sponsor Commercial Status
+C66738,Trial Summary Parameter Test Code,Yes,C68612,COMPTRT,Comparative Treatment Name,Active Comparator Drug
+C66738,Trial Summary Parameter Test Code,Yes,C176375,CONEMAIL,Contact E-Mail Address,Study Contact E-mail Address
+C66738,Trial Summary Parameter Test Code,Yes,C176376,CONMAIL,Contact Mailing Address,Study Contact Postal Address
+C66738,Trial Summary Parameter Test Code,Yes,C176373,CONNAME,Contact Name,Study Contact Name
+C66738,Trial Summary Parameter Test Code,Yes,C176374,CONPHONE,Contact Phone Number,Study Contact Telephone Number
+C66738,Trial Summary Parameter Test Code,Yes,C176372,CONROLE,Contact Role,Study Contact Role
+C66738,Trial Summary Parameter Test Code,Yes,C98715,CRMDUR,Confirmed Response Minimum Duration,Confirmed Response Minimum Duration
+C66738,Trial Summary Parameter Test Code,Yes,C139273,CSRARDTC,Clinical Study Report Archive Date,Clinical Study Report Archive Date
+C66738,Trial Summary Parameter Test Code,Yes,C156602,CTAUG,CDISC Therapeutic Area User Guide,CDISC Therapeutic Area User Guide Name and Version
+C66738,Trial Summary Parameter Test Code,Yes,C85582,CURTRT,Background Treatment; Current Therapy or Treatment,Current Therapy
+C66738,Trial Summary Parameter Test Code,Yes,C98718,DCUTDESC,Data Cutoff Description,Data Cutoff Date Description
+C66738,Trial Summary Parameter Test Code,Yes,C98717,DCUTDTC,Data Cutoff Date,Data Cutoff Date
+C66738,Trial Summary Parameter Test Code,Yes,C135514,DGFCRIT,Delayed Graft Function Diagnostic Criteria; Delayed Graft Function Dx Criteria,Delayed Graft Function Diagnostic Criteria Name
+C66738,Trial Summary Parameter Test Code,Yes,C127790,DMCIND,Data Monitoring Committee Indicator,Data Monitoring Committee Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C25488,DOSE,Dose Level; Dose per Administration,Dose
+C66738,Trial Summary Parameter Test Code,Yes,C42636,DOSFRM,Dose Form,Pharmaceutical Dosage Form
+C66738,Trial Summary Parameter Test Code,Yes,C89081,DOSFRQ,Dosing Frequency,Dose Frequency
+C66738,Trial Summary Parameter Test Code,Yes,C71137,DOSRGM,Dose Regimen,Dose Regimen
+C66738,Trial Summary Parameter Test Code,Yes,C73558,DOSU,Dose Units,Dosage Form Unit
+C66738,Trial Summary Parameter Test Code,Yes,C117960,DXCRIT,Diagnostic Criteria,Diagnostic Criteria
+C66738,Trial Summary Parameter Test Code,Yes,C119560,EGBLIND,ECG Reading Blinded,ECG Evaluator Blinding Parameters
+C66738,Trial Summary Parameter Test Code,Yes,C119561,EGCTMON,ECG Continuous Monitoring,ECG Continuous Monitoring Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C119562,EGLEADPR,ECG Planned Primary Lead,ECG Planned Primary Lead for Study
+C66738,Trial Summary Parameter Test Code,Yes,C119563,EGLEADSM,ECG Used Same Lead,ECG Used Same Lead Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C119564,EGRDMETH,ECG Read Method,ECG Read Method Degree of Automation
+C66738,Trial Summary Parameter Test Code,Yes,C119565,EGREPLBL,ECG Replicates at Baseline,ECG Replicates at Baseline Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C119566,EGREPLTR,ECG Replicates On-Treatment,ECG Replicates On-Treatment Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C119582,EGTWVALG,ECG Twave Algorithm,ECG T Wave Algorithm
+C66738,Trial Summary Parameter Test Code,Yes,C127791,EMAILXML,Email Address for XML File,E-mail Address for XML File Feedback
+C66738,Trial Summary Parameter Test Code,Yes,C228337,EMAMDCL,EU EMA Medical Device Classification,EU EMA Medical Device Classification
+C66738,Trial Summary Parameter Test Code,Yes,C126059,EMPIPDCN,EMA Decision Number for PIP,EMA Decision Number for Pediatric Investigation Plan
+C66738,Trial Summary Parameter Test Code,Yes,C171505,EPDISIND,Epi/Pandemic Related Disruption Ind; Epidemic Related Disruption Indicator,Epidemic or Pandemic Related Disruption Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C171506,EPIDEMIC,Name of Epi/Pandemic; Name of Epidemic and/or Pandemic,Name of Epidemic or Pandemic
+C66738,Trial Summary Parameter Test Code,Yes,C126060,EURSBIND,EudraCT Resubmission Indicator,EudraCT Resubmission Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C126061,EVSNDID,EudraVigilance Sender ID,EudraVigilance Sender Identifier
+C66738,Trial Summary Parameter Test Code,Yes,C126090,EVSNDORG,EudraVigilance Sender Organization,EudraVigilance Sender Organization Name
+C66738,Trial Summary Parameter Test Code,Yes,C127792,EXPARECN,Expanded Access Record NCT Number,Clinicaltrials.gov NCT Number for the Expanded Access Record
+C66738,Trial Summary Parameter Test Code,Yes,C127793,EXPASTAT,Expanded Access Status,Trial Expanded Access Status
+C66738,Trial Summary Parameter Test Code,Yes,C139274,EXTTIND,Extension Trial Indicator,Extension Trial Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C98770,FCNTRY,Planned Country of Investigational Sites,Planned Country of Investigational Site
+C66738,Trial Summary Parameter Test Code,Yes,C123629,FDADEIND,FDA-Regulated Device Study Indicator,FDA-Regulated Device Study Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C123630,FDADRIND,FDA-Regulated Drug Study Indicator,FDA-Regulated Drug Study Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C112278,FDAMDCL,FDA Device Classification,FDA Device Classification
+C66738,Trial Summary Parameter Test Code,Yes,C156603,FDATCHSP,FDA Technical Specification,FDA Technical Specification Name and Version
+C66738,Trial Summary Parameter Test Code,Yes,C98737,HLTSUBJI,Healthy Subject Indicator,Healthy Subject Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C112038,INDIC,Indication for Use; Trial Disease/Condition Indication; Trial Disease/Condition Indication Description,Trial Indication
+C66738,Trial Summary Parameter Test Code,Yes,C98746,INTMODEL,Intervention Model,Intervention Model
+C66738,Trial Summary Parameter Test Code,Yes,C98747,INTTYPE,Intervention Type,Intervention Type
+C66738,Trial Summary Parameter Test Code,Yes,C126062,KEYWORD,Protocol Keyword,Protocol Keyword
+C66738,Trial Summary Parameter Test Code,Yes,C49697,LENGTH,Trial Length,Trial Length
+C66738,Trial Summary Parameter Test Code,Yes,C228091,MDTSTAGE,Medical Device Trial Stage,Medical Device Trial Stage
+C66738,Trial Summary Parameter Test Code,Yes,C124455,MNFCNTRY,Country of Manufacture,Country of Manufacture
+C66738,Trial Summary Parameter Test Code,Yes,C127794,MSEUTIND,Multiple Site EU State Trial Indicator,Multiple Site European Union State Trial Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C98771,NARMS,Planned Number of Arms,Planned Number of Arms
+C66738,Trial Summary Parameter Test Code,Yes,C126063,NCOHORT,Number of Groups/Cohorts,Number of Groups or Cohorts
+C66738,Trial Summary Parameter Test Code,Yes,C127795,NUMSEUST,Number of Trial Sites EU State,Number of Trial Sites within European Union State
+C66738,Trial Summary Parameter Test Code,Yes,C163559,OBJEXP,Study Exploratory Objective; Trial Exploratory Objective,Trial Exploratory Objective
+C66738,Trial Summary Parameter Test Code,Yes,C85826,OBJPRIM,Study Primary Objective; Trial Primary Objective,Trial Primary Objective
+C66738,Trial Summary Parameter Test Code,Yes,C85827,OBJSEC,Study Secondary Objective; Trial Secondary Objective,Trial Secondary Objective
+C66738,Trial Summary Parameter Test Code,Yes,C126064,OBSMODEL,Observational Model,Observational Model
+C66738,Trial Summary Parameter Test Code,Yes,C126065,OBSTIMP,Observational Time Perspective,Observational Time Perspective of Study
+C66738,Trial Summary Parameter Test Code,Yes,C126066,OBSTPOPD,Obs Study Population Description,Observational Study Population Description
+C66738,Trial Summary Parameter Test Code,Yes,C126067,OBSTSMM,Observational Study Sampling Method,Observational Study Sampling Method
+C66738,Trial Summary Parameter Test Code,Yes,C126068,OBSTSMMD,Obs Study Sampling Method Description,Observational Study Sampling Method Description
+C66738,Trial Summary Parameter Test Code,Yes,C204699,ONGOSIND,Ongoing Study Indicator,Ongoing Study Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C156601,OUTMSADD,Additional Outcome Measure,Additional Outcome Measure
+C66738,Trial Summary Parameter Test Code,Yes,C98724,OUTMSEXP,Exploratory Outcome Measure,Exploratory Outcome Measure
+C66738,Trial Summary Parameter Test Code,Yes,C98772,OUTMSPRI,Primary Outcome Measure,Primary Outcome Measure
+C66738,Trial Summary Parameter Test Code,Yes,C98781,OUTMSSEC,Secondary Outcome Measure,Secondary Outcome Measure
+C66738,Trial Summary Parameter Test Code,Yes,C139275,PASSIND,Post Authorization Safety Study Ind,Post Authorization Safety Study Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C98768,PCLAS,Pharmacologic Class,Pharmacological Class of Investigational Therapy
+C66738,Trial Summary Parameter Test Code,Yes,C123631,PDPSTIND,Pediatric Postmarket Study Indicator,Pediatric Postmarket Study Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C123632,PDSTIND,Pediatric Study Indicator,Pediatric Study Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C126069,PIPIND,Pediatric Investigation Plan Indicator,Pediatric Investigation Plan Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C49692,PLANSUB,Anticipated Enrollment; Planned Enrollment; Planned Number of Subjects; Target Enrollment,Planned Subject Number
+C66738,Trial Summary Parameter Test Code,Yes,C127796,PLNTRDUR,Planned Trial Duration,Planned Trial Duration
+C66738,Trial Summary Parameter Test Code,Yes,C228336,PMDAMDCL,Japan PMDA Medical Device Classification,Japan PMDA Medical Device Classification
+C66738,Trial Summary Parameter Test Code,Yes,C139277,PROTRSK,Protocol Risk Assessment,Protocol Risk Assessment
+C66738,Trial Summary Parameter Test Code,Yes,C139276,PTRTDUR,Planned Treatment Duration,Planned Treatment Duration
+C66738,Trial Summary Parameter Test Code,Yes,C127797,PUBMEDID,PubMed ID for Citation Used in Study,PubMed Unique Identifier
+C66738,Trial Summary Parameter Test Code,Yes,C25196,RANDOM,Trial is Randomized,Randomization
+C66738,Trial Summary Parameter Test Code,Yes,C98775,RANDQT,Randomization Quotient,Randomization Quotient
+C66738,Trial Summary Parameter Test Code,Yes,C126070,RDIND,Rare Disease Indicator,Rare Disease Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C98714,REGID,Registry Identifier,Clinical Trial Registry Identifier
+C66738,Trial Summary Parameter Test Code,Yes,C126071,RESUBLTR,Resubmission Letter,Resubmission Letter
+C66738,Trial Summary Parameter Test Code,Yes,C117961,RLPSCRIT,Relapse Criteria,Relapse Criteria
+C66738,Trial Summary Parameter Test Code,Yes,C38114,ROUTE,Route of Administration,Route of Administration
+C66738,Trial Summary Parameter Test Code,Yes,C126072,RTSPCDES,Retained Biospecimen Description,Retained Biospecimen Description
+C66738,Trial Summary Parameter Test Code,Yes,C127798,RXMLCIND,Request for XML Copy of Study Indicator,Study Saved as XML Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C98783,SDMDUR,Stable Disease Minimum Duration,Stable Disease Minimum Duration
+C66738,Trial Summary Parameter Test Code,Yes,C156604,SDTIGVER,SDTM IG Version; SDTM Implementation Guide Version; SDTMIG Version,Study Data Tabulation Model Implementation Guide Version
+C66738,Trial Summary Parameter Test Code,Yes,C189317,SDTMDVER,SDTM IG Medical Device Version; SDTM Implementation Guide Medical Device Version; SDTMIG Medical Device Version; SDTMIG-MD Version,SDTM Implementation Guide Medical Device Version
+C66738,Trial Summary Parameter Test Code,Yes,C156605,SDTMVER,SDTM Version,Study Data Tabulation Model Version
+C66738,Trial Summary Parameter Test Code,Yes,C127799,SDXMLIND,Secure Delivery XML Required Indicator,Requires Secure Email Delivery of XML Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C90462,SENDTC,Study End Date,Clinical Study End Date
+C66738,Trial Summary Parameter Test Code,Yes,C117962,SEVCRIT,Severity Criteria,Severity Criteria
+C66738,Trial Summary Parameter Test Code,Yes,C49696,SEXPOP,Sex of Participants,Sex of Study Group
+C66738,Trial Summary Parameter Test Code,Yes,C70793,SPONSOR,Clinical Study Sponsor; Sponsor; Study Sponsor,Clinical Study Sponsor
+C66738,Trial Summary Parameter Test Code,Yes,C135009,SPREFID,Sponsor's Study Reference ID,Sponsor Study Reference Identifier
+C66738,Trial Summary Parameter Test Code,Yes,C126073,SREVIND,SUSAR Reporting to EVCTM Indicator,SUSAR Reporting to EudraVigiliance Clinical Trial Module Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C126074,SRNCAIND,SUSAR Reporting to NCA Indicator,SUSAR Reporting to National Competent Authority Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C127800,SSEUTIND,Single Site EU State Trial Indicator,Single Site European Union State Trial Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C69208,SSTDTC,Study Start Date,Study Start Date
+C66738,Trial Summary Parameter Test Code,Yes,C126075,SSTDYDTL,Substudy Details,Substudy Details
+C66738,Trial Summary Parameter Test Code,Yes,C126076,SSTDYIND,Substudy Planned Indicator,Substudy Planned Indicator
+C66738,Trial Summary Parameter Test Code,Yes,C49698,STOPRULE,Study Stop Rules,Study Stop Rule
+C66738,Trial Summary Parameter Test Code,Yes,C16153,STRATFCT,Stratification Factor,Stratification Factors
+C66738,Trial Summary Parameter Test Code,Yes,C142175,STYPE,Study Type; Study Type Classification,Study Type
+C66738,Trial Summary Parameter Test Code,Yes,C49658,TBLIND,Study Blinding Design; Study Blinding Schema; Study Masking Design; Trial Blinding Design; Trial Blinding Schema; Trial Masking Design,Trial Blinding Schema
+C66738,Trial Summary Parameter Test Code,Yes,C210153,TBPRD,Tobacco Product,Tobacco Product
+C66738,Trial Summary Parameter Test Code,Yes,C49647,TCNTRL,Control Type,Control Type
+C66738,Trial Summary Parameter Test Code,Yes,C49650,TDIGRP,Diagnosis Group,Diagnosis Group
+C66738,Trial Summary Parameter Test Code,Yes,C101302,THERAREA,Therapeutic Area,Therapeutic Area
+C66738,Trial Summary Parameter Test Code,Yes,C204700,TIGVER,Tobacco IG Version; Tobacco Implementation Guide Version,CDISC Tobacco Implementation Guide Version
+C66738,Trial Summary Parameter Test Code,Yes,C49652,TINDTP,Trial Intent Type,Clinical Study by Intent
+C66738,Trial Summary Parameter Test Code,Yes,C49802,TITLE,Official Study Title; Study Title; Trial Title,Trial Title
+C66738,Trial Summary Parameter Test Code,Yes,C48281,TPHASE,Trial Phase; Trial Phase Classification,Trial Phase
+C66738,Trial Summary Parameter Test Code,Yes,C126077,TRGFUDUR,Target Follow-Up Duration,Planned Follow-Up Duration
+C66738,Trial Summary Parameter Test Code,Yes,C41161,TRT,Investigational Interventional; Investigational Therapy or Treatment,Protocol Agent
+C66738,Trial Summary Parameter Test Code,Yes,C49660,TTYPE,Trial Scope; Trial Type,Trial Type
+C66738,Trial Summary Parameter Test Code,Yes,C127801,URLSTDY,URL Related to Study,Study Protocol Uniform Resource Locator
+C66738,Trial Summary Parameter Test Code,Yes,C127802,URLSTDYD,URL Related to Study Description,Study Protocol Uniform Resource Locator Description
+C66739,Trial Type Response,Yes,C158283,ADHESION PERFORMANCE,,Adhesion Performance Study
+C66739,Trial Type Response,Yes,C158284,ALCOHOL EFFECT,,Alcohol Effect Study
+C66739,Trial Type Response,Yes,C49664,BIO-AVAILABILITY,,Bioavailability Study
+C66739,Trial Type Response,Yes,C49665,BIO-EQUIVALENCE,,Therapeutic Equivalency Study
+C66739,Trial Type Response,Yes,C158288,BIOSIMILARITY,,Biosimilarity Study
+C66739,Trial Type Response,Yes,C158285,DEVICE-DRUG INTERACTION,,Device-Drug Interaction Study
+C66739,Trial Type Response,Yes,C49653,DIAGNOSIS,,Diagnosis Study
+C66739,Trial Type Response,Yes,C158289,DOSE FINDING,,Dose Finding Study
+C66739,Trial Type Response,Yes,C158290,DOSE PROPORTIONALITY,,Dose Proportionality Study
+C66739,Trial Type Response,Yes,C127803,DOSE RESPONSE,,Dose Response Study
+C66739,Trial Type Response,Yes,C158286,DRUG-DRUG INTERACTION,,Drug-Drug Interaction Study
+C66739,Trial Type Response,Yes,C178057,ECG,Electrocardiographic Study,Electrocardiographic Study
+C66739,Trial Type Response,Yes,C49666,EFFICACY,,Efficacy Study
+C66739,Trial Type Response,Yes,C98729,FOOD EFFECT,,Food Effect Study
+C66739,Trial Type Response,Yes,C120842,IMMUNOGENICITY,,Immunogenicity Study
+C66739,Trial Type Response,Yes,C201484,MASS BALANCE,,Mass Balance Study
+C66739,Trial Type Response,Yes,C49662,PHARMACODYNAMIC,,Pharmacodynamic Study
+C66739,Trial Type Response,Yes,C39493,PHARMACOECONOMIC,,Pharmacoeconomic Study
+C66739,Trial Type Response,Yes,C129001,PHARMACOGENETIC,,Pharmacogenetic Study
+C66739,Trial Type Response,Yes,C49661,PHARMACOGENOMIC,,Pharmacogenomic Study
+C66739,Trial Type Response,Yes,C49663,PHARMACOKINETIC,,Pharmacokinetic Study
+C66739,Trial Type Response,Yes,C161477,POSITION EFFECT,,Position Effect Trial
+C66739,Trial Type Response,Yes,C49657,PREVENTION,Prophylaxis Study,Prevention Study
+C66739,Trial Type Response,Yes,C174366,REACTOGENICITY,,Reactogenicity Study
+C66739,Trial Type Response,Yes,C49667,SAFETY,,Safety Study
+C66739,Trial Type Response,Yes,C161478,SWALLOWING FUNCTION,,Swallowing Function Trial
+C66739,Trial Type Response,Yes,C158287,THOROUGH QT,TQT Study,Thorough QT Study
+C66739,Trial Type Response,Yes,C98791,TOLERABILITY,,Tolerability Study
+C66739,Trial Type Response,Yes,C49656,TREATMENT,Therapy Trial,Treatment Study
+C66739,Trial Type Response,Yes,C161479,USABILITY TESTING,,Usability Testing Study
+C66739,Trial Type Response,Yes,C161480,WATER EFFECT,,Water Effect Trial
+C66742,No Yes Response,No,C49487,N,No,No
+C66742,No Yes Response,No,C48660,NA,NA; Not Applicable,Not Applicable
+C66742,No Yes Response,No,C17998,U,U; UNK; Unknown,Unknown
+C66742,No Yes Response,No,C49488,Y,Yes,Yes
+C66785,Control Type Response,Yes,C49649,ACTIVE,Active Control,Active Control
+C66785,Control Type Response,Yes,C120841,DOSE RESPONSE,,Dose Response Control
+C66785,Control Type Response,Yes,C41132,NONE,,None
+C66785,Control Type Response,Yes,C49648,PLACEBO,Placebo; Placebo Control,Placebo Control
+C66785,Control Type Response,Yes,C184727,SHAM,Sham Control,Sham Control
+C66788,Dictionary Name,Yes,C163415,CDISC CT,CDISC Controlled Terminology; Clinical Data Interchange Standards Consortium Controlled Terminology,Clinical Data Interchange Standards Consortium Controlled Terminology
+C66788,Dictionary Name,Yes,C49471,COSTART,Coding Symbols for a Thesaurus of Adverse Reaction Terms,Thesaurus of Adverse Reaction Term Coding Symbols
+C66788,Dictionary Name,Yes,C49704,CTCAE,Common Terminology Criteria for Adverse Events,Common Terminology Criteria for Adverse Events
+C66788,Dictionary Name,Yes,C221530,CTIS,EMA Clinical Trials Information System,EMA Clinical Trials Information System
+C66788,Dictionary Name,Yes,C124233,ClinicalTrials.gov,,ClinicalTrials.gov
+C66788,Dictionary Name,Yes,C134003,D-U-N-S NUMBER,Data Universal Number System; DUNS Numbers,Data Universal Numbering System
+C66788,Dictionary Name,Yes,C221532,EUDRAVIGILANCE,EudraVigilance,EudraVigilance
+C66788,Dictionary Name,Yes,C132782,EudraCT,European Union Drug Regulating Authorities Clinical Trials Database,European Union Drug Regulating Authorities Clinical Trials Database
+C66788,Dictionary Name,Yes,C221529,GENC,"Geopolitical Entities, Names, and Codes","Geopolitical Entities, Names, and Codes"
+C66788,Dictionary Name,Yes,C49474,ICD,International Classification of Diseases,International Classification of Diseases
+C66788,Dictionary Name,Yes,C37978,ICD-O,International Classification of Diseases for Oncology,International Classification of Diseases for Oncology
+C66788,Dictionary Name,Yes,C81895,ISO 21090,,ISO 21090
+C66788,Dictionary Name,Yes,C209537,ISO 3166,,ISO 3166
+C66788,Dictionary Name,Yes,C49476,LOINC,Logical Observation Identifiers Names and Codes,Logical Observation Identifiers Names and Codes
+C66788,Dictionary Name,Yes,C163416,MED-RT,Medication Reference Terminology; NDF-RT,Medication Reference Terminology
+C66788,Dictionary Name,Yes,C82845,MeSH,Medical Subject Headings,Medical Subject Headings
+C66788,Dictionary Name,Yes,C43820,MedDRA,Medical Dictionary for Regulatory Activities,MedDRA
+C66788,Dictionary Name,Yes,C42881,PubMed,,PubMed
+C66788,Dictionary Name,Yes,C53489,SNOMED,Systematized Nomenclature of Medicine,Systematized Nomenclature of Medicine
+C66788,Dictionary Name,Yes,C163417,UNII,SRS-UNII; Substance Registration System-Unique Ingredient Identifier,Substance Registration System-Unique Ingredient Identifier
+C66788,Dictionary Name,Yes,C154331,WHO ATC CLASSIFICATION SYSTEM,Anatomical Therapeutic Chemical Classification System,Anatomical Therapeutic Chemical Classification System
+C66788,Dictionary Name,Yes,C49468,WHOART,World Health Organization Adverse Reaction Terms,World Health Organization Adverse Reaction Terminology
+C66788,Dictionary Name,Yes,C49475,WHODD,UMC Drug Dictionary; UMCDD; Uppsala Monitoring Centre Drug Dictionary; WHODrug Global; World Health Organization Drug Dictionary,World Health Organization Drug Dictionary
+C66788,Dictionary Name,Yes,C221531,jRCT,Japan Registry for Clinical Trials; Japan Registry of Clinical Trials,Japan Registry of Clinical Trials
+C67152,Trial Summary Parameter Test Name,Yes,C98703,Actual Number of Subjects,Actual Number of Subjects,Actual Subject Number
+C67152,Trial Summary Parameter Test Name,Yes,C146995,Adaptive Design,Adaptive Design,Adaptive Study Design Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C49703,Added on to Existing Treatments,Added on to Existing Treatments,Test Product Added to Existing Treatment
+C67152,Trial Summary Parameter Test Name,Yes,C156601,Additional Outcome Measure,Additional Outcome Measure,Additional Outcome Measure
+C67152,Trial Summary Parameter Test Name,Yes,C204581,Applicant,Applicant; Applicant Organization; Applicant Organization Name,US FDA Tobacco Product Applicant
+C67152,Trial Summary Parameter Test Name,Yes,C127777,Biospecimen Retention Contains DNA Ind,Biospecimen Retention Contains DNA Ind,Retained Biospecimen Contains DNA Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C164620,Biospecimen Retention Indicator,Biospecimen Retention Indicator,Biospecimen Retention Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C156602,CDISC Therapeutic Area User Guide,CDISC Therapeutic Area User Guide,CDISC Therapeutic Area User Guide Name and Version
+C67152,Trial Summary Parameter Test Name,Yes,C214750,Challenge Agent Name,Challenge Agent Name,Challenge Agent Name
+C67152,Trial Summary Parameter Test Name,Yes,C127788,Citation Used in Study,Citation Used in Study,Clinical Study Citation
+C67152,Trial Summary Parameter Test Name,Yes,C139273,Clinical Study Report Archive Date,Clinical Study Report Archive Date,Clinical Study Report Archive Date
+C67152,Trial Summary Parameter Test Name,Yes,C70793,Clinical Study Sponsor,Clinical Study Sponsor; Sponsor; Study Sponsor,Clinical Study Sponsor
+C67152,Trial Summary Parameter Test Name,Yes,C127789,Commercial Sponsor Status,Commercial Sponsor Status,Sponsor Commercial Status
+C67152,Trial Summary Parameter Test Name,Yes,C68612,Comparative Treatment Name,Comparative Treatment Name,Active Comparator Drug
+C67152,Trial Summary Parameter Test Name,Yes,C98715,Confirmed Response Minimum Duration,Confirmed Response Minimum Duration,Confirmed Response Minimum Duration
+C67152,Trial Summary Parameter Test Name,Yes,C176375,Contact E-Mail Address,Contact E-Mail Address,Study Contact E-mail Address
+C67152,Trial Summary Parameter Test Name,Yes,C176376,Contact Mailing Address,Contact Mailing Address,Study Contact Postal Address
+C67152,Trial Summary Parameter Test Name,Yes,C176373,Contact Name,Contact Name,Study Contact Name
+C67152,Trial Summary Parameter Test Name,Yes,C176374,Contact Phone Number,Contact Phone Number,Study Contact Telephone Number
+C67152,Trial Summary Parameter Test Name,Yes,C176372,Contact Role,Contact Role,Study Contact Role
+C67152,Trial Summary Parameter Test Name,Yes,C49647,Control Type,Control Type,Control Type
+C67152,Trial Summary Parameter Test Name,Yes,C124455,Country of Manufacture,Country of Manufacture,Country of Manufacture
+C67152,Trial Summary Parameter Test Name,Yes,C85582,Current Therapy or Treatment,Background Treatment; Current Therapy or Treatment,Current Therapy
+C67152,Trial Summary Parameter Test Name,Yes,C98717,Data Cutoff Date,Data Cutoff Date,Data Cutoff Date
+C67152,Trial Summary Parameter Test Name,Yes,C98718,Data Cutoff Description,Data Cutoff Description,Data Cutoff Date Description
+C67152,Trial Summary Parameter Test Name,Yes,C127790,Data Monitoring Committee Indicator,Data Monitoring Committee Indicator,Data Monitoring Committee Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C135514,Delayed Graft Function Dx Criteria,Delayed Graft Function Diagnostic Criteria; Delayed Graft Function Dx Criteria,Delayed Graft Function Diagnostic Criteria Name
+C67152,Trial Summary Parameter Test Name,Yes,C49650,Diagnosis Group,Diagnosis Group,Diagnosis Group
+C67152,Trial Summary Parameter Test Name,Yes,C117960,Diagnostic Criteria,Diagnostic Criteria,Diagnostic Criteria
+C67152,Trial Summary Parameter Test Name,Yes,C42636,Dose Form,Dose Form,Pharmaceutical Dosage Form
+C67152,Trial Summary Parameter Test Name,Yes,C71137,Dose Regimen,Dose Regimen,Dose Regimen
+C67152,Trial Summary Parameter Test Name,Yes,C73558,Dose Units,Dose Units,Dosage Form Unit
+C67152,Trial Summary Parameter Test Name,Yes,C25488,Dose per Administration,Dose Level; Dose per Administration,Dose
+C67152,Trial Summary Parameter Test Name,Yes,C89081,Dosing Frequency,Dosing Frequency,Dose Frequency
+C67152,Trial Summary Parameter Test Name,Yes,C119561,ECG Continuous Monitoring,ECG Continuous Monitoring,ECG Continuous Monitoring Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C119562,ECG Planned Primary Lead,ECG Planned Primary Lead,ECG Planned Primary Lead for Study
+C67152,Trial Summary Parameter Test Name,Yes,C119564,ECG Read Method,ECG Read Method,ECG Read Method Degree of Automation
+C67152,Trial Summary Parameter Test Name,Yes,C119560,ECG Reading Blinded,ECG Reading Blinded,ECG Evaluator Blinding Parameters
+C67152,Trial Summary Parameter Test Name,Yes,C119566,ECG Replicates On-Treatment,ECG Replicates On-Treatment,ECG Replicates On-Treatment Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C119565,ECG Replicates at Baseline,ECG Replicates at Baseline,ECG Replicates at Baseline Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C119582,ECG Twave Algorithm,ECG Twave Algorithm,ECG T Wave Algorithm
+C67152,Trial Summary Parameter Test Name,Yes,C119563,ECG Used Same Lead,ECG Used Same Lead,ECG Used Same Lead Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C126059,EMA Decision Number for PIP,EMA Decision Number for PIP,EMA Decision Number for Pediatric Investigation Plan
+C67152,Trial Summary Parameter Test Name,Yes,C228337,EU EMA Medical Device Classification,EU EMA Medical Device Classification,EU EMA Medical Device Classification
+C67152,Trial Summary Parameter Test Name,Yes,C127791,Email Address for XML File,Email Address for XML File,E-mail Address for XML File Feedback
+C67152,Trial Summary Parameter Test Name,Yes,C171505,Epi/Pandemic Related Disruption Ind,Epi/Pandemic Related Disruption Ind; Epidemic Related Disruption Indicator,Epidemic or Pandemic Related Disruption Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C126060,EudraCT Resubmission Indicator,EudraCT Resubmission Indicator,EudraCT Resubmission Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C126061,EudraVigilance Sender ID,EudraVigilance Sender ID,EudraVigilance Sender Identifier
+C67152,Trial Summary Parameter Test Name,Yes,C126090,EudraVigilance Sender Organization,EudraVigilance Sender Organization,EudraVigilance Sender Organization Name
+C67152,Trial Summary Parameter Test Name,Yes,C127792,Expanded Access Record NCT Number,Expanded Access Record NCT Number,Clinicaltrials.gov NCT Number for the Expanded Access Record
+C67152,Trial Summary Parameter Test Name,Yes,C127793,Expanded Access Status,Expanded Access Status,Trial Expanded Access Status
+C67152,Trial Summary Parameter Test Name,Yes,C98724,Exploratory Outcome Measure,Exploratory Outcome Measure,Exploratory Outcome Measure
+C67152,Trial Summary Parameter Test Name,Yes,C139274,Extension Trial Indicator,Extension Trial Indicator,Extension Trial Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C156603,FDA Technical Specification,FDA Technical Specification,FDA Technical Specification Name and Version
+C67152,Trial Summary Parameter Test Name,Yes,C123629,FDA-Regulated Device Study Indicator,FDA-Regulated Device Study Indicator,FDA-Regulated Device Study Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C123630,FDA-Regulated Drug Study Indicator,FDA-Regulated Drug Study Indicator,FDA-Regulated Drug Study Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C98737,Healthy Subject Indicator,Healthy Subject Indicator,Healthy Subject Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C98746,Intervention Model,Intervention Model,Intervention Model
+C67152,Trial Summary Parameter Test Name,Yes,C98747,Intervention Type,Intervention Type,Intervention Type
+C67152,Trial Summary Parameter Test Name,Yes,C41161,Investigational Therapy or Treatment,Investigational Interventional; Investigational Therapy or Treatment,Protocol Agent
+C67152,Trial Summary Parameter Test Name,Yes,C228336,Japan PMDA Medical Device Classification,Japan PMDA Medical Device Classification,Japan PMDA Medical Device Classification
+C67152,Trial Summary Parameter Test Name,Yes,C228091,Medical Device Trial Stage,Medical Device Trial Stage,Medical Device Trial Stage
+C67152,Trial Summary Parameter Test Name,Yes,C127794,Multiple Site EU State Trial Indicator,Multiple Site EU State Trial Indicator,Multiple Site European Union State Trial Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C171506,Name of Epi/Pandemic,Name of Epi/Pandemic; Name of Epidemic and/or Pandemic,Name of Epidemic or Pandemic
+C67152,Trial Summary Parameter Test Name,Yes,C126063,Number of Groups/Cohorts,Number of Groups/Cohorts,Number of Groups or Cohorts
+C67152,Trial Summary Parameter Test Name,Yes,C127795,Number of Trial Sites EU State,Number of Trial Sites EU State,Number of Trial Sites within European Union State
+C67152,Trial Summary Parameter Test Name,Yes,C126066,Obs Study Population Description,Obs Study Population Description,Observational Study Population Description
+C67152,Trial Summary Parameter Test Name,Yes,C126068,Obs Study Sampling Method Description,Obs Study Sampling Method Description,Observational Study Sampling Method Description
+C67152,Trial Summary Parameter Test Name,Yes,C126064,Observational Model,Observational Model,Observational Model
+C67152,Trial Summary Parameter Test Name,Yes,C126067,Observational Study Sampling Method,Observational Study Sampling Method,Observational Study Sampling Method
+C67152,Trial Summary Parameter Test Name,Yes,C126065,Observational Time Perspective,Observational Time Perspective,Observational Time Perspective of Study
+C67152,Trial Summary Parameter Test Name,Yes,C204699,Ongoing Study Indicator,Ongoing Study Indicator,Ongoing Study Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C126069,Pediatric Investigation Plan Indicator,Pediatric Investigation Plan Indicator,Pediatric Investigation Plan Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C123631,Pediatric Postmarket Study Indicator,Pediatric Postmarket Study Indicator,Pediatric Postmarket Study Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C123632,Pediatric Study Indicator,Pediatric Study Indicator,Pediatric Study Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C98768,Pharmacologic Class,Pharmacologic Class,Pharmacological Class of Investigational Therapy
+C67152,Trial Summary Parameter Test Name,Yes,C98770,Planned Country of Investigational Sites,Planned Country of Investigational Sites,Planned Country of Investigational Site
+C67152,Trial Summary Parameter Test Name,Yes,C49694,Planned Maximum Age of Subjects,Planned Maximum Age of Subjects,Planned Maximum Age of Subjects
+C67152,Trial Summary Parameter Test Name,Yes,C49693,Planned Minimum Age of Subjects,Planned Minimum Age of Subjects,Planned Minimum Age of Subjects
+C67152,Trial Summary Parameter Test Name,Yes,C98771,Planned Number of Arms,Planned Number of Arms,Planned Number of Arms
+C67152,Trial Summary Parameter Test Name,Yes,C49692,Planned Number of Subjects,Anticipated Enrollment; Planned Enrollment; Planned Number of Subjects; Target Enrollment,Planned Subject Number
+C67152,Trial Summary Parameter Test Name,Yes,C139276,Planned Treatment Duration,Planned Treatment Duration,Planned Treatment Duration
+C67152,Trial Summary Parameter Test Name,Yes,C127796,Planned Trial Duration,Planned Trial Duration,Planned Trial Duration
+C67152,Trial Summary Parameter Test Name,Yes,C139275,Post Authorization Safety Study Ind,Post Authorization Safety Study Ind,Post Authorization Safety Study Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C98772,Primary Outcome Measure,Primary Outcome Measure,Primary Outcome Measure
+C67152,Trial Summary Parameter Test Name,Yes,C126062,Protocol Keyword,Protocol Keyword,Protocol Keyword
+C67152,Trial Summary Parameter Test Name,Yes,C139277,Protocol Risk Assessment,Protocol Risk Assessment,Protocol Risk Assessment
+C67152,Trial Summary Parameter Test Name,Yes,C127797,PubMed ID for Citation Used in Study,PubMed ID for Citation Used in Study,PubMed Unique Identifier
+C67152,Trial Summary Parameter Test Name,Yes,C98775,Randomization Quotient,Randomization Quotient,Randomization Quotient
+C67152,Trial Summary Parameter Test Name,Yes,C126070,Rare Disease Indicator,Rare Disease Indicator,Rare Disease Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C98714,Registry Identifier,Registry Identifier,Clinical Trial Registry Identifier
+C67152,Trial Summary Parameter Test Name,Yes,C117961,Relapse Criteria,Relapse Criteria,Relapse Criteria
+C67152,Trial Summary Parameter Test Name,Yes,C127798,Request for XML Copy of Study Indicator,Request for XML Copy of Study Indicator,Study Saved as XML Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C126071,Resubmission Letter,Resubmission Letter,Resubmission Letter
+C67152,Trial Summary Parameter Test Name,Yes,C126072,Retained Biospecimen Description,Retained Biospecimen Description,Retained Biospecimen Description
+C67152,Trial Summary Parameter Test Name,Yes,C38114,Route of Administration,Route of Administration,Route of Administration
+C67152,Trial Summary Parameter Test Name,Yes,C156604,SDTM IG Version,SDTM IG Version; SDTM Implementation Guide Version; SDTMIG Version,Study Data Tabulation Model Implementation Guide Version
+C67152,Trial Summary Parameter Test Name,Yes,C156605,SDTM Version,SDTM Version,Study Data Tabulation Model Version
+C67152,Trial Summary Parameter Test Name,Yes,C189317,SDTMIG Medical Device Version,SDTM IG Medical Device Version; SDTM Implementation Guide Medical Device Version; SDTMIG Medical Device Version; SDTMIG-MD Version,SDTM Implementation Guide Medical Device Version
+C67152,Trial Summary Parameter Test Name,Yes,C126073,SUSAR Reporting to EVCTM Indicator,SUSAR Reporting to EVCTM Indicator,SUSAR Reporting to EudraVigiliance Clinical Trial Module Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C126074,SUSAR Reporting to NCA Indicator,SUSAR Reporting to NCA Indicator,SUSAR Reporting to National Competent Authority Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C98781,Secondary Outcome Measure,Secondary Outcome Measure,Secondary Outcome Measure
+C67152,Trial Summary Parameter Test Name,Yes,C127799,Secure Delivery XML Required Indicator,Secure Delivery XML Required Indicator,Requires Secure Email Delivery of XML Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C117962,Severity Criteria,Severity Criteria,Severity Criteria
+C67152,Trial Summary Parameter Test Name,Yes,C49696,Sex of Participants,Sex of Participants,Sex of Study Group
+C67152,Trial Summary Parameter Test Name,Yes,C127800,Single Site EU State Trial Indicator,Single Site EU State Trial Indicator,Single Site European Union State Trial Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C135009,Sponsor's Study Reference ID,Sponsor's Study Reference ID,Sponsor Study Reference Identifier
+C67152,Trial Summary Parameter Test Name,Yes,C98783,Stable Disease Minimum Duration,Stable Disease Minimum Duration,Stable Disease Minimum Duration
+C67152,Trial Summary Parameter Test Name,Yes,C16153,Stratification Factor,Stratification Factor,Stratification Factors
+C67152,Trial Summary Parameter Test Name,Yes,C90462,Study End Date,Study End Date,Clinical Study End Date
+C67152,Trial Summary Parameter Test Name,Yes,C69208,Study Start Date,Study Start Date,Study Start Date
+C67152,Trial Summary Parameter Test Name,Yes,C49698,Study Stop Rules,Study Stop Rules,Study Stop Rule
+C67152,Trial Summary Parameter Test Name,Yes,C142175,Study Type,Study Type; Study Type Classification,Study Type
+C67152,Trial Summary Parameter Test Name,Yes,C126075,Substudy Details,Substudy Details,Substudy Details
+C67152,Trial Summary Parameter Test Name,Yes,C126076,Substudy Planned Indicator,Substudy Planned Indicator,Substudy Planned Indicator
+C67152,Trial Summary Parameter Test Name,Yes,C126077,Target Follow-Up Duration,Target Follow-Up Duration,Planned Follow-Up Duration
+C67152,Trial Summary Parameter Test Name,Yes,C101302,Therapeutic Area,Therapeutic Area,Therapeutic Area
+C67152,Trial Summary Parameter Test Name,Yes,C204700,Tobacco IG Version,Tobacco IG Version; Tobacco Implementation Guide Version,CDISC Tobacco Implementation Guide Version
+C67152,Trial Summary Parameter Test Name,Yes,C210153,Tobacco Product,Tobacco Product,Tobacco Product
+C67152,Trial Summary Parameter Test Name,Yes,C49658,Trial Blinding Schema,Study Blinding Design; Study Blinding Schema; Study Masking Design; Trial Blinding Design; Trial Blinding Schema; Trial Masking Design,Trial Blinding Schema
+C67152,Trial Summary Parameter Test Name,Yes,C112038,Trial Disease/Condition Indication,Indication for Use; Trial Disease/Condition Indication; Trial Disease/Condition Indication Description,Trial Indication
+C67152,Trial Summary Parameter Test Name,Yes,C163559,Trial Exploratory Objective,Study Exploratory Objective; Trial Exploratory Objective,Trial Exploratory Objective
+C67152,Trial Summary Parameter Test Name,Yes,C49652,Trial Intent Type,Trial Intent Type,Clinical Study by Intent
+C67152,Trial Summary Parameter Test Name,Yes,C49697,Trial Length,Trial Length,Trial Length
+C67152,Trial Summary Parameter Test Name,Yes,C48281,Trial Phase Classification,Trial Phase; Trial Phase Classification,Trial Phase
+C67152,Trial Summary Parameter Test Name,Yes,C85826,Trial Primary Objective,Study Primary Objective; Trial Primary Objective,Trial Primary Objective
+C67152,Trial Summary Parameter Test Name,Yes,C85827,Trial Secondary Objective,Study Secondary Objective; Trial Secondary Objective,Trial Secondary Objective
+C67152,Trial Summary Parameter Test Name,Yes,C49802,Trial Title,Official Study Title; Study Title; Trial Title,Trial Title
+C67152,Trial Summary Parameter Test Name,Yes,C49660,Trial Type,Trial Scope; Trial Type,Trial Type
+C67152,Trial Summary Parameter Test Name,Yes,C25196,Trial is Randomized,Trial is Randomized,Randomization
+C67152,Trial Summary Parameter Test Name,Yes,C127801,URL Related to Study,URL Related to Study,Study Protocol Uniform Resource Locator
+C67152,Trial Summary Parameter Test Name,Yes,C127802,URL Related to Study Description,URL Related to Study Description,Study Protocol Uniform Resource Locator Description
+C67152,Trial Summary Parameter Test Name,Yes,C112278,US FDA Medical Device Classification,FDA Device Classification,FDA Device Classification
+C71113,Frequency,Yes,C64526,1 TIME PER WEEK,One Time Per Week,Once Weekly
+C71113,Frequency,Yes,C139179,10 DAYS PER MONTH,10 Days Monthly,Ten Days Per Month
+C71113,Frequency,Yes,C176288,2 TIMES PER CYCLE,,Two Times Per Cycle
+C71113,Frequency,Yes,C64497,2 TIMES PER WEEK,BIS; Twice per week,Twice Weekly
+C71113,Frequency,Yes,C98861,2 TIMES PER YEAR,2 Times Per Year,Two Times Yearly
+C71113,Frequency,Yes,C176289,3 TIMES PER CYCLE,,Three Times Per Cycle
+C71113,Frequency,Yes,C98859,3 TIMES PER MONTH,3 Times Per Month,Three Times Monthly
+C71113,Frequency,Yes,C64528,3 TIMES PER WEEK,Three times a week; TIS,Three Times Weekly
+C71113,Frequency,Yes,C98860,3 TIMES PER YEAR,3 Times Per Year,Three Times Yearly
+C71113,Frequency,Yes,C98852,4 TIMES PER MONTH,4 Times Per Month,Four Times Monthly
+C71113,Frequency,Yes,C64531,4 TIMES PER WEEK,4 times per week; QIS,Four Times Weekly
+C71113,Frequency,Yes,C98853,4 TIMES PER YEAR,4 Times Per Year,Four Times Yearly
+C71113,Frequency,Yes,C98849,5 TIMES PER DAY,5 Times Daily,Five Times Daily
+C71113,Frequency,Yes,C98850,5 TIMES PER MONTH,5 Times Per Month,Five Times Monthly
+C71113,Frequency,Yes,C85552,5 TIMES PER WEEK,5 Times Per Week,Five Times Weekly
+C71113,Frequency,Yes,C98851,5 TIMES PER YEAR,5 Times Per Year,Five Times Yearly
+C71113,Frequency,Yes,C98855,6 TIMES PER DAY,6 Times Daily,Six Times Daily
+C71113,Frequency,Yes,C98856,6 TIMES PER MONTH,6 Times Per Month,Six Times Monthly
+C71113,Frequency,Yes,C98857,6 TIMES PER WEEK,6 Times Per Week,Six Times Weekly
+C71113,Frequency,Yes,C98858,6 TIMES PER YEAR,6 Times Per Year,Six Times Yearly
+C71113,Frequency,Yes,C139180,7 TIMES PER DAY,7 Times Daily,Seven Times Per Day
+C71113,Frequency,Yes,C98854,7 TIMES PER WEEK,7 Times Per Week,Seven Times Weekly
+C71113,Frequency,Yes,C139181,8 TIMES PER DAY,8 Times Daily,Eight Times Per Day
+C71113,Frequency,Yes,C139182,9 TIMES PER DAY,9 Times Daily,Nine Times Per Day
+C71113,Frequency,Yes,C64636,AD LIBITUM,Ad Libitum,As Much as Desired
+C71113,Frequency,Yes,C64496,BID,BD; Twice per day,Twice Daily
+C71113,Frequency,Yes,C71129,BIM,Twice per month,Twice Per Month
+C71113,Frequency,Yes,C53279,CONTINUOUS,Continuous,Continue
+C71113,Frequency,Yes,C189433,EVERY 10 WEEKS,Every 10 Weeks; Q10S,Every Ten Weeks
+C71113,Frequency,Yes,C189435,EVERY 10 YEARS,,Every Ten Years
+C71113,Frequency,Yes,C161332,EVERY 12 WEEKS,Q12S,Every Twelve Weeks
+C71113,Frequency,Yes,C189434,EVERY 13 WEEKS,Every 13 Weeks; Q13S,Every Thirteen Weeks
+C71113,Frequency,Yes,C161336,EVERY 16 WEEKS,Q16S,Every Sixteen Weeks
+C71113,Frequency,Yes,C71127,EVERY 2 WEEKS,Every 2 weeks; Q2S,Every Two Weeks
+C71113,Frequency,Yes,C228253,EVERY 2 YEARS,,Every Two Years
+C71113,Frequency,Yes,C64535,EVERY 3 WEEKS,Every 3 weeks; Q3S,Every Three Weeks
+C71113,Frequency,Yes,C161333,EVERY 3 YEARS,,Every Three Years
+C71113,Frequency,Yes,C64529,EVERY 4 WEEKS,Every 4 weeks; Q4S,Every Four Weeks
+C71113,Frequency,Yes,C189432,EVERY 4 YEARS,,Every Four Years
+C71113,Frequency,Yes,C103390,EVERY 5 WEEKS,Every 5 weeks; Q5S,Every Five Weeks
+C71113,Frequency,Yes,C161334,EVERY 5 YEARS,,Every Five Years
+C71113,Frequency,Yes,C89788,EVERY 6 WEEKS,Every 6 Weeks; Q6S,Every Six Weeks
+C71113,Frequency,Yes,C228254,EVERY 6 YEARS,,Every Six Years
+C71113,Frequency,Yes,C116149,EVERY 7 WEEKS,Every 7 weeks; Q7S,Every Seven Weeks
+C71113,Frequency,Yes,C228255,EVERY 7 YEARS,,Every Seven Years
+C71113,Frequency,Yes,C103389,EVERY 8 WEEKS,Every 8 weeks; Q8S,Every Eight Weeks
+C71113,Frequency,Yes,C201379,EVERY 8 YEARS,,Every Eight Years
+C71113,Frequency,Yes,C154484,EVERY AFTERNOON,,Every Afternoon
+C71113,Frequency,Yes,C160957,EVERY EVENING,,Every Evening
+C71113,Frequency,Yes,C67069,EVERY WEEK,Every week; Per Week; QS,Weekly
+C71113,Frequency,Yes,C71325,INTERMITTENT,Intermittent,Intermittent
+C71113,Frequency,Yes,C64954,OCCASIONAL,Occasional,Infrequent
+C71113,Frequency,Yes,C64576,ONCE,,Once
+C71113,Frequency,Yes,C74924,PA,/Year; Every Year; Per Annum; Per Year,Per Year
+C71113,Frequency,Yes,C64499,PRN,As needed,As Needed
+C71113,Frequency,Yes,C64500,Q10H,Every 10 hours,Every Ten Hours
+C71113,Frequency,Yes,C64501,Q11H,Every 11 hours,Every Eleven Hours
+C71113,Frequency,Yes,C64502,Q12H,Every 12 hours,Every Twelve Hours
+C71113,Frequency,Yes,C64503,Q13H,Every 13 hours,Every Thirteen Hours
+C71113,Frequency,Yes,C64504,Q14H,Every 14 hours,Every Fourteen Hours
+C71113,Frequency,Yes,C64505,Q15H,Every 15 hours,Every Fifteen Hours
+C71113,Frequency,Yes,C64506,Q16H,Every 16 hours,Every Sixteen Hours
+C71113,Frequency,Yes,C64507,Q17H,Every 17 hours,Every Seventeen Hours
+C71113,Frequency,Yes,C64508,Q18H,Every 18 hours,Every Eighteen Hours
+C71113,Frequency,Yes,C64509,Q19H,Every 19 hours,Every Nineteen Hours
+C71113,Frequency,Yes,C64511,Q20H,Every 20 hours,Every Twenty Hours
+C71113,Frequency,Yes,C64512,Q21H,Every 21 hours,Every Twenty-One Hours
+C71113,Frequency,Yes,C64513,Q22H,Every 22 hours,Every Twenty-Two Hours
+C71113,Frequency,Yes,C64514,Q23H,Every 23 hours,Every Twenty-Three Hours
+C71113,Frequency,Yes,C64515,Q24H,Every 24 hours,Every Twenty-Four Hours
+C71113,Frequency,Yes,C64516,Q2H,Every 2 hours,Every Two Hours
+C71113,Frequency,Yes,C64536,Q2M,Every two months,Every Two Months
+C71113,Frequency,Yes,C89791,Q36H,Every 36 Hours,Every Thirty-six Hours
+C71113,Frequency,Yes,C64533,Q3D,Every 3 days,Every Three Days
+C71113,Frequency,Yes,C64517,Q3H,Every 3 hours,Every Three Hours
+C71113,Frequency,Yes,C64537,Q3M,Every 3 months,Every Three Months
+C71113,Frequency,Yes,C139183,Q45MIN,Every 45 Minutes,Every Forty-Five Minutes
+C71113,Frequency,Yes,C89790,Q48H,Every 48 Hours,Every Forty-eight Hours
+C71113,Frequency,Yes,C64534,Q4D,Every 4 days,Every Four Days
+C71113,Frequency,Yes,C64518,Q4H,Every 4 hours,Every Four Hours
+C71113,Frequency,Yes,C64538,Q4M,Every 4 months,Every Four Months
+C71113,Frequency,Yes,C71124,Q5D,Every 5 days,Every Five Days
+C71113,Frequency,Yes,C64519,Q5H,Every 5 hours,Every Five Hours
+C71113,Frequency,Yes,C161335,Q6D,,Every Six Days
+C71113,Frequency,Yes,C64520,Q6H,Every 6 hours,Every Six Hours
+C71113,Frequency,Yes,C89789,Q6M,Every 6 Months,Every Six Months
+C71113,Frequency,Yes,C174288,Q72H,Every 72 hours,Every Seventy Two Hours
+C71113,Frequency,Yes,C139177,Q7D,Every 7 Days,Every Seven Days
+C71113,Frequency,Yes,C64521,Q7H,Every 7 hours,Every Seven Hours
+C71113,Frequency,Yes,C64523,Q8H,Every 8 hours,Every Eight Hours
+C71113,Frequency,Yes,C189436,Q96H,Every 96 Hours,Every Ninety-Six Hours
+C71113,Frequency,Yes,C64524,Q9H,Every 9 hours,Every Nine Hours
+C71113,Frequency,Yes,C64595,QAM,Every Morning,QAM
+C71113,Frequency,Yes,C25473,QD,/day; Daily; Per Day,Daily
+C71113,Frequency,Yes,C64510,QH,Every hour,Every Hour
+C71113,Frequency,Yes,C64593,QHS,,Hour of Sleep
+C71113,Frequency,Yes,C64530,QID,4 times per day,Four Times Daily
+C71113,Frequency,Yes,C64498,QM,Every Month; Per Month,Monthly
+C71113,Frequency,Yes,C139178,QN,,Every Night
+C71113,Frequency,Yes,C64525,QOD,Every other day; Every Second Day; Every Two Days; Q2D,Every Other Day
+C71113,Frequency,Yes,C64596,QPM,,QPM
+C71113,Frequency,Yes,C156502,THRICE,,Thrice
+C71113,Frequency,Yes,C64527,TID,3 times per day,Three Times Daily
+C71113,Frequency,Yes,C65134,TWICE,,Twice
+C71113,Frequency,Yes,C17998,UNKNOWN,U; UNK; Unknown,Unknown
+C71620,Unit,Yes,C25613,%,Percentage,Percentage
+C71620,Unit,Yes,C117963,% INHIBITION,Percent Inhibition,Percent Inhibition
+C71620,Unit,Yes,C48571,%(v/v),Percent Volume per Volume; vol%,Percent Volume per Volume
+C71620,Unit,Yes,C48527,%(w/v),Percent Weight per Volume,Percent Mass per Volume
+C71620,Unit,Yes,C48528,%(w/w),Percent Weight per Weight,Percent Mass per Mass
+C71620,Unit,Yes,C187981,%*min/h,min*%/h,Percentage times Minute per Hour
+C71620,Unit,Yes,C114240,%/min,Percent per Minute,Percent per Minute
+C71620,Unit,Yes,C163560,%/s,Percent per Second,Percent per Second
+C71620,Unit,Yes,C201486,(mmHg*min/L)*m2,mmHg*min*m2/L,Millimeter Mercury times Minute per Liter times Square Meter
+C71620,Unit,Yes,C158699,/10 HPFs,Per 10 High Powered Fields,Per 10 High Powered Fields
+C71620,Unit,Yes,C202453,/100 Cells,,Per 100 Cells
+C71620,Unit,Yes,C209700,/100 Enterocytes,,per 100 Enterocytes
+C71620,Unit,Yes,C102695,/100 HPFs,Per 100 High Powered Fields,Per 100 High Powered Fields
+C71620,Unit,Yes,C191358,/100 RBC,,Per 100 Red Blood Cells
+C71620,Unit,Yes,C67219,/100 WBC,Per 100 White Blood Cells,Per 100 White Blood Cells
+C71620,Unit,Yes,C199995,/100x FIELD,per 100x Field,Per 100x Field
+C71620,Unit,Yes,C123634,/10^3,,Per Thousand
+C71620,Unit,Yes,C191359,/10^3 RBC,/1000 RBC,Per Thousand Red Blood Cells
+C71620,Unit,Yes,C135515,/10^4,,Per Ten Thousand
+C71620,Unit,Yes,C135516,/10^5,,Per Hundred Thousand
+C71620,Unit,Yes,C184719,/10^6,,Per Million
+C71620,Unit,Yes,C189646,/2 mm2,,Per Two Square Millimeters
+C71620,Unit,Yes,C132472,/200 HPFs,Per 200 High Powered Fields,Per 200 High Powered Fields
+C71620,Unit,Yes,C132473,/2000 RBC,/2x10^3 RBC,Per 2000 Red Blood Cells
+C71620,Unit,Yes,C132474,/2500 WBC,,Per 2500 White Blood Cells
+C71620,Unit,Yes,C122197,/4.0 mL,,per 4.0 Milliliters
+C71620,Unit,Yes,C132475,/40 HPFs,Per 40 High Powered Fields,Per 40 High Powered Fields
+C71620,Unit,Yes,C191355,/400 Cells,,Per 400 Cells
+C71620,Unit,Yes,C202452,/50 Cells,,Per 50 Cells
+C71620,Unit,Yes,C132476,/500 WBC,,Per 500 White Blood Cells
+C71620,Unit,Yes,C170636,/5x10^4 WBC,,"Per 50,000 White Blood Cells"
+C71620,Unit,Yes,C122198,/7.5 mL,,per 7.5 Milliliters
+C71620,Unit,Yes,C202454,/Cell,,Per Cell
+C71620,Unit,Yes,C209701,/EXOME,/Whole Exome; /Whole-Exome,Per Exome
+C71620,Unit,Yes,C96619,/HPF,Per High Powered Field,Per High Powered Field
+C71620,Unit,Yes,C96620,/LPF,Per Low Powered Field,Per Low Powered Field
+C71620,Unit,Yes,C130187,/LSQN,/Large Square Neubauer,Per Large Square Neubauer Chamber
+C71620,Unit,Yes,C176387,/MBP,/10^6 BP; /Mb; /Mbp; Per Megabase Pair,Per Megabase Pair
+C71620,Unit,Yes,C204701,/PLATE,Per Culture Plate; Per Plate,Per Plate
+C71620,Unit,Yes,C105516,/VF,Per Visual Field,Per Visual Field
+C71620,Unit,Yes,C214758,/WELL,/Well; Per Culture Plate Well; Per Well,Per Culture Plate Well
+C71620,Unit,Yes,C198368,/animal,Per Animal,Per Animal
+C71620,Unit,Yes,C204709,/cm3,,Per Cubic Centimeter
+C71620,Unit,Yes,C135517,/cmH2O,,Per Centimeter of Water
+C71620,Unit,Yes,C25473,/day,/day; Daily; Per Day,Daily
+C71620,Unit,Yes,C198369,/g,Per Gram,Per Gram
+C71620,Unit,Yes,C66966,/h,Per Hour,Per Hour
+C71620,Unit,Yes,C120844,/kg,,Per Kilogram
+C71620,Unit,Yes,C66967,/min,,Per Minute
+C71620,Unit,Yes,C130188,/mm,,Per Millimeter
+C71620,Unit,Yes,C122199,/mm2,,per Square Millimeter
+C71620,Unit,Yes,C64498,/month,Every Month; Per Month,Monthly
+C71620,Unit,Yes,C161490,/ms,1/ms; ms^-1; Reciprocal of Millisecond,Per Millisecond
+C71620,Unit,Yes,C66965,/s,/sec,Per Second
+C71620,Unit,Yes,C214759,/um2,,per Square Micrometer
+C71620,Unit,Yes,C67069,/wk,Every week; Per Week; QS,Weekly
+C71620,Unit,Yes,C127804,1/(s*kPa),/(s*kPa),One per Second Times Kilopascal
+C71620,Unit,Yes,C199993,10 IU/mL,10^1 IU/mL; Ten International Units per Milliliter,Ten International Units per Milliliter
+C71620,Unit,Yes,C199992,10 copies/mL,10^1 copies/mL; Ten Copies per Milliliter,Ten Copies per Milliliter
+C71620,Unit,Yes,C71185,100 IU/mL,100 International units/Milliliter; 10^2 IU/mL; 10^5 IU/L,100 International Units per Milliliter
+C71620,Unit,Yes,C199994,100 copies/mL,10^2 copies/mL; Hundred copies per Milliliter,Hundred Copies per Milliliter
+C71620,Unit,Yes,C198371,10^10 IU/mL,Ten Billion International Units per Milliliter,Ten Billion International Units per Milliliter
+C71620,Unit,Yes,C198370,10^10 copies/mL,Ten Billion Copies per Milliliter,Ten Billion Copies per Milliliter
+C71620,Unit,Yes,C198372,10^10 vp/dose,10^10 Viral Particles/dose,Ten Billion Viral Particles per Dose
+C71620,Unit,Yes,C198373,10^10 vp/mL,10^10 Viral Particles/mL,Ten Billion Viral Particles per Milliliter
+C71620,Unit,Yes,C105517,10^10/L,10^4/mm3; 10^4/uL; 10^7/mL,Ten Billion Per Liter
+C71620,Unit,Yes,C105488,10^11/L,10^5/mm3; 10^5/uL; 10^8/mL,Hundred Billion Per Liter
+C71620,Unit,Yes,C105518,10^12 IU/L,Tera International Unit per Liter; TIU/L,Tera International Unit Per Liter
+C71620,Unit,Yes,C67308,10^12/L,/pL; 1/pL; 10^6/mm3; 10^6/uL; M/uL; Mill/mcL; T/L; Tera/L; TI/L,Million per Microliter
+C71620,Unit,Yes,C68895,10^3 CFU,Thousand CFU; Thousand Colony Forming Units,Thousand Colony Forming Units
+C71620,Unit,Yes,C68899,10^3 CFU/g,Thousand CFU/g; Thousand Colony Forming Units per Gram,Thousand Colony Forming Units per Gram
+C71620,Unit,Yes,C68903,10^3 CFU/mL,Thousand CFU/mL; Thousand Colony Forming Units per Milliliter,Thousand Colony Forming Units per Milliliter
+C71620,Unit,Yes,C98788,10^3 DNA copies/mL,,Thousand DNA Copies per Milliliter
+C71620,Unit,Yes,C198374,10^3 IU/mL,Thousand International Units per Milliliter,Thousand International Units per Milliliter
+C71620,Unit,Yes,C98790,10^3 RNA copies/mL,,Thousand RNA Copies per Milliliter
+C71620,Unit,Yes,C187975,10^3 Therapeutic Cells,,Thousand Therapeutic Cells Dosing Unit
+C71620,Unit,Yes,C100897,10^3 copies/mL,,Thousand Copies per Milliliter
+C71620,Unit,Yes,C71187,10^3 organisms,Thousand Organisms,Thousand Organisms
+C71620,Unit,Yes,C71190,10^3 organisms/g,Thousand Organisms per Gram; Thousand Organisms/g,Thousand Organisms per Gram
+C71620,Unit,Yes,C71195,10^3 organisms/mL,Thousand Organisms per Milliliter; Thousand Organisms/mL,Thousand Organisms per Milliliter
+C71620,Unit,Yes,C105519,10^3/L,/mL; 1/mL,Thousand Per Liter
+C71620,Unit,Yes,C98789,10^3/hpf,,Thousand per High Powered Field
+C71620,Unit,Yes,C158293,10^4 CFU,Ten Thousand CFU; Ten Thousand Colony Forming Units,Ten Thousand Colony Forming Units
+C71620,Unit,Yes,C166095,10^4 CFU/mL,Ten Thousand CFU/mL; Ten Thousand Colony Forming Units per Milliliter,Ten Thousand Colony Forming Units Per Liter
+C71620,Unit,Yes,C198376,10^4 IU/mL,Ten Thousand International Units per Milliliter,Ten Thousand International Units per Milliliter
+C71620,Unit,Yes,C198375,10^4 copies/mL,Ten Thousand Copies per Milliliter,Ten Thousand Copies per Milliliter
+C71620,Unit,Yes,C73771,10^4/L,,Thousand per Deciliter
+C71620,Unit,Yes,C98787,10^4/hpf,,Ten Thousand per High Powered Field
+C71620,Unit,Yes,C198377,10^5 CFU,Hundred Thousand CFU; Hundred Thousand Colony Forming Units,Hundred Thousand Colony Forming Units
+C71620,Unit,Yes,C181551,10^5 CFU/mL,Hundred Thousand CFU/mL; Hundred Thousand Colony Forming Units per Milliliter,Hundred Thousand Colony Forming Units per Milliliter
+C71620,Unit,Yes,C198379,10^5 IU/mL,Hundred Thousand International Units,Hundred Thousand International Units
+C71620,Unit,Yes,C187971,10^5 Therapeutic Cells,,Hundred Thousand Therapeutic Cells Dosing Unit
+C71620,Unit,Yes,C198378,10^5 copies/mL,Hundred Thousand copies per Milliliter,Hundred Thousand Copies per Milliliter
+C71620,Unit,Yes,C105490,10^5/L,10^2/mL,Hundred Thousand Per Liter
+C71620,Unit,Yes,C98743,10^5/hpf,,Hundred Thousand per High Powered Field
+C71620,Unit,Yes,C184715,10^5/kg,10^2/g; 10^5/kg,Hundred Thousand Per Kilogram
+C71620,Unit,Yes,C68896,10^6 CFU,Million CFU; Million Colony Forming Units,Million Colony Forming Units
+C71620,Unit,Yes,C68900,10^6 CFU/g,Million CFU/g; Million Colony Forming Units per Gram,Million Colony Forming Units per Gram
+C71620,Unit,Yes,C68904,10^6 CFU/mL,Million CFU/mL; Million Colony Forming Units per Milliliter,Million Colony Forming Units per Milliliter
+C71620,Unit,Yes,C98756,10^6 DNA copies/mL,,Million DNA Copies per Milliliter
+C71620,Unit,Yes,C67335,10^6 IU,Million International Units; Million IU,Million International Units
+C71620,Unit,Yes,C98757,10^6 IU/mL,,Million International Units per Milliliter
+C71620,Unit,Yes,C67268,10^6 PFU,One Million PFU; One Million Plaque Forming Units,Million Plaque Forming Units
+C71620,Unit,Yes,C98760,10^6 RNA copies/mL,,Million RNA Copies per Milliliter
+C71620,Unit,Yes,C150415,10^6 TCID 50/dose,10^6 50 Percent Tissue Culture Infective Dose per Dose,Million Tissue Culture Infectious Dose 50%
+C71620,Unit,Yes,C187973,10^6 Therapeutic Cells,,Million Therapeutic Cells Dosing Unit
+C71620,Unit,Yes,C67310,10^6 U,Million U; Million Units,Million Units
+C71620,Unit,Yes,C100898,10^6 copies/mL,,Million Copies per Milliliter
+C71620,Unit,Yes,C71188,10^6 organisms,Million Organisms,Million Organisms
+C71620,Unit,Yes,C71191,10^6 organisms/g,Million Organisms per Gram; Million Organisms/g,Million Organisms per Gram
+C71620,Unit,Yes,C71196,10^6 organisms/mL,Million Organisms per Milliliter; Million Organisms/mL,Million Organisms per Milliliter
+C71620,Unit,Yes,C71193,10^6 organisms/mg,Million Organisms per Milligram; Million Organisms/mg,Million Organisms per Milligram
+C71620,Unit,Yes,C130189,10^6/Ejaculate U,,Million Per Ejaculate Unit
+C71620,Unit,Yes,C67452,10^6/L,/mm3; /uL; 1/mm3; 1/uL; 10^3/mL; M/L; Mega/L,Thousand per Milliliter
+C71620,Unit,Yes,C98758,10^6/g,/ug; 1/ug; 10^3/mg; 10^9/kg,Million per Gram
+C71620,Unit,Yes,C98759,10^6/hpf,,Million per High Powered Field
+C71620,Unit,Yes,C198380,10^6/kg,10^3/g,Million per Kilogram
+C71620,Unit,Yes,C158294,10^7 CFU,Ten Million CFU; Ten Million Colony Forming Units,Ten Million Colony Forming Units
+C71620,Unit,Yes,C166096,10^7 CFU/mL,Ten Million CFU/mL; Ten Million Colony Forming Units per Milliliter,Ten Million Colony Forming Units Per Liter
+C71620,Unit,Yes,C198382,10^7 IU/mL,Ten Million International Units per Milliliter,Ten Million International Units per Milliliter
+C71620,Unit,Yes,C67265,10^7 PFU,Ten Million PFU; Ten Million Plaque Forming Units,Ten Million Plaque Forming Units
+C71620,Unit,Yes,C150416,10^7 TCID 50/dose,10^7 50 Percent Tissue Culture Infective Dose per Dose,Ten Million Tissue Culture Infectious Dose 50%
+C71620,Unit,Yes,C198381,10^7 copies/mL,Ten Million copies per Milliliter,Ten Million Copies per Milliliter
+C71620,Unit,Yes,C98786,10^7/L,10^6/dL,Ten Million per Liter
+C71620,Unit,Yes,C184717,10^7/kg,10/mg; 10^4/g,Ten Million Per Kilogram
+C71620,Unit,Yes,C198383,10^8 CFU,Hundred Million CFU; Hundred Million Colony Forming Units,Hundred Million Colony Forming Units
+C71620,Unit,Yes,C156119,10^8 IU,One Hundred Million International Units; One Hundred Million IU,Hundred Million International Units
+C71620,Unit,Yes,C198385,10^8 IU/mL,One Hundred Million International Units per Milliliter,One Hundred Million International Units per Milliliter
+C71620,Unit,Yes,C67266,10^8 PFU,Hundred Million PFU; Hundred Million Plaque Forming Units,Hundred Million Plaque Forming Units
+C71620,Unit,Yes,C150417,10^8 TCID 50/dose,10^8 50 Percent Tissue Culture Infective Dose per Dose,Hundred Million Tissue Culture Infectious Dose 50%
+C71620,Unit,Yes,C198384,10^8 copies/mL,One Hundred Million Copies per Milliliter,One Hundred Million Copies per Milliliter
+C71620,Unit,Yes,C105489,10^8/L,10^2/mm3; 10^2/uL; 10^5/mL,Hundred Million Per Liter
+C71620,Unit,Yes,C68897,10^9 CFU,Billion CFU; Billion Colony Forming Units,Billion Colony Forming Units
+C71620,Unit,Yes,C68901,10^9 CFU/g,Billion CFU/g; Billion Colony Forming Units per Gram,Billion Colony Forming Units per Gram
+C71620,Unit,Yes,C68905,10^9 CFU/mL,Billion CFU/mL; Billion Colony Forming Units per Milliliter,Billion Colony Forming Units per Milliliter
+C71620,Unit,Yes,C198387,10^9 IU/mL,Billion International Units per Milliliter,Billion International Units per Milliliter
+C71620,Unit,Yes,C67267,10^9 PFU,Billion PFU; Billion Plaque Forming Units,Billion Plaque Forming Units
+C71620,Unit,Yes,C187998,10^9 Therapeutic Cells,,Billion Therapeutic Cells Dosing Unit
+C71620,Unit,Yes,C198386,10^9 copies/mL,Billion Copies per Milliliter,Billion Copies per Milliliter
+C71620,Unit,Yes,C71189,10^9 organisms,Billion Organisms,Billion Organisms
+C71620,Unit,Yes,C71192,10^9 organisms/g,Billion Organisms per Gram; Billion Organisms/g,Billion Organisms per Gram
+C71620,Unit,Yes,C71197,10^9 organisms/mL,Billion Organisms per Milliliter; Billion Organisms/mL,Billion Organisms per Milliliter
+C71620,Unit,Yes,C71194,10^9 organisms/mg,Billion Organisms per Milligram; Billion Organisms/mg,Billion Organisms per Milligram
+C71620,Unit,Yes,C67255,10^9/L,/nL; 1/nL; 10^3/mm3; 10^3/uL; 10^6/mL; G/L; GI/L; Giga per Liter; Giga/L; K/cumm; Thou/mcL,Billion per Liter
+C71620,Unit,Yes,C163561,10^9/dose,,Billion per Dose
+C71620,Unit,Yes,C122200,10^9/g,/ng; 1/ng; 10^12/kg; 10^3/ug; 10^6/mg,Billion per Gram
+C71620,Unit,Yes,C198388,10^9/uL,10^12/mL; 10^15/L; 10^3/pL; 10^6/nL,Billion per Microliter
+C71620,Unit,Yes,C214761,ABC,Antibody Binding Capacity Unit,Antibody Binding Capacity Unit
+C71620,Unit,Yes,C122629,ACTUATION,Act Dosing Unit; Actuation Dosing Unit,Actuation Dosing Unit
+C71620,Unit,Yes,C77534,AFU,Arbitrary Fluorescence Unit,Arbitrary Fluorescence Units
+C71620,Unit,Yes,C209702,AGGREGATION UNIT,Arbitrary Aggregation Unit; AU,Aggregation Unit
+C71620,Unit,Yes,C48473,AMPULE,Ampule Dosing Unit,Ampule Dosing Unit
+C71620,Unit,Yes,C122202,APL U,[APL'U]; Immunoglobin A Phospholipid Units,IgA Phospholipid Unit
+C71620,Unit,Yes,C117965,APL U/mL,Immunoglobin A Phospholipid Units per Milliliter,Immunoglobin A Phospholipid Unit per Milliliter
+C71620,Unit,Yes,C25397,APPLICATION,Application Dosing Unit,Application Unit
+C71620,Unit,Yes,C161498,APS U,Immunoglobin A Phosphatidylserine Units; Phosphatidylserine IgA Antibody Unit,Phosphatidylserine IgA Antibody Unit
+C71620,Unit,Yes,C186219,APS U/mL,Immunoglobin A Phosphatidylserine Units/mL; Phosphatidylserine IgA Antibody Unit/mL,Phosphatidylserine IgA Antibody Unit per Milliliter
+C71620,Unit,Yes,C189642,ARMOUR UNIT,AU,Armour Unit
+C71620,Unit,Yes,C70504,AU/mL,Allergy Unit per Milliliter; kAU/L; kUA/L; UA/mL,Allergy Unit per Milliliter
+C71620,Unit,Yes,C73686,Absorbance U,Absorbance Unit; AU,Absorbance Unit
+C71620,Unit,Yes,C126078,Absorbance U/mL,AU/mL,Absorbance Unit per Milliliter
+C71620,Unit,Yes,C73687,Absorbance U/min,Absorbance Unit per Minute; AU/min,Absorbance Unit per Minute
+C71620,Unit,Yes,C70500,AgU/mL,Antigen Unit per Milliliter,Antigen Unit per Milliliter
+C71620,Unit,Yes,C122201,Anson U,AU,Anson Unit
+C71620,Unit,Yes,C111129,Antibody Unit,AU,Antibody Unit
+C71620,Unit,Yes,C75765,Arbitrary U,AU,Arbitrary Unit
+C71620,Unit,Yes,C191361,Arbitrary U/mL,AU/mL,Arbitrary Unit per Milliliter
+C71620,Unit,Yes,C48474,BAG,Bag Dosing Unit,Bag Dosing Unit
+C71620,Unit,Yes,C48475,BAR,Bar Dosing Unit,Bar Dosing Unit
+C71620,Unit,Yes,C70505,BAU,BAU; Bioequivalent Allergy Unit,Bioequivalent Allergy Unit
+C71620,Unit,Yes,C116235,BAU/mL,BAU/mL; Bioequivalent Allergy Unit per Milliliter,Bioequivalent Allergy Unit per Milliliter
+C71620,Unit,Yes,C116231,BE/mL,Biological Unit per Milliliter,Biological Allergy Unit per Milliliter
+C71620,Unit,Yes,C129002,BEAM BREAKS,,Beam Break Unit
+C71620,Unit,Yes,C111139,BISCUIT,Biscuit Dosing Unit,Biscuit Dosing Unit
+C71620,Unit,Yes,C111140,BLOCKS,,Block Unit of Distance
+C71620,Unit,Yes,C48476,BOLUS,Bolus Dosing Unit,Bolus Dosing Unit
+C71620,Unit,Yes,C48477,BOTTLE,Bottle Dosing Unit,Bottle Dosing Unit
+C71620,Unit,Yes,C151970,BOWL,Bowl Dosing Unit,Bowl Dosing Unit
+C71620,Unit,Yes,C48478,BOX,Box Dosing Unit,Box Dosing Unit
+C71620,Unit,Yes,C132477,BP,BASE PAIRS,Base Pair Unit
+C71620,Unit,Yes,C117966,BU,Bethesda Unit,Bethesda Unit
+C71620,Unit,Yes,C117967,BU/mL,Bethesda Unit per Milliliter,Bethesda Unit per Milliliter
+C71620,Unit,Yes,C189120,Binding Ab Unit,BAU; Binding Antibody Unit,Binding Antibody Unit
+C71620,Unit,Yes,C189647,Binding Ab Unit/mL,BAU/mL; Binding Antibody Unit per Milliliter,Binding Antibody Unit per Milliliter
+C71620,Unit,Yes,C42562,Bq,Becquerel,Becquerel
+C71620,Unit,Yes,C71165,Bq/L,Becquerel per Liter,Becquerel per Liter
+C71620,Unit,Yes,C70522,Bq/g,Becquerel per Gram,Becquerel per Gram
+C71620,Unit,Yes,C70521,Bq/kg,Becquerel per Kilogram,Becquerel per Kilogram
+C71620,Unit,Yes,C71167,Bq/mL,Becquerel per Milliliter; kBq/L; Kilobecquerel per Liter,Becquerel per Milliliter
+C71620,Unit,Yes,C70524,Bq/mg,Becquerel per Milligram; kBq/g; Kilobecquerel per Gram,Becquerel per Milligram
+C71620,Unit,Yes,C71166,Bq/uL,Becquerel per Microliter; kBq/mL; Kilobecquerel per Milliliter; MBq/L; Megabecquerel per Liter,Becquerel per Microliter
+C71620,Unit,Yes,C70523,Bq/ug,Becquerel per Microgram; Bq/mcg; Bq/ug; kBq/mg; Kilobecquerel per Milligram; MBq/g; Megabecquerel per Gram,Becquerel per Microgram
+C71620,Unit,Yes,C42559,C,Degree Celsius,Degree Celsius
+C71620,Unit,Yes,C67270,CAE Unit,Complement Activity Enzyme Unit,Complement Activity Enzyme Unit
+C71620,Unit,Yes,C48479,CAN,Can Dosing Unit,Can Dosing Unit
+C71620,Unit,Yes,C102405,CAPFUL,Capful Dosing Unit,Capful Dosing Unit
+C71620,Unit,Yes,C64696,CAPLET,Caplet Dosing Unit,Caplet Dosing Unit
+C71620,Unit,Yes,C48480,CAPSULE,cap; Capsule Dosing Unit,Capsule Dosing Unit
+C71620,Unit,Yes,C48481,CARTRIDGE,Cartridge Dosing Unit,Cartridge Dosing Unit
+C71620,Unit,Yes,C70535,CCID 50/dose,50 Percent Cell Culture Infective Dose per Dose,50 Percent Cell Culture Infective Dose per Dose
+C71620,Unit,Yes,C120845,CCID 50/mL,50 Percent Cell Culture Infective Dose per Milliliter,50 Percent Cell Culture Infective Dose per Milliliter
+C71620,Unit,Yes,C68898,CFU/g,Colony Forming Unit per Gram,Colony Forming Unit per Gram
+C71620,Unit,Yes,C68902,CFU/mL,Colony Forming Unit per Milliliter,Colony Forming Unit per Milliliter
+C71620,Unit,Yes,C128269,CGE,Cobalt Gray Equivalent,Cobalt Gray Equivalent
+C71620,Unit,Yes,C116244,CIGAR,Cigar Dosing Unit,Cigar Dosing Unit
+C71620,Unit,Yes,C116245,CIGARETTE,Cigarette Dosing Unit,Cigarette Dosing Unit
+C71620,Unit,Yes,C48483,COAT,Coat Dosing Unit,Coat Dosing Unit
+C71620,Unit,Yes,C48484,CONTAINER,Container Dosing Unit,Container Dosing Unit
+C71620,Unit,Yes,C54703,CUP,Cup Dosing Unit,Cup Dosing Unit
+C71620,Unit,Yes,C204702,CUTS/in,Cuts Per Inch,Cuts per Inch
+C71620,Unit,Yes,C48489,CYLINDER,Cylinder Dosing Unit,Cylinder Dosing Unit
+C71620,Unit,Yes,C48466,Ci,Curie,Curie
+C71620,Unit,Yes,C71170,Ci/L,Curie per Liter; Microcurie per Microliter; uCi/uL,Curie per Liter
+C71620,Unit,Yes,C70528,Ci/g,Curie per Gram; mCi/mg; Microcurie per Microgram; Millicurie per Milligram; uCi/ug,Curie per Gram
+C71620,Unit,Yes,C70529,Ci/kg,Curie per Kilogram; mCi/g; Microcurie per Milligram; Millicurie per Gram; uCi/mg,Curie per Kilogram
+C71620,Unit,Yes,C71172,Ci/mL,Curie per Milliliter,Curie per Milliliter
+C71620,Unit,Yes,C70531,Ci/mg,Curie per Milligram; mCi/ug; Millicurie per Microgram,Curie per Milligram
+C71620,Unit,Yes,C209703,Ci/mmol,mCi/umol; uCi/nmol,Curie per Millimole
+C71620,Unit,Yes,C71171,Ci/uL,Ci/mcL; Curie per Microliter,Curie per Microliter
+C71620,Unit,Yes,C70530,Ci/ug,Ci/mcg; Curie per Microgram,Curie per Microgram
+C71620,Unit,Yes,C42550,Coulomb,Coulomb,Coulomb
+C71620,Unit,Yes,C204703,Cu,Coresta Unit,Coresta Unit
+C71620,Unit,Yes,C25301,DAYS,,Day
+C71620,Unit,Yes,C70501,DAgU,D Antigen Unit,D Antigen Unit
+C71620,Unit,Yes,C70502,DAgU/mL,D Antigen Unit per Milliliter,D Antigen Unit per Milliliter
+C71620,Unit,Yes,C161494,DDU,D-Dimer Unit,D-Dimer Unit
+C71620,Unit,Yes,C100899,DIOPTER,Diopter,Diopter
+C71620,Unit,Yes,C82483,DIP,Dip Dosing Unit; Snuff Dosing Unit,Dip Dosing Unit
+C71620,Unit,Yes,C48490,DISK,Disk Dosing Unit,Disk Dosing Unit
+C71620,Unit,Yes,C98719,DNA copies/mL,DNA Copies per Milliliter,DNA Copies per Milliliter
+C71620,Unit,Yes,C170632,DNA copies/ug,,DNA Copies Per Microgram
+C71620,Unit,Yes,C73710,DPM,Disintegrations per Minute,Disintegration per Minute
+C71620,Unit,Yes,C161487,DRINK,Drink Dosing Unit,Drink Dosing Unit
+C71620,Unit,Yes,C69441,DROP,Drip,Drop
+C71620,Unit,Yes,C48492,DRUM,Drum Dosing Unit,Drum Dosing Unit
+C71620,Unit,Yes,C225759,E-CIGARETTE,eCigarette Dosing Unit; Electronic Cigarette Dosing Unit,Electronic Cigarette Dosing Unit
+C71620,Unit,Yes,C161491,ECL unit,Electrochemiluminescence Unit,Electrochemiluminescence Unit
+C71620,Unit,Yes,C122205,EIA unit,EIA value; Enzyme Immunoassay Unit,Enzyme Immunoassay Unit
+C71620,Unit,Yes,C70533,EID 50/dose,50 Percent Embryo Infective Dose per Dose,50 Percent Embryo Infective Dose per Dose
+C71620,Unit,Yes,C120847,EID 50/mL,50 Percent Embryo Infective Dose per Milliliter,50 Percent Embryo Infective Dose per Milliliter
+C71620,Unit,Yes,C68875,ELISA unit,Enzyme-Linked Immunosorbent Assay Unit,Enzyme-Linked Immunosorbent Assay Unit
+C71620,Unit,Yes,C68876,ELISA unit/dose,Enzyme-Linked Immunosorbent Assay Unit per Dose,Enzyme-Linked Immunosorbent Assay Unit per Dose
+C71620,Unit,Yes,C68877,ELISA unit/mL,Enzyme-Linked Immunosorbent Assay Unit per Milliliter,Enzyme-Linked Immunosorbent Assay Unit per Milliliter
+C71620,Unit,Yes,C186220,ENVELOPE,Envelope Dosing Unit,Envelope Dosing Unit
+C71620,Unit,Yes,C176384,EP U,European Pharmacopoeia Unit,European Pharmacopoeia Unit
+C71620,Unit,Yes,C96599,EU,Ehrlich Units; EU/dL,Ehrlich Unit
+C71620,Unit,Yes,C150901,EVENTS,,Event Unit
+C71620,Unit,Yes,C130046,Ejaculate U,,Ejaculate Unit
+C71620,Unit,Yes,C221688,Endotoxin U,Endotoxin Unit; EU,Endotoxin Unit
+C71620,Unit,Yes,C221689,Endotoxin U/mL,Endotoxin Unit per Milliliter; EU/mL,Endotoxin Unit per Milliliter
+C71620,Unit,Yes,C64778,Enzyme U,Enzyme Unit; EU,Enzyme Unit
+C71620,Unit,Yes,C147130,Enzyme U/L,Enzyme Unit/L; EU/L,Enzyme Unit per Liter
+C71620,Unit,Yes,C154856,Enzyme U/g Hb,Enzyme Unit per Gram of Hemoglobin; EU/g Hb,Enzyme Unit per Gram Hemoglobin
+C71620,Unit,Yes,C156467,Enzyme U/m2,,Enzyme Unit per Meter Squared
+C71620,Unit,Yes,C225760,Enzyme U/mg Protein,Enzyme U/mg Tprot; Enzyme Unit per Milligram of Protein,Enzyme Unit per Milligram of Protein
+C71620,Unit,Yes,C44277,F,Degree Fahrenheit,Degree Fahrenheit
+C71620,Unit,Yes,C96649,FEU,Fibrinogen Equivalent Units,Fibrinogen Equivalent Unit
+C71620,Unit,Yes,C75303,FFU,Focus-forming Units,Focus Forming Unit
+C71620,Unit,Yes,C189650,FFU/mL,Focus Forming Units/mL,Focus Forming Unit per Milliliter
+C71620,Unit,Yes,C53499,FILM,Film Dosing Unit,Film Dosing Unit
+C71620,Unit,Yes,C209704,FINGERTIP LENGTH UNIT,Fingertip Unit of Length; FTU,Fingertip Unit of Length
+C71620,Unit,Yes,C71321,FINGERTIP UNIT,Fingertip Dosing Unit; FTU,Fingertip Dosing Unit
+C71620,Unit,Yes,C163045,FIU,Fluorescence Intensity Unit; MFI,Fluorescence Intensity Unit
+C71620,Unit,Yes,C42552,Farad,Farad,Farad
+C71620,Unit,Yes,C106524,Frames/s,F/s; FPS; Frames per Second; Frames/sec,Frames Per Second
+C71620,Unit,Yes,C70513,GBq,Gigabecquerel,Gigabecquerel
+C71620,Unit,Yes,C70525,GBq/g,GBq/g; Gigabecquerel per Gram; kBq/ug; Kilobecquerel per Microgram; MBq/mg; Megabecquerel per Milligram,Gigabecquerel per Gram
+C71620,Unit,Yes,C70527,GBq/mg,Gigabecquerel per Milligram; MBq/mcg; MBq/ug; Megabecquerel per Microgram,Gigabecquerel per Milligram
+C71620,Unit,Yes,C70526,GBq/ug,GBq/mcg; Gigabecquerel per Microgram; MBq/ng; Megabecquerel per nanogram,Gigabecquerel per Microgram
+C71620,Unit,Yes,C209705,GBq/umol,kBq/pmol; MBq/nmol,Gigabecquerel per Micromole
+C71620,Unit,Yes,C198391,GLASS,Glass Dosing Unit,Glass Dosing Unit
+C71620,Unit,Yes,C91803,GLOBULE,,Globule Unit
+C71620,Unit,Yes,C67347,GPL U,[GPL'U]; Immunoglobin G Phospholipid Units,IgG Phospholipid Unit
+C71620,Unit,Yes,C117971,GPL U/mL,Immunoglobin G Phospholipid Units per Milliliter,Immunoglobin G Phospholipid Unit per Milliliter
+C71620,Unit,Yes,C161497,GPS U,Immunoglobin G Phosphatidylserine Units; Phosphatidylserine IgG Antibody Unit,Phosphatidylserine IgG Antibody Unit
+C71620,Unit,Yes,C186221,GPS U/mL,Immunoglobin G Phosphatidylserine Units/mL; Phosphatidylserine IgG Antibody Unit/mL,Phosphatidylserine IgG Antibody Unit per Milliliter
+C71620,Unit,Yes,C186222,GUMMY,Gummy Dosing Unit,Chewable Gel Dosing Unit
+C71620,Unit,Yes,C68915,Gauss,Gauss,Gauss
+C71620,Unit,Yes,C73772,Gravitational Unit,,Unit of Gravity
+C71620,Unit,Yes,C18063,Gy,Gray,Gray
+C71620,Unit,Yes,C158295,Gy/h,Gray/Hour,Gray per Hour
+C71620,Unit,Yes,C158296,Gy/min,Gray/Minute,Gray per Minute
+C71620,Unit,Yes,C71216,HAND UNIT,Hand Unit of Length,Hand Unit of Length
+C71620,Unit,Yes,C116232,HEP,Histamine Equivalent Prick Unit,Histamine Equivalent Prick Unit
+C71620,Unit,Yes,C48498,HOMEOPATHIC DILUTION,Homeopathic Dilution Unit,Homeopathic Dilution Unit
+C71620,Unit,Yes,C25529,HOURS,h; Hours; hr,Hour
+C71620,Unit,Yes,C42558,Henry,Henry,Henry
+C71620,Unit,Yes,C94908,Hounsfield Unit,HU,Hounsfield Unit
+C71620,Unit,Yes,C42545,Hz,Cycle per Second; cycle/sec; Hertz,Hertz
+C71620,Unit,Yes,C154854,Hz/s,Hz/sec,Hertz Per Second
+C71620,Unit,Yes,C48499,IMPLANT,Implant Dosing Unit,Implant Dosing Unit
+C71620,Unit,Yes,C48501,INHALATION,Inhalation Dosing Unit,Inhalation Dosing Unit
+C71620,Unit,Yes,C122632,INJECTION,Injection Dosing Unit,Injection Dosing Unit
+C71620,Unit,Yes,C48579,IU,IE; International Unit,International Unit
+C71620,Unit,Yes,C67376,IU/L,IE/L; International Unit per Liter; IU/L; mIU/mL,International Unit per Liter
+C71620,Unit,Yes,C120848,IU/dL,10 IU/L; International Units per Deciliter,International Unit per Deciliter
+C71620,Unit,Yes,C85645,IU/day,,International Unit per Day
+C71620,Unit,Yes,C70493,IU/g,International Unit per Gram,International Unit per Gram
+C71620,Unit,Yes,C122207,IU/g Hb,,International Unit per Gram Hemoglobin
+C71620,Unit,Yes,C85646,IU/h,IU/h,International Unit per Hour
+C71620,Unit,Yes,C67379,IU/kg,International Unit per Kilogram,International Unit per Kilogram
+C71620,Unit,Yes,C71209,IU/kg/h,International units per Kilogram per Hour,International Unit per Kilogram per Hour
+C71620,Unit,Yes,C67377,IU/mL,IE/mL; International Unit per Milliliter; Kilo International Unit per Liter; kIU/L,International Unit per Milliliter
+C71620,Unit,Yes,C67380,IU/mg,International Unit per Milligram,International Unit per Milligram
+C71620,Unit,Yes,C122208,IU/mmol,,International Unit per Millimole
+C71620,Unit,Yes,C67357,J/cm2,,Joule per Square Centimeter
+C71620,Unit,Yes,C48502,JAR,Jar Dosing Unit,Jar Dosing Unit
+C71620,Unit,Yes,C172606,JDF Unit,JDF U; Juvenile Diabetes Foundation Unit,Juvenile Diabetes Foundation Unit
+C71620,Unit,Yes,C42548,Joule,Joule,Joule
+C71620,Unit,Yes,C42537,K,Kelvin,Kelvin
+C71620,Unit,Yes,C48503,KALLIKREIN INHIBITOR UNIT,Kallikrein Inhibitor Unit,Kallikrein Inhibitor Unit
+C71620,Unit,Yes,C48504,KIT,Kit Dosing Unit,Kit Dosing Unit
+C71620,Unit,Yes,C48505,L,Liter,Liter
+C71620,Unit,Yes,C105495,L/L,dL/dL; Liter per Liter; mL/mL; uL/uL,Liter Per Liter
+C71620,Unit,Yes,C69110,L/day,,Liter per Day
+C71620,Unit,Yes,C69160,L/h,,Liter per Hour
+C71620,Unit,Yes,C105494,L/h/m2,(L/h)/m2; L/h/m2,Liter Per Hour Per Square Meter
+C71620,Unit,Yes,C73725,L/kg,L/kg; mL/g,Liter per Kilogram
+C71620,Unit,Yes,C204710,L/m2/s,,Liter per Square Meter per Second
+C71620,Unit,Yes,C67388,L/min,,Liter per Minute
+C71620,Unit,Yes,C105496,L/min/m2,(L/min)/m2; L/min/m2,Liter Per Minute Per Square Meter
+C71620,Unit,Yes,C67390,L/s,L/sec,Liter per Second
+C71620,Unit,Yes,C139133,L/s/kPa,,Liter per Second per Kilopascal
+C71620,Unit,Yes,C48531,LB,lb; lb_av; Pound,Pound
+C71620,Unit,Yes,C170638,LENS,Lens Dosing Unit,Lens Dosing Unit
+C71620,Unit,Yes,C48506,LOZENGE,Lozenge Dosing Unit,Lozenge Dosing Unit
+C71620,Unit,Yes,C139134,Linear ft*LB,Linear Foot-pound; Linear ft*lbf; Linear Pounds Feet,Linear Foot Pound
+C71620,Unit,Yes,C178059,Lipase Units,,Lipase Unit
+C71620,Unit,Yes,C178058,Lipase Units/kg,,Lipase Units per Kilogram
+C71620,Unit,Yes,C68878,Log10 ELISA unit,Log10 Enzyme-Linked Immunosorbent Assay Unit,Log10 Enzyme-Linked Immunosorbent Assay Unit
+C71620,Unit,Yes,C68879,Log10 ELISA unit/dose,Log10 Enzyme-Linked Immunosorbent Assay Unit per Dose,Log10 Enzyme-Linked Immunosorbent Assay Unit per Dose
+C71620,Unit,Yes,C221687,Log10 Titer,,Log10 Titer
+C71620,Unit,Yes,C139130,MAC50,Minimum Alveolar Concentration 50%,Minimum Alveolar Concentration 50 Percent
+C71620,Unit,Yes,C170637,MASK,Mask Dosing Unit,Mask Dosing Unit
+C71620,Unit,Yes,C176388,MBP,Mb; Mbp; Megabase Pair,Megabase Pair
+C71620,Unit,Yes,C70512,MBq,Megabecquerel,Megabecquerel
+C71620,Unit,Yes,C71169,MBq/uL,GBq/mL; Gigabecquerel per Milliliter; MBq/uL; Megabecquerel per Microliter,Megabecquerel per Microliter
+C71620,Unit,Yes,C96691,MESF,Molecules of Equivalent Soluble Fluorochromes,Molecule of Equivalent Soluble Fluorochrome
+C71620,Unit,Yes,C127805,MET,Metabolic Equivalent of Task,Metabolic Equivalent of Task Unit
+C71620,Unit,Yes,C127806,MET*h,,Metabolic Equivalent of Task Hours
+C71620,Unit,Yes,C127807,MET*min,,Metabolic Equivalent of Task Minute
+C71620,Unit,Yes,C67314,MHz,Megahertz,Megahertz
+C71620,Unit,Yes,C29846,MONTHS,Month,Month
+C71620,Unit,Yes,C67348,MPL U,[MPL'U]; Immunoglobin M Phospholipid Units,IgM Phospholipid Unit
+C71620,Unit,Yes,C117973,MPL U/mL,Immunoglobin M Phospholipid Units per Milliliter,Immunoglobin M Phospholipid Unit per Milliliter
+C71620,Unit,Yes,C161496,MPS U,Immunoglobin M Phosphatidylserine Units; Phosphatidylserine IgM Antibody Unit,Phosphatidylserine IgM Antibody Unit
+C71620,Unit,Yes,C186223,MPS U/mL,Immunoglobin M Phosphatidylserine Units/mL; Phosphatidylserine IgM Antibody Unit/mL,Phosphatidylserine IgM Antibody Unit per Milliliter
+C71620,Unit,Yes,C96687,MdFI,Median Fluorescence Intensity Unit; MFI,Median Fluorescence Intensity Unit
+C71620,Unit,Yes,C152057,MeV,10^6 Electronvolts; 10^6 eV; Megaelectronvolt,Megaelectronvolt
+C71620,Unit,Yes,C71183,Mile,International Mile,Mile
+C71620,Unit,Yes,C163046,MnFI,Mean Fluorescence Intensity Unit; MFI,Mean Fluorescence Intensity Unit
+C71620,Unit,Yes,C67349,Mrad,Megarad; Mrd,Megarad
+C71620,Unit,Yes,C71204,NEBULE,Nebule Dosing Unit,Nebule Dosing Unit
+C71620,Unit,Yes,C154680,NFIU,NFIU; NIU; Normalized Fluorescence Intensity Unit; Normalized Intensity Unit,Normalized Fluorescence Intensity Unit
+C71620,Unit,Yes,C42546,Newton,Newton,Newton
+C71620,Unit,Yes,C73681,OD Unit,OD; OD_Unit; Optical Density Unit,Unit of Optical Density
+C71620,Unit,Yes,C130193,OI50,Opsonization Index 50%,Opsonization Index 50%
+C71620,Unit,Yes,C71186,Organisms,,Organism-Based Unit
+C71620,Unit,Yes,C198398,Organisms/g,Organisms Per Gram,Organism Per Gram
+C71620,Unit,Yes,C198399,Organisms/mL,Organisms Per Milliliter,Organism Per Milliliter
+C71620,Unit,Yes,C67330,Osm,Osmole,Osmole
+C71620,Unit,Yes,C154857,P,Poise,Poise
+C71620,Unit,Yes,C74924,PA,/Year; Every Year; Per Annum; Per Year,Per Year
+C71620,Unit,Yes,C62653,PACK,,Pack Dosage Form
+C71620,Unit,Yes,C48520,PACKAGE,Pack Dosing Unit; Package Dosing Unit,Package Dosing Unit
+C71620,Unit,Yes,C48521,PACKET,Packet Dosing Unit,Packet Dosing Unit
+C71620,Unit,Yes,C48524,PATCH,Patch Dosing Unit,Patch Dosing Unit
+C71620,Unit,Yes,C48525,PELLET,Pellet Dosing Unit,Pellet Dosing Unit
+C71620,Unit,Yes,C67264,PFU,Plaque Forming Unit,Plaque Forming Unit
+C71620,Unit,Yes,C122221,PFU/animal,,Plaque Forming Units per Animal
+C71620,Unit,Yes,C71198,PFU/dose,Plaque Forming Unit per Dose,Plaque Forming Unit per Dose
+C71620,Unit,Yes,C71199,PFU/mL,Plaque Forming Unit per Milliliter,Plaque Forming Unit per Milliliter
+C71620,Unit,Yes,C127810,PHERESIS UNIT,,Pheresis Unit
+C71620,Unit,Yes,C122634,PILL,Pill Dosing Unit,Pill Dosing Unit
+C71620,Unit,Yes,C116246,PIPE,Pipe Dosing Unit,Pipe Dosing Unit
+C71620,Unit,Yes,C48367,PIXEL,,Pixel
+C71620,Unit,Yes,C114238,PIXELS/cm,Pixels per Centimeter; PPCM,Pixels per Centimeter
+C71620,Unit,Yes,C114239,PIXELS/in,Pixels per Inch; PPI,Pixels per Inch
+C71620,Unit,Yes,C149763,PLUG,Plug Dosing Unit,Plug Dosing Unit
+C71620,Unit,Yes,C116236,PNU/mL,Protein Nitrogen Unit per Milliliter,Allergenic Protein Nitrogen Unit per Milliliter
+C71620,Unit,Yes,C113499,POINT,,Point
+C71620,Unit,Yes,C48530,POUCH,Pouch Dosing Unit,Pouch Dosing Unit
+C71620,Unit,Yes,C48532,PRESSOR UNITS,Pressor Unit,Pressor Unit
+C71620,Unit,Yes,C65060,PUFF,Puff Dosing Unit,Puff Dosing Unit
+C71620,Unit,Yes,C210390,PUFF/min,Puffs Per Minute,Puffs per Minute
+C71620,Unit,Yes,C111984,PUMP,Pump Dosing Unit,Pump Dosing Unit
+C71620,Unit,Yes,C42547,Pa,Pascal,Pascal
+C71620,Unit,Yes,C73993,Pack Year,,Pack Year
+C71620,Unit,Yes,C48590,QUANTITY SUFFICIENT,Quantity Sufficient,Quantity Sufficient
+C71620,Unit,Yes,C67446,RADIOACTIVE SEED IMPLANT,Radioactive Seed Implant Dosing Unit,Radioactive Seed Implant Dosing Unit
+C71620,Unit,Yes,C67436,RAE,Retinol Activity Equivalent,Retinol Equivalent
+C71620,Unit,Yes,C44256,RATIO,,Ratio
+C71620,Unit,Yes,C209707,RELATIVE U,Relative Unit; RU,Relative Unit
+C71620,Unit,Yes,C209708,RELATIVE U/mL,Relative Unit per Milliliter; RU/mL,Relative Unit per Milliliter
+C71620,Unit,Yes,C77535,RFU,Relative Fluorescence Intensity Unit; Relative Fluorescence Unit; Relative Intensity Unit; RFIU; RIU,Relative Fluorescence Intensity Unit
+C71620,Unit,Yes,C62609,RING,Ring Dosing Unit,Ring Dosing Unit
+C71620,Unit,Yes,C184722,RLU,Light Unit; LU; Luminometer Unit; Relative Light Unit; Relative Luminescence Unit,Relative Luminescence Unit
+C71620,Unit,Yes,C67441,RNA copies/mL,RNA Copies per Milliliter,RNA Copy per Milliliter
+C71620,Unit,Yes,C225766,RNA copies/ug,,RNA Copies per Microgram
+C71620,Unit,Yes,C18064,Rad,Rad,Rad
+C71620,Unit,Yes,C70575,Roentgen,Roentgen,Roentgen
+C71620,Unit,Yes,C71324,SACHET,Sachet dosing unit,Sachet Dosing Unit
+C71620,Unit,Yes,C225767,SAU,Standard IgA Anti-Beta 2 Glycoprotein 1 Units; Standard IgA Anti-Beta 2 GP1 Units,Standard IgA Anti-Beta 2 Glycoprotein 1 Unit
+C71620,Unit,Yes,C116233,SBE/mL,Standardized Biological Unit per Milliliter,Standardized Allergy Biological Unit per Milliliter
+C71620,Unit,Yes,C48536,SCOOPFUL,Scoopful Dosing Unit,Scoopful Dosing Unit
+C71620,Unit,Yes,C184720,SERVING,,Serving Dosing Unit
+C71620,Unit,Yes,C191356,SFC/10^5 PBMC,SFU/10^5 PBMC; Spots/10^5 PBMC,Spot Forming Units Per Ten Thousand Peripheral Blood Mononuclear Cells
+C71620,Unit,Yes,C120850,SFC/10^6 PBMC,SFU/10^6 PBMC; Spots/10^6 PBMC,Spot Forming Units Per Million Peripheral Blood Mononuclear Cells
+C71620,Unit,Yes,C191357,SFC/2x10^5 PBMC,SFU/2x10^5 PBMC; Spots/2x10^5 PBMC,Spot Forming Units Per Twenty Thousand Peripheral Blood Mononuclear Cells
+C71620,Unit,Yes,C214757,SFC/WELL,SFU/Well; Spot Forming Cells/Well; Spots/Well,Spot Forming Cells per Well
+C71620,Unit,Yes,C225768,SGU,Standard IgG Anti-Beta 2 Glycoprotein 1 Units; Standard IgG Anti-Beta 2 GP1 Units,Standard IgG Anti-Beta 2 Glycoprotein 1 Unit
+C71620,Unit,Yes,C225769,SMU,Standard IgM Anti-Beta 2 Glycoprotein 1 Units; Standard IgM Anti-Beta 2 GP1 Units,Standard IgM Anti-Beta 2 Glycoprotein 1 Unit
+C71620,Unit,Yes,C48537,SPRAY,Spray Dosing Unit,Spray Dosing Unit
+C71620,Unit,Yes,C116234,SQU/mL,SQ-u/mL; Standardized Quality Unit per Milliliter; Standardized Quality Unit/mL,Standardized Allergy Quality Unit per Milliliter
+C71620,Unit,Yes,C111318,STEPS,,Step Unit of Distance
+C71620,Unit,Yes,C48538,STRIP,Strip Dosing Unit,Strip Dosing Unit
+C71620,Unit,Yes,C48539,SUPPOSITORY,Suppository Dosing Unit,Suppository Dosing Unit
+C71620,Unit,Yes,C48540,SYRINGE,Syringe Dosing Unit,Syringe Dosing Unit
+C71620,Unit,Yes,C112433,Shock Wave,Shockwave Dosing Unit,Shockwave Dosing Unit
+C71620,Unit,Yes,C42555,Siemens,Siemens,Siemens
+C71620,Unit,Yes,C42553,Sv,Sievert,Sievert
+C71620,Unit,Yes,C48542,TABLET,tab; Tablet Dosing Unit,Tablet Dosing Unit
+C71620,Unit,Yes,C48543,TAMPON,Tampon Dosing Unit,Tampon Dosing Unit
+C71620,Unit,Yes,C70537,TCID 50/dose,50 Percent Tissue Culture Infective Dose per Dose,50 Percent Tissue Culture Infective Dose per Dose
+C71620,Unit,Yes,C48547,TRACE,Trace Dosing Unit,Trace Dosing Unit
+C71620,Unit,Yes,C124460,TRANSDUCING UNIT,,Transducing Unit
+C71620,Unit,Yes,C124461,TRANSDUCING UNIT/mL,,Transducing Unit per Milliliter
+C71620,Unit,Yes,C48548,TROCHE,Troche Dosing Unit,Troche Dosing Unit
+C71620,Unit,Yes,C48549,TUBE,Tube Dosing Unit,Tube Dosing Unit
+C71620,Unit,Yes,C48541,Tbsp,Tablespoon Dosing Unit,Tablespoon Dosing Unit
+C71620,Unit,Yes,C42557,Tesla,Tesla,Tesla
+C71620,Unit,Yes,C187669,Therapeutic Cells,,Therapeutic Cells Dosing Unit
+C71620,Unit,Yes,C186224,Therapeutic Cells/m2,,Therapeutic Cells per Square Meter
+C71620,Unit,Yes,C112423,Torr,Torr,Torr
+C71620,Unit,Yes,C44278,U,Unit,Unit
+C71620,Unit,Yes,C120851,U.CARR,CARR U; Carratelli Unit,Carratelli Unit
+C71620,Unit,Yes,C122228,U/10^12 RBC,,Unit per Trillion Red Blood Cells
+C71620,Unit,Yes,C67456,U/L,mU/mL; Unit per Liter,Unit per Liter
+C71620,Unit,Yes,C73773,U/animal,Unit per Animal,Unit per Animal
+C71620,Unit,Yes,C105520,U/cL,Unit per Centiliter,Unit Per Centiliter
+C71620,Unit,Yes,C105521,U/dL,Unit per Deciliter,Unit Per Deciliter
+C71620,Unit,Yes,C77606,U/g,Unit per Gram,Unit per Gram
+C71620,Unit,Yes,C105522,U/g Hb,,Unit Per Gram Hemoglobin
+C71620,Unit,Yes,C73774,U/g/day,Unit per Gram per Day,Unit per Gram per Day
+C71620,Unit,Yes,C73775,U/g/h,Unit per Gram per Hour,Unit per Gram per Hour
+C71620,Unit,Yes,C73776,U/g/min,Unit per Gram per Minute,Unit per Gram per Minute
+C71620,Unit,Yes,C66970,U/h,Unit per Hour; Unit/h,Unit per Hour
+C71620,Unit,Yes,C67465,U/kg,Unit per Kilogram,Unit per Kilogram
+C71620,Unit,Yes,C73777,U/kg/day,Unit per Kilogram per Day,Unit per Kilogram per Day
+C71620,Unit,Yes,C73778,U/kg/h,Unit per Kilogram per Hour,Unit per Kilogram per Hour
+C71620,Unit,Yes,C73779,U/kg/min,Unit per Kilogram per Minute,Unit per Kilogram per Minute
+C71620,Unit,Yes,C67467,U/m2,Unit per Square Meter,Unit per Square Meter
+C71620,Unit,Yes,C73783,U/m2/day,Unit per Square Meter per Day,Unit per Square Meter per Day
+C71620,Unit,Yes,C73784,U/m2/h,Unit per Square Meter per Hour,Unit per Square Meter per Hour
+C71620,Unit,Yes,C73785,U/m2/min,Unit per Square Meter per Minute,Unit per Square Meter per Minute
+C71620,Unit,Yes,C77607,U/mL,kU/L; Unit per Milliliter,Unit per Milliliter
+C71620,Unit,Yes,C73780,U/mg,Unit per Milligram,Unit per Milligram
+C71620,Unit,Yes,C92618,U/mmol,Unit per Millimole,Unit per Millimole
+C71620,Unit,Yes,C48469,USP U,United States Pharmacopeia Unit,United States Pharmacopeia Unit
+C71620,Unit,Yes,C42551,V,Volt,Volt
+C71620,Unit,Yes,C105524,V/s,V/s; V/sec; Volt per Second,Volt Per Second
+C71620,Unit,Yes,C48551,VIAL,Vial Dosing Unit,Vial Dosing Unit
+C71620,Unit,Yes,C114237,VIRTUAL PIXEL,,Virtual Pixel
+C71620,Unit,Yes,C79424,VOXEL,Volume Pixel,Voxel
+C71620,Unit,Yes,C48552,WAFER,Wafer Dosing Unit,Wafer Dosing Unit
+C71620,Unit,Yes,C29844,WEEKS,Week,Week
+C71620,Unit,Yes,C42549,Watt,,Watt
+C71620,Unit,Yes,C42556,Weber,V*s; V*sec; Volt Second; Volt-second; Weber,Weber
+C71620,Unit,Yes,C29848,YEARS,Year,Year
+C71620,Unit,Yes,C163562,aMFI,Arithmetic Mean Fluorescence Intensity Unit,Arithmetic Mean Fluorescence Intensity Unit
+C71620,Unit,Yes,C64553,ag,Attogram,Attogram
+C71620,Unit,Yes,C68855,amol,Attomole,Attomole
+C71620,Unit,Yes,C42536,amp,Ampere,Ampere
+C71620,Unit,Yes,C64559,amu,Atomic Mass Unit,Atomic Mass Unit
+C71620,Unit,Yes,C70497,anti-Xa IU,Anti-Xa Activity International Unit,Anti-Xa Activity International Unit
+C71620,Unit,Yes,C70498,anti-Xa IU/mL,Anti-Xa Activity International Unit per Milliliter,Anti-Xa Activity International Unit per Milliliter
+C71620,Unit,Yes,C54711,atm,Atmosphere,Atmosphere
+C71620,Unit,Yes,C49673,beats/min,Beats per Minute; BPM; bpm,Beats per Minute
+C71620,Unit,Yes,C71200,bel,Bel,Bel
+C71620,Unit,Yes,C176382,breaths/30 s,Breaths per 30 Seconds; breaths/30s,Breaths per Thirty Seconds
+C71620,Unit,Yes,C49674,breaths/min,Breaths per Minute,Breaths per Minute
+C71620,Unit,Yes,C64693,cGy,Centigray,Centigray
+C71620,Unit,Yes,C69087,cL,Centiliter,Centiliter
+C71620,Unit,Yes,C69092,cP,Centipoise; Millipascal Second; s*mPa,Centipoise
+C71620,Unit,Yes,C67193,cal,Calorie,calorie
+C71620,Unit,Yes,C42538,cd,Candela,Candela
+C71620,Unit,Yes,C122203,cd*s/m2,,Candela Second per Square Meter
+C71620,Unit,Yes,C122204,cd/m2,,Candela per Square Meter
+C71620,Unit,Yes,C64554,cg,Centigram,Centigram
+C71620,Unit,Yes,C49668,cm,Centimeter,Centimeter
+C71620,Unit,Yes,C91060,cm H2O,,Centimeters of Water
+C71620,Unit,Yes,C105481,cm/min,Centimeters per Minute,Centimeter Per Minute
+C71620,Unit,Yes,C102406,cm/s,cm/sec,Centimeter per Second
+C71620,Unit,Yes,C48460,cm2,Square Centimeter,Square Centimeter
+C71620,Unit,Yes,C204704,cm2/s,,Square Centimeter per Second
+C71620,Unit,Yes,C135518,cmH2O*s/mL,,Centimeter of Water Times Second per Milliliter
+C71620,Unit,Yes,C135519,cmH2O*s2/mL,,Centimeter of Water Times Second Squared per Milliliter
+C71620,Unit,Yes,C135520,cmH2O/mL,,Centimeter of Water per Milliliter
+C71620,Unit,Yes,C201487,cmH2O/mL/s,,Centimeter of Water per Milliliter per Second
+C71620,Unit,Yes,C147129,cmHg,Centimeter of Mercury,Centimeters of Mercury
+C71620,Unit,Yes,C68687,cmol,Centimole,Centimole
+C71620,Unit,Yes,C68886,cmol/L,Millimoles per Deciliter; mmol/dL,Centimole per Liter
+C71620,Unit,Yes,C198389,copies/cell,,Copies per Cell
+C71620,Unit,Yes,C100900,copies/mL,,Copies per Milliliter
+C71620,Unit,Yes,C116237,copies/uL,,Copies per Microliter
+C71620,Unit,Yes,C126079,copies/ug,,Copies per Microgram
+C71620,Unit,Yes,C73688,cpm,Counts per Minute,Count per Minute
+C71620,Unit,Yes,C105482,cs,10^-2 sec; Centisecond; csec,Centisecond
+C71620,Unit,Yes,C172604,cup eq,Cup Equivalent; cup-eq,Cup Equivalent
+C71620,Unit,Yes,C114242,cy/cm,cpcm; Grating Cycles per Centimeter,Grating Cycles per Centimeter
+C71620,Unit,Yes,C71176,cycle/min,Cycle per Minute,Cycle per Minute
+C71620,Unit,Yes,C102407,dB,Decibel,Decibel
+C71620,Unit,Yes,C64697,dL,Deciliter,Deciliter
+C71620,Unit,Yes,C191360,daPa,Decapascal,Decapascal
+C71620,Unit,Yes,C105483,damol/L,Decamole per Liter; mol/dL; Moles per Deciliter,Decamole Per Liter
+C71620,Unit,Yes,C198211,day*ng/mL/(mg/kg),,Day Times Nanogram Per Milliliter Per Milligram Per Kilogram
+C71620,Unit,Yes,C170634,days/month,,Days Per Month
+C71620,Unit,Yes,C170633,days/wk,days/week,Days Per Week
+C71620,Unit,Yes,C68667,deg,Degree Unit of Plane Angle; Degrees,Degree Unit of Plane Angle
+C71620,Unit,Yes,C161488,deg/mm,,Degree Per Millimeter
+C71620,Unit,Yes,C166097,deg/s,,Degrees Per Second
+C71620,Unit,Yes,C166098,deg2,sq. deg.,Degrees Squared
+C71620,Unit,Yes,C68685,dmol,Decimole,Decimole
+C71620,Unit,Yes,C120846,dpm/0.5 mL,Disintegrations per Minute per 0.5 Milliliter,Disintegrations per Minute per 0.5 Milliliter
+C71620,Unit,Yes,C117968,dpm/100 mg,Disintegrations per Minute per 100 milligrams; dpm/cg,Disintegration per Minute per 100 milligrams
+C71620,Unit,Yes,C187969,dpm/g,Disintegrations per Minute per Gram,Disintegration per Minute per Gram
+C71620,Unit,Yes,C117970,dpm/mL,Disintegrations per Minute per Milliliter,Disintegration per Minute per Milliliter
+C71620,Unit,Yes,C117969,dpm/mg,Disintegrations per Minute per Milligram,Disintegration per Minute per Milligram
+C71620,Unit,Yes,C64564,dram,Dram,Dram Mass Unit
+C71620,Unit,Yes,C70470,dyn,Dyne,Dyne
+C71620,Unit,Yes,C221685,dyn*s/cm5,dyne*sec/cm5,Dyne Second per Centimeter to the Fifth Power
+C71620,Unit,Yes,C67273,eq,Equivalent Weight,Equivalent Weight
+C71620,Unit,Yes,C64780,fL,Cubic Micrometer; Cubic Micron; Femtoliter; um3,Femtoliter
+C71620,Unit,Yes,C64552,fg,Femtogram,Femtogram
+C71620,Unit,Yes,C68854,fmol,Femtomole,Femtomole
+C71620,Unit,Yes,C68887,fmol/L,Femtomole per Liter,Femtomole per Liter
+C71620,Unit,Yes,C122206,fmol/L/s,Femtomoles per Liter per Second; fmol/L/sec,Femtomole per Liter per Second
+C71620,Unit,Yes,C73711,fmol/g,Femtomole per Gram,Femtomole per Gram
+C71620,Unit,Yes,C48577,foz_br,Fluid Ounce Imperial,Fluid Ounce British
+C71620,Unit,Yes,C48494,foz_us,Fluid Ounce US,Fluid Ounce US
+C71620,Unit,Yes,C105484,fraction of 1,Proportion of 1,Fraction of 1
+C71620,Unit,Yes,C71253,ft,Foot,International Foot
+C71620,Unit,Yes,C48461,ft2,Square Foot,Square Foot
+C71620,Unit,Yes,C68859,ft3,Standard Cubic Foot,Standard Cubic Foot
+C71620,Unit,Yes,C48155,g,Gram,Gram
+C71620,Unit,Yes,C225761,g IODINE,gI; Grams Iodine,Grams Iodine
+C71620,Unit,Yes,C225762,g IODINE/L,gI/L; Grams Iodine Per Liter; mgI/mL,Grams Iodine Per Liter
+C71620,Unit,Yes,C222688,g/100g,Grams per 100 Grams,Gram per One Hundred Grams
+C71620,Unit,Yes,C204705,g/9000m,Den; Denier,Gram per 9000 Meters
+C71620,Unit,Yes,C42576,g/L,g/L; Gram per Liter; kg/m3; Kilogram per Cubic Meter; mg/mL; Microgram per Microliter; Milligram per Milliliter; ug/uL,Kilogram per Cubic Meter
+C71620,Unit,Yes,C166099,g/U,,Gram Per Unit
+C71620,Unit,Yes,C73713,g/animal,Gram per Animal,Gram per Animal
+C71620,Unit,Yes,C73714,g/animal/day,Gram per Animal per Day,Gram per Animal per Day
+C71620,Unit,Yes,C73715,g/animal/wk,Gram per Animal per Week,Gram per Animal per Week
+C71620,Unit,Yes,C73716,g/cage,Gram per Cage,Gram per Cage
+C71620,Unit,Yes,C73717,g/cage/day,Gram per Cage per Day,Gram per Cage per Day
+C71620,Unit,Yes,C73718,g/cage/wk,Gram per Cage per Week,Gram per Cage per Week
+C71620,Unit,Yes,C71201,g/cm2,Gram per Square Centimeter,Gram per Square Centimeter
+C71620,Unit,Yes,C204706,g/cm3,,Gram per Cubic Centimeter
+C71620,Unit,Yes,C64783,g/dL,g%; Gram per Deciliter,Gram per Deciliter
+C71620,Unit,Yes,C67372,g/day,g/24h,Gram per 24 Hours
+C71620,Unit,Yes,C70453,g/g,kg/kg; mcg/mcg; mg/mg; ug/ug,Gram per Gram
+C71620,Unit,Yes,C73720,g/g/day,Gram per Gram per Day,Gram per Gram per Day
+C71620,Unit,Yes,C69104,g/kg,Gram per Kilogram; mg/g; Microgram per Milligram; Milligram per Gram; ug/mg,Gram per Kilogram
+C71620,Unit,Yes,C66975,g/kg/day,Gram per Kilogram per Day; mg/g/day; Milligram per Gram per Day,Gram per Kilogram per Day
+C71620,Unit,Yes,C67282,g/m2,Gram per Square Meter,Gram per Square Meter
+C71620,Unit,Yes,C187982,g/m2*h,g/h*m2,Gram per Hour times Square Meter
+C71620,Unit,Yes,C73722,g/m2/day,Gram per Square Meter per Day,Gram per Square Meter per Day
+C71620,Unit,Yes,C73721,g/mol,mg/mmol,Gram per Mole
+C71620,Unit,Yes,C198390,g/ston_av,g/2000lb; g/Short ton; g/US ton,Gram per Short Ton
+C71620,Unit,Yes,C89829,g/wk,Gram per Week,Gram per Week
+C71620,Unit,Yes,C225763,gEq/L,mgEq/mL; Milligram Equivalents/Milliliter; ngEq/nL; ugEq/uL,Milligram Equivalents Per Milliliter
+C71620,Unit,Yes,C163563,gMFI,Geometric Mean Fluorescence Intensity Unit,Geometric Mean Fluorescence Intensity Unit
+C71620,Unit,Yes,C161493,genEq,GE; Genomic Equivalents,Genomic Equivalents
+C71620,Unit,Yes,C161492,genEq/mL,GE/mL; Genomic Equivalents per Milliliter,Genomic Equivalents per Milliliter
+C71620,Unit,Yes,C130190,gpELISA unit/mL,,Glycoprotein-ELISA Unit Per Milliliter
+C71620,Unit,Yes,C48497,grain,Grain,Grain
+C71620,Unit,Yes,C48491,gtt,Metric Drop,Metric Drop
+C71620,Unit,Yes,C139131,h*%,,Hour Times Percent
+C71620,Unit,Yes,C85624,h*ng/mL,h*ug/L,Hour Times Nanogram per Milliliter
+C71620,Unit,Yes,C85640,h*nmol/L,,Hour Times Picomole per Milliliter
+C71620,Unit,Yes,C170635,h/wk,hours/week,Hours Per Week
+C71620,Unit,Yes,C105487,hPa,Hectopascal,Hectopascal
+C71620,Unit,Yes,C176380,hr/day,Hours per Day,Hour per Day
+C71620,Unit,Yes,C48500,in,Inch,Inch
+C71620,Unit,Yes,C68871,in2,Square Inch,Square Inch
+C71620,Unit,Yes,C70511,kBq,Kilobecquerel,Kilobecquerel
+C71620,Unit,Yes,C71168,kBq/uL,GBq/L; Gigabecquerel per Liter; Kilobecquerel per Microliter; MBq/mL; Megabecquerel per Milliliter,Kilobecquerel per Microliter
+C71620,Unit,Yes,C105491,kDa,Kilodalton; Kilounified Atomic Mass Unit; ku,Kilodalton
+C71620,Unit,Yes,C67279,kHz,kilohertz,Kilohertz
+C71620,Unit,Yes,C70492,kIU,Kilo International Unit,Kilointernational Unit
+C71620,Unit,Yes,C92615,kN/cm2,kdyn/cm2; Kilonewton per Centimeter Squared,Kilonewton per Centimeter Squared
+C71620,Unit,Yes,C67284,kPa,Kilopascal,Kilopascal
+C71620,Unit,Yes,C105492,kPa/L/s,kPa/L/sec; Pa/mL/sec,Kilopascal Per Liter Per Second
+C71620,Unit,Yes,C71202,kUSP,Kilo United States Pharmacopeia Unit,Kilo United States Pharmacopeia Unit
+C71620,Unit,Yes,C170630,kV,Kilovolt,Kilovolt
+C71620,Unit,Yes,C122209,ka_u/dL,,King-Armstrong Unit per Deciliter
+C71620,Unit,Yes,C42566,kat,Katal,Katal
+C71620,Unit,Yes,C67194,kcal,Kilogram-Calorie,Calorie
+C71620,Unit,Yes,C139135,kcal/day,,Kilocalorie per Day
+C71620,Unit,Yes,C67276,keV,KeV; Kiloelectronvolt,Kiloelectronvolt
+C71620,Unit,Yes,C28252,kg,Kilogram,Kilogram
+C71620,Unit,Yes,C64566,kg/L,g/mL; Gram per Milliliter; gram/mL; kg/L; Kilogram per Liter; mg/uL,Kilogram per Liter
+C71620,Unit,Yes,C120849,kg/cm,,Kilogram per Centimeter
+C71620,Unit,Yes,C69094,kg/cm2,Kilogram per Square Centimeter,Kilogram per Square Centimeter
+C71620,Unit,Yes,C49671,kg/m2,Kilogram per Square Meter,Kilogram per Square Meter
+C71620,Unit,Yes,C122210,kg/mol,g/mmol,Kilogram per Mole
+C71620,Unit,Yes,C71177,km,Kilometer,Kilometer
+C71620,Unit,Yes,C71203,km/h,Kilometer Per Hour,Kilometer per Hour
+C71620,Unit,Yes,C105493,ks,10^3 sec; Kilosecond; ksec,Kilosecond
+C71620,Unit,Yes,C42560,lm,Lumen,Lumen
+C71620,Unit,Yes,C70485,log10 CCID 50/dose,Log10 50 Percent Cell Culture Infective Dose per Dose,Log10 50 Percent Cell Culture Infective Dose per Dose
+C71620,Unit,Yes,C102658,log10 CFU/g,,Log10 Colony Forming Units per Gram
+C71620,Unit,Yes,C102659,log10 CFU/mL,,Log10 Colony Forming Units per Milliliter
+C71620,Unit,Yes,C70480,log10 EID 50/dose,Log10 50 Percent Embryo Infective Dose per Dose,Log10 50 Percent Embryo Infective Dose per Dose
+C71620,Unit,Yes,C116238,log10 IU/mL,,Log10 International Units per Milliliter
+C71620,Unit,Yes,C73568,log10 PFU,,Log10 Plaque Forming Unit
+C71620,Unit,Yes,C170631,log10 PFU/mL,,log10 Plaque Forming Units Per Milliliter
+C71620,Unit,Yes,C70488,log10 TCID 50,Log10 50 Percent Tissue Culture Infective Dose,Log10 50 Percent Tissue Culture Infective Dose
+C71620,Unit,Yes,C70489,log10 TCID 50/dose,Log10 50 Percent Tissue Culture Infective Dose per Dose,Log10 50 Percent Tissue Culture Infective Dose per Dose
+C71620,Unit,Yes,C132478,log10 TCID 50/mL,Log10 50 Percent Tissue Culture Infective Dose per Milliliter,Log10 50 Percent Tissue Culture Infective Dose per Milliliter
+C71620,Unit,Yes,C132479,log10 TCID 50/uL,Log10 50 Percent Tissue Culture Infective Dose per Microliter,Log10 50 Percent Tissue Culture Infective Dose per Microliter
+C71620,Unit,Yes,C198393,log10 U/mL,Log10 Arbitrary Units per Milliliter,Log10 Arbitrary Units per Milliliter
+C71620,Unit,Yes,C209706,log10 copies,,log10 Copy
+C71620,Unit,Yes,C117972,log10 copies/mL,,Log10 Copies per Milliliter
+C71620,Unit,Yes,C198392,log10 minutes of arc,log10 arcmin; log10 arcminutes,Log10 Arcminutes
+C71620,Unit,Yes,C198394,lton_av,Imperial ton; Long ton; UK ton,Long Ton
+C71620,Unit,Yes,C42561,lx,Lux,Lux
+C71620,Unit,Yes,C41139,m,Meter,Meter
+C71620,Unit,Yes,C184713,m*%,m%,Meters Times Percent
+C71620,Unit,Yes,C42571,m/s,m/sec; Meter Per Second,Meter per Second
+C71620,Unit,Yes,C42572,m/s2,m/sec2,Meter per Second Squared
+C71620,Unit,Yes,C42569,m2,Square Meter,Square Meter
+C71620,Unit,Yes,C68906,m2/s,m2/sec; Square Meter per Second,Meter Squared per Second
+C71620,Unit,Yes,C42570,m3,Cubic Meter,Cubic Meter
+C71620,Unit,Yes,C204707,mAh,Milliampere Hour; Milliampere-Hour,Milliampere Hour
+C71620,Unit,Yes,C97343,mAmp,Milliampere,Milliampere
+C71620,Unit,Yes,C122211,mAnson U/mL,,Milli-Anson Unit per Milliliter
+C71620,Unit,Yes,C48511,mCi,Millicurie,Millicurie
+C71620,Unit,Yes,C71174,mCi/L,Microcurie per Milliliter; Millicurie per Liter; uCi/mL,Millicurie per Liter
+C71620,Unit,Yes,C70570,mCi/kg,Microcurie per Gram; Millicurie per Kilogram; uCi/g,Millicurie per Kilogram
+C71620,Unit,Yes,C48512,mEq,Milliequivalent,Milliequivalent
+C71620,Unit,Yes,C67474,mEq/L,Milliequivalent Per Liter; Millivalent per Liter; mval/L,Milliequivalent per Liter
+C71620,Unit,Yes,C67473,mEq/dL,Milliequivalent per Deciliter,Milliequivalent per Deciliter
+C71620,Unit,Yes,C67471,mEq/day,Milliequivalents per Day,Milliequivalent per 24 Hours
+C71620,Unit,Yes,C70580,mEq/g,Milliequivalent Per Gram,Milliequivalent per Gram
+C71620,Unit,Yes,C67475,mEq/kg,Milliequivalent Per Kilogram,Milliequivalent per Kilogram
+C71620,Unit,Yes,C73737,mEq/mL,Milliequivalent per Milliliter,Milliequivalent per Milliliter
+C71620,Unit,Yes,C92616,mEq/mmol,Milliequivalent per Millimole,Milliequivalent per Millimole
+C71620,Unit,Yes,C70578,mEq/uL,Milliequivalent Per Microliter,Milliequivalent per Microliter
+C71620,Unit,Yes,C70581,mEq/ug,mEq/mcg; Milliequivalent Per Microgram,Milliequivalent per Microgram
+C71620,Unit,Yes,C67405,mIU/L,mcIU/mL; Micro-International Unit per milliliter; mIE/L; mIU/L; uIU/mL,Microinternational Unit per Milliliter
+C71620,Unit,Yes,C67409,mIU/m2,Milli-International Unit per Square Meter,Milliinternational Unit per Square Meter
+C71620,Unit,Yes,C116241,mJoule/cm2,,Millijoules per Square Centimeter
+C71620,Unit,Yes,C28254,mL,cc; cm3; Cubic Centimeter; Milliliter,Milliliter
+C71620,Unit,Yes,C135521,mL*cmH2O,,Milliliter Times Centimeter of Water
+C71620,Unit,Yes,C130191,mL/(min*100mL),,Milliliter Per Minute Times One Hundred Milliliters
+C71620,Unit,Yes,C154855,mL/100g/min,,Milliliter per 100 Grams per Minute
+C71620,Unit,Yes,C73746,mL/animal,Milliliter per Animal,Milliliter per Animal
+C71620,Unit,Yes,C73747,mL/animal/day,Milliliter per Animal per Day,Milliliter per Animal per Day
+C71620,Unit,Yes,C73748,mL/animal/wk,Milliliter per Animal per Week,Milliliter per Animal per Week
+C71620,Unit,Yes,C127808,mL/beat,,Milliliter per Heartbeat
+C71620,Unit,Yes,C73749,mL/breath,Milliliter per Breath,Milliliter per Breath
+C71620,Unit,Yes,C73750,mL/cage,Milliliter per Cage,Milliliter per Cage
+C71620,Unit,Yes,C73751,mL/cage/day,Milliliter per Cage per Day,Milliliter per Cage per Day
+C71620,Unit,Yes,C73752,mL/cage/wk,Milliliter per Cage per Week,Milliliter per Cage per Week
+C71620,Unit,Yes,C105503,mL/cm,dL/m; Milliliter per Centimeter,Milliliter per Centimeter
+C71620,Unit,Yes,C98755,mL/cm H2O,,Milliliter per Centimeter of Water
+C71620,Unit,Yes,C163564,mL/cm3/min,mL/mL/min,Milliliter per Cubic Centimeter per Minute
+C71620,Unit,Yes,C105504,mL/dL,Milliliters per Deciliter,Milliliter per Deciliter
+C71620,Unit,Yes,C67410,mL/day,mL/24h,Milliliter per 24 Hours
+C71620,Unit,Yes,C124459,mL/dose,,Milliliter per Dose
+C71620,Unit,Yes,C73755,mL/g/day,(L/day)/kg; (mL/day)/g; mL/g/day,Milliliter per Gram per Day
+C71620,Unit,Yes,C73756,mL/g/h,(L/h)/kg; (mL/h)/g; mL/g/h,Milliliter per Gram per Hour
+C71620,Unit,Yes,C73757,mL/g/min,(L/min)/kg; (mL/min)/g; mL/g/min,Milliliter per Gram per Minute
+C71620,Unit,Yes,C66962,mL/h,cc/hr; cm3/h,Milliliter per Hour
+C71620,Unit,Yes,C67411,mL/kg,,Milliliter per Kilogram
+C71620,Unit,Yes,C73758,mL/kg/day,(mL/day)/kg; mL/kg/day,Milliliter per Kilogram per Day
+C71620,Unit,Yes,C73759,mL/kg/h,(mL/h)/kg; mL/kg/h,Milliliter per Kilogram per Hour
+C71620,Unit,Yes,C73760,mL/kg/min,(mL/min)/kg; mL/kg/min,Milliliter per Kilogram per Minute
+C71620,Unit,Yes,C73761,mL/m2,,Milliliter per Square Meter
+C71620,Unit,Yes,C66977,mL/m2/day,Milliliter per Square Meter per Day,Milliliter per Square Meter per Day
+C71620,Unit,Yes,C73762,mL/m2/h,Milliliter per Square Meter per Hour,Milliliter per Square Meter per Hour
+C71620,Unit,Yes,C73763,mL/m2/min,Milliliter per Square Meter per Minute; mL/min/m2,Milliliter per Square Meter per Minute
+C71620,Unit,Yes,C64777,mL/min,,Milliliter per Minute
+C71620,Unit,Yes,C67412,mL/min/1.73 m2,mL/min/1.73m2,Milliliter per Minute per 1.73 m2 of Body Surface Area
+C71620,Unit,Yes,C67417,mL/min/mmHg,Milliliter per Minute per Torr,Milliliter per Minute per Millimeters of Mercury
+C71620,Unit,Yes,C106542,mL/mmHg,Milliliters per Millimeter of Mercury,Milliliters Per Millimeter of Mercury
+C71620,Unit,Yes,C67418,mL/mmHg/min/L,,Milliliter per Minute per Millimeters of Mercury per Liter
+C71620,Unit,Yes,C69073,mL/s,mL/sec,Milliliter per Second
+C71620,Unit,Yes,C105505,mL/s/1.73 m2,mL/sec/1.73m2,Milliliter Per Second Per 1.73 Meter Squared
+C71620,Unit,Yes,C85715,mL/s/kg,mL/kg/s,Milliliter per Kilogram per Second
+C71620,Unit,Yes,C166100,mL/s/m2,mL/sec/m2,Milliliter Per Second Per Square Meter
+C71620,Unit,Yes,C132480,mMU/mL,MilliMerck Unit per Milliliter,MilliMerck Unit per Milliliter
+C71620,Unit,Yes,C127809,mN,Millinewton,Millinewton
+C71620,Unit,Yes,C67318,mOsm,Milliosmole,Milliosmole
+C71620,Unit,Yes,C122214,mOsm/L,,Milliosmole per Liter
+C71620,Unit,Yes,C67427,mOsm/kg,Milliosmole per Kilogram,Milliosmole per Kilogram
+C71620,Unit,Yes,C73765,mPa,Millipascal,Millipascal
+C71620,Unit,Yes,C204708,mPa/s,,Millipascal per Second
+C71620,Unit,Yes,C67315,mU,Milliunit,Milliunit
+C71620,Unit,Yes,C67408,mU/L,uU/mL,Microunit per Milliliter
+C71620,Unit,Yes,C122215,mU/g,,Milliunit per Gram
+C71620,Unit,Yes,C67324,mV,Millivolt,Millivolt
+C71620,Unit,Yes,C105512,mV*min,Millivolt * Minutes,Millivolt Minute
+C71620,Unit,Yes,C122216,mV/s,mV/sec; uV/msec,Millivolt per Second
+C71620,Unit,Yes,C114241,mV2/Hz,Millivolt Squared per Hertz; Millivolt^2/Hertz,Millivolt Squared per Hertz
+C71620,Unit,Yes,C67472,meq/h,Milliequivalents per Hour,Milliequivalent per Hour
+C71620,Unit,Yes,C28253,mg,Milligram,Milligram
+C71620,Unit,Yes,C225764,mg IODINE,mgI; Milligrams Iodine,Milligrams Iodine
+C71620,Unit,Yes,C73739,mg/CAPSULE,,Milligram per Capsule
+C71620,Unit,Yes,C210326,mg/CIGARETTE,,Milligram per Cigarette
+C71620,Unit,Yes,C64572,mg/L,g/m3; Gram per Cubic Meter; mcg/mL; mg/L; Microgram per Milliliter; Milligram per Liter; ng/uL; ug/mL,Microgram per Milliliter
+C71620,Unit,Yes,C221686,mg/L DDU,,Milligram per Liter D-Dimer Unit
+C71620,Unit,Yes,C158291,mg/L FEU,FEU mg/L; mg FEU/L; mg-L-FEU,Milligram per Liter Fibrinogen Equivalent Units
+C71620,Unit,Yes,C210327,mg/PUFF,,Milligram per Puff
+C71620,Unit,Yes,C225765,mg/TABLET,,Milligram Per Tablet
+C71620,Unit,Yes,C73738,mg/animal,Milligram per Animal,Milligram per Animal
+C71620,Unit,Yes,C184723,mg/breath,,Milligram Per Breath
+C71620,Unit,Yes,C124456,mg/cm2,,Milligram per Squared Centimeter
+C71620,Unit,Yes,C67015,mg/dL,mg%; Milligram per Deciliter,Milligram per Deciliter
+C71620,Unit,Yes,C67399,mg/day,,Milligram per 24 Hours
+C71620,Unit,Yes,C124457,mg/dose,,Milligram per Dose
+C71620,Unit,Yes,C73740,mg/g/h,Milligram per Gram per Hour,Milligram per Gram per Hour
+C71620,Unit,Yes,C73741,mg/g/min,Milligram per Gram per Minute,Milligram per Gram per Minute
+C71620,Unit,Yes,C66969,mg/h,,Milligram per Hour
+C71620,Unit,Yes,C67401,mg/kg,Milligram per Kilogram; Nanogram per Milligram; ng/mg; ug/g,Milligram per Kilogram
+C71620,Unit,Yes,C66976,mg/kg/day,Milligram per Kilogram per Day,Milligram per Kilogram per Day
+C71620,Unit,Yes,C124458,mg/kg/dose,,Milligram per Kilogram per Dose
+C71620,Unit,Yes,C71362,mg/kg/h,Milligram per Kilogram per Hour,Milligram per Kilogram per Hour
+C71620,Unit,Yes,C71207,mg/kg/min,Milligram per Kilogram per Minute,Milligram per Kilogram per Minute
+C71620,Unit,Yes,C161486,mg/kg/week,Milligram per Kilogram per Week,Milligram Per Kilogram Per Week
+C71620,Unit,Yes,C67402,mg/m2,Milligram per Square Meter,Milligram per Square Meter
+C71620,Unit,Yes,C66974,mg/m2/day,Milligram per Square Meter per Day,Milligram per Square Meter per Day
+C71620,Unit,Yes,C73743,mg/m2/h,Milligram per Square Meter per Hour,Milligram per Square Meter per Hour
+C71620,Unit,Yes,C73744,mg/m2/min,Milligram per Square Meter per Minute,Milligram per Square Meter per Minute
+C71620,Unit,Yes,C88148,mg/m2/wk,Milligram per Square Meter per Week,Milligram per Square Meter per Week
+C71620,Unit,Yes,C176378,mg/mL/day,g/L/24 Hours; g/L/day; mg/mL/24 Hours,Gram per Liter per Day
+C71620,Unit,Yes,C67403,mg/mL/min,Milligram per Milliliter per Minute,Milligram per Milliliter per Minute
+C71620,Unit,Yes,C73742,mg/min,,Milligram per Minute
+C71620,Unit,Yes,C120843,mg/mol,ug/mmol,Milligram per Mole
+C71620,Unit,Yes,C67404,mg/wk,Milligram per Week,Milligram per Week
+C71620,Unit,Yes,C122212,mg2/dL2,,Square Milligram per Square Deciliter
+C71620,Unit,Yes,C156468,mgEq,Milligram Equivalent,Milligram Equivalent
+C71620,Unit,Yes,C48154,min,Minute,Minute
+C71620,Unit,Yes,C85729,min*mg/mL,,Minute Times Milligram per Milliliter
+C71620,Unit,Yes,C176381,min/day,Minutes per Day,Minute per Day
+C71620,Unit,Yes,C70507,mkat,Millikatal,Millikatal
+C71620,Unit,Yes,C189643,mkat/L,Millikatal/Liter,Millikatal per Liter
+C71620,Unit,Yes,C28251,mm,Millimeter,Millimeter
+C71620,Unit,Yes,C69107,mm H2O,,Millimeter of Water Column
+C71620,Unit,Yes,C105509,mm/2h,Millimeters per Two Hours,Millimeter per Two Hours
+C71620,Unit,Yes,C67419,mm/h,Millimeter per Hour,Millimeter per Hour
+C71620,Unit,Yes,C105507,mm/min,Millimeters per Minute,Millimeter Per Minute
+C71620,Unit,Yes,C105508,mm/s,Millimeters per Second; mm/sec,Millimeter Per Second
+C71620,Unit,Yes,C65104,mm2,Square Millimeter,Square Millimeter
+C71620,Unit,Yes,C189649,mm2/us,Square Millimeters per Microsecond,Square Millimeter per Microsecond
+C71620,Unit,Yes,C126080,mm3/mm2/year,,Cubic Millimeter per Square Millimeter per Year
+C71620,Unit,Yes,C150898,mmAL,Millimeters of Aluminum Equivalents,Millimeters of Aluminum Equivalents
+C71620,Unit,Yes,C49670,mmHg,Millimeter of Mercury,Millimeter of Mercury
+C71620,Unit,Yes,C187972,mmHg*beats/min,,Millimeters of Mercury times Beats per Minute
+C71620,Unit,Yes,C214756,mmHg*m2/L/min,,Millimeter Mercury times Square Meter per Liter per Minute
+C71620,Unit,Yes,C150900,mmHg*min/L,Hybrid Resistance Units; Wood Units,Hybrid Resistance Units
+C71620,Unit,Yes,C105506,mmHg/L/min,,Millimeter Mercury Per Liter Per Minute
+C71620,Unit,Yes,C73764,mmHg/s,Millimeter of Mercury per Second; mmHg/sec,Millimeter of Mercury per Second
+C71620,Unit,Yes,C48513,mmol,Millimole,Millimole
+C71620,Unit,Yes,C64387,mmol/L,mcmol/mL; Micromole per Milliliter; Millimole per Liter; mmol/L; mol/m3; Mole per Cubic Meter; nmol/uL; umol/mL,Millimole per Liter
+C71620,Unit,Yes,C189648,mmol/L/day,mmol/(day*L); mmol/(L*day); mmol/day/L,Millimole per Liter per Day
+C71620,Unit,Yes,C189644,mmol/L/h,mmol/(h*L); mmol/(L*h); mmol/h/L; umol/(h*mL); umol/(mL*h); umol/h/mL; umol/mL/h,Millimole per Liter per Hour
+C71620,Unit,Yes,C67420,mmol/day,mmol/24h,Millimole per 24 Hours
+C71620,Unit,Yes,C68740,mmol/g,Millimole per Gram,Mole per Kilogram
+C71620,Unit,Yes,C85720,mmol/h,,Millimole per Hour
+C71620,Unit,Yes,C68892,mmol/kg,Millimole per Kilogram,Millimole per Kilogram
+C71620,Unit,Yes,C214760,mmol/kg/s,,Millimole per Kilogram per Second
+C71620,Unit,Yes,C116242,mmol/min/kPa,,Millimoles per Minute per Kilopascal
+C71620,Unit,Yes,C67423,mmol/min/kPa/L,,Millimole per Minute per Thousand Pascal per Liter
+C71620,Unit,Yes,C111253,mmol/mol,umol/mmol,Millimole per Mole
+C71620,Unit,Yes,C105511,mmol/mol CREATININE,mmol/mol CREAT; umol/mmol CREATININE,Millimole Per Mole of Creatinine
+C71620,Unit,Yes,C85723,mmol/s,Millimoles per Second; mmol/sec,Millimole per Second
+C71620,Unit,Yes,C122213,mmol2/L2,,Square Millimole per Square Liter
+C71620,Unit,Yes,C42539,mol,Mole,Mole
+C71620,Unit,Yes,C48555,mol/L,mmol/mL; mol/L; Mole per Liter,Mole per Liter
+C71620,Unit,Yes,C85737,mol/day,,Mole per Day
+C71620,Unit,Yes,C68893,mol/g,mmol/mg,Mole per Gram
+C71620,Unit,Yes,C68891,mol/mL,Mole per Milliliter,Mole per Milliliter
+C71620,Unit,Yes,C68894,mol/mg,Mole per Milligram,Mole per Milligram
+C71620,Unit,Yes,C70455,mol/mol,mmol/mmol; Mole per Mole,Mole per Mole
+C71620,Unit,Yes,C105500,mph,Miles per Hour,Mile Per Hour
+C71620,Unit,Yes,C41140,ms,Millisecond; ms; msec,Millisecond
+C71620,Unit,Yes,C163565,ms/mmHg,,Millisecond per Millimeter Mercury
+C71620,Unit,Yes,C161489,ms2,,Square Millisecond
+C71620,Unit,Yes,C67352,nCi,Nanocurie,Nanocurie
+C71620,Unit,Yes,C69188,nL,Nanoliter,Nanoliter
+C71620,Unit,Yes,C105513,nU/cL,Nanounit per Centiliter,Nanounit Per Centiliter
+C71620,Unit,Yes,C48516,ng,Nanogram,Nanogram
+C71620,Unit,Yes,C210340,ng/CIGARETTE,,Nanogram per Cigarette
+C71620,Unit,Yes,C67327,ng/L,Microgram per Cubic Meter; ng/L; pg/mL; ug/m3,Nanogram per Liter
+C71620,Unit,Yes,C210341,ng/PUFF,,Nanogram per Puff
+C71620,Unit,Yes,C67326,ng/dL,Nanogram per Deciliter,Nanogram per Deciliter
+C71620,Unit,Yes,C85741,ng/day,,Nanogram per Day
+C71620,Unit,Yes,C67429,ng/kg,fg/mg; Nanogram per Kilogram; pg/g,Nanogram per Kilogram
+C71620,Unit,Yes,C176386,ng/mol,fg/umol; pg/mmol,Nanogram per Mole
+C71620,Unit,Yes,C184705,ngEq,Nanogram Equivalent,Nanogram Equivalents
+C71620,Unit,Yes,C130192,ngEq/L,pgEq/mL,Nanogram Equivalents Per Liter
+C71620,Unit,Yes,C166082,ngEq/g,,Nanogram Equivalents Per Gram
+C71620,Unit,Yes,C70508,nkat,Nanokatal,Nanokatal
+C71620,Unit,Yes,C70510,nkat/L,Nanokatal per Liter,Nanokatal per Liter
+C71620,Unit,Yes,C176383,nkat/g Hb,Nanokatals per Gram Hemoglobin,Nanokatal per Gram Hemoglobin
+C71620,Unit,Yes,C67328,nm,Nanometer,Nanometer
+C71620,Unit,Yes,C191362,nm/min,Nanometers per Minute,Nanometer Per Minute
+C71620,Unit,Yes,C48517,nmol,Nanomole,Nanomole
+C71620,Unit,Yes,C117974,nmol BCE/L,Nanomoles Bone Collagen Equivalents per Liter,Nanomole Bone Collagen Equivalent per Liter
+C71620,Unit,Yes,C118137,nmol BCE/mmol,Nanomoles Bone Collagen Equivalents per Millimole,Nanomole Bone Collagen Equivalent per Millimole
+C71620,Unit,Yes,C122217,nmol BCE/nmol,Nanomoles Bone Collagen Equivalents per Nanomole,Nanomole Bone Collagen Equivalents per Nanomole
+C71620,Unit,Yes,C67432,nmol/L,Nanomole per Liter; pmol/mL,Nanomole per Liter
+C71620,Unit,Yes,C122218,nmol/L/h,pmol/mL/h,Nanomole per Liter per Hour
+C71620,Unit,Yes,C122219,nmol/L/min,nmol*min/L; pmol/mL/min,Nanomole per Liter per Minute
+C71620,Unit,Yes,C189645,nmol/L/s,nmol/(L*s); nmol/(s*L); nmol/s/L,Nanomole per Liter per Second
+C71620,Unit,Yes,C198395,nmol/dL,,Nanomole per Deciliter
+C71620,Unit,Yes,C85751,nmol/day,,Nanomole per Day
+C71620,Unit,Yes,C85752,nmol/g,nmol/g; pmol/mg; umol/kg,Nanomole per Gram
+C71620,Unit,Yes,C176379,nmol/kg/day,pmol/g/day,Nanomole per Kilogram per Day
+C71620,Unit,Yes,C92613,nmol/mL/min,Nanomole per Milliliter per Minute,Nanomole per Minute per Milliliter
+C71620,Unit,Yes,C198396,nmol/mg/h,mmol/kg/h; umol/g/h,Nanomole per Milligram per Hour
+C71620,Unit,Yes,C198397,nmol/mg/min,mmol/kg/min; umol/g/min,Nanomole per Milligram per Minute
+C71620,Unit,Yes,C122220,nmol/mol,pmol/mmol,Nanomole per Mole
+C71620,Unit,Yes,C209458,nmolEq,,Nanomole Equivalents
+C71620,Unit,Yes,C73767,ns,Nanosecond; nsec,Nanosecond
+C71620,Unit,Yes,C42554,ohm,Ohm,Ohm
+C71620,Unit,Yes,C48519,oz,Ounce,Ounce
+C71620,Unit,Yes,C172605,oz eq,Ounce Equivalent; oz-eq,Ounce Equivalent
+C71620,Unit,Yes,C69189,pL,Picoliter,Picoliter
+C71620,Unit,Yes,C64551,pg,Picogram,Picogram
+C71620,Unit,Yes,C85597,pg/L,fg/mL; pg/L,Femtogram per Milliliter
+C71620,Unit,Yes,C176377,pg/cell,,Picogram Per Cell
+C71620,Unit,Yes,C67331,pg/dL,Picogram per Deciliter,Picogram per Deciliter
+C71620,Unit,Yes,C70509,pkat,Picokatal,Picokatal
+C71620,Unit,Yes,C122222,pkat/L,Picokatal per Liter,Picokatal per Liter
+C71620,Unit,Yes,C69148,pm,Picometer,Picometer
+C71620,Unit,Yes,C65045,pmol,Picomole,Picomole
+C71620,Unit,Yes,C122223,pmol/10^10 cells,,Picomole per Ten Billion Cells
+C71620,Unit,Yes,C122224,pmol/10^9 cells,,Picomole per Billion Cells
+C71620,Unit,Yes,C67434,pmol/L,Femtomole per Milliliter; fmol/mL; Picomole per Liter,Picomole per Liter
+C71620,Unit,Yes,C122227,pmol/L/h,Picomoles per Liter per Hour,Picomole per Liter per Hour
+C71620,Unit,Yes,C122226,pmol/dL,Picomoles per Deciliter,Picomole per Deciliter
+C71620,Unit,Yes,C122225,pmol/day,,Picomole per Day
+C71620,Unit,Yes,C85754,pmol/g,nmol/kg; pmol/g,Nanomole per Kilogram
+C71620,Unit,Yes,C201485,pmol/punch/h,,Picomole per Punch Observational Unit per Hour
+C71620,Unit,Yes,C70565,ppb,Part per Billion,Part Per Billion
+C71620,Unit,Yes,C48523,ppm,Part per Million,Part Per Million
+C71620,Unit,Yes,C69112,ppth,Part per Thousand; per mil; per mille; permil,Part per Thousand
+C71620,Unit,Yes,C70566,pptr,Parts per Trillion,Part Per Trillion
+C71620,Unit,Yes,C73768,ps,Picosecond; psec,Picosecond
+C71620,Unit,Yes,C67334,psi,Pounds per Square Inch,Pound per Square Inch
+C71620,Unit,Yes,C69114,pt_br,British Pint; Imperial Pint,Pint British
+C71620,Unit,Yes,C48529,pt_us,US Pint,Pint
+C71620,Unit,Yes,C184714,rad/s,radian/s; Radians Per Second,Radians Per Second
+C71620,Unit,Yes,C70469,rpm,Revolution per Minute,Revolution per Minute
+C71620,Unit,Yes,C42535,s,sec; Second,Second
+C71620,Unit,Yes,C139132,s*kPa,Kilopascal Second; kPa*s,Second Times Kilopascal
+C71620,Unit,Yes,C150899,s/h,sec/hr; Seconds per Hour,Seconds Per Hour
+C71620,Unit,Yes,C130194,s^-1(%O2)^-1,,Reciprocal of Seconds Times Percent O2 Concentration
+C71620,Unit,Yes,C68858,scm,Standard Cubic Meter,Standard Cubic Meter
+C71620,Unit,Yes,C166101,steps/min,,Steps Per Minute
+C71620,Unit,Yes,C198400,ston_av,Short ton; US ton,Short Ton
+C71620,Unit,Yes,C67454,titer,Titr; Titre,Titer
+C71620,Unit,Yes,C48546,tonne,Metric ton,Ton
+C71620,Unit,Yes,C48544,tsp,Teaspoon Dosing Unit,Teaspoon Dosing Unit
+C71620,Unit,Yes,C172603,tsp eq,Teaspoon Equivalent; tsp-eq,Teaspoon Equivalent
+C71620,Unit,Yes,C65132,tuberculin unit,Tuberculin Unit,Tuberculin Unit
+C71620,Unit,Yes,C184721,tuberculin unit/0.1mL,Tuberculin Unit per 100 Microliters,Tuberculin Unit per 100 Microliters
+C71620,Unit,Yes,C70506,tuberculin unit/mL,Tuberculin Unit per Milliliter,Tuberculin Unit per Milliliter
+C71620,Unit,Yes,C48507,uCi,mcCi; Microcurie,Microcurie
+C71620,Unit,Yes,C71173,uCi/L,mcCi/L; Microcurie per Liter,Microcurie per Liter
+C71620,Unit,Yes,C70571,uCi/kg,mcCi/kg; Microcurie per Kilogram,Microcurie per Kilogram
+C71620,Unit,Yes,C73726,uEq,Microequivalent,Microequivalent
+C71620,Unit,Yes,C117975,uEq/L,Microequivalent per Liter; Nanoequivalent per Milliliter; nEq/mL,Microequivalent per Liter
+C71620,Unit,Yes,C124464,uIU/L,,Micro-International Unit per Liter
+C71620,Unit,Yes,C124463,uIU/dL,,Micro-International Unit per Deciliter
+C71620,Unit,Yes,C48153,uL,mcL; Microliter; mm3,Microliter
+C71620,Unit,Yes,C202451,uL/L,fL/nL; nL/mL; pL/uL,Microliter per Liter
+C71620,Unit,Yes,C124466,uL/dose,,Microliter per Dose
+C71620,Unit,Yes,C132481,uL/kg/day,(uL/day)/kg; uL/kg/day,Microliter per Kilogram per Day
+C71620,Unit,Yes,C69175,uL/mL,mcL/mL; Microliter per Milliliter; mL/L,Microliter per Milliliter
+C71620,Unit,Yes,C73736,uOsm,Microosmole,Microosmole
+C71620,Unit,Yes,C154859,uSiemens,uS,Microsiemens
+C71620,Unit,Yes,C124470,uU/L,,Micro-Unit per Liter
+C71620,Unit,Yes,C124469,uU/dL,,Micro-Unit per Deciliter
+C71620,Unit,Yes,C71175,uV,mcV; Microvolt,Microvolt
+C71620,Unit,Yes,C105499,uV*s,Microvolt * Seconds; uV*sec,Microvolt Second
+C71620,Unit,Yes,C166102,uV2,,Microvolts Squared
+C71620,Unit,Yes,C48152,ug,mcg; Microgram,Microgram
+C71620,Unit,Yes,C210419,ug/CIGARETTE,,Microgram per Cigarette
+C71620,Unit,Yes,C67306,ug/L,mcg/L; mg/m3; Microgram per Liter; Milligram per Cubic Meter; Nanogram per Milliliter; ng/mL; ug/L,Microgram per Liter
+C71620,Unit,Yes,C161495,ug/L DDU,,Micrograms DDU Per Liter
+C71620,Unit,Yes,C158292,ug/L FEU,FEU ug/L; ng/mL FEU; ug FEU/L; ug-L-FEU,Microgram per Liter Fibrinogen Equivalent Units
+C71620,Unit,Yes,C122229,ug/L/h,ng/mL/h,Microgram per Liter per Hour
+C71620,Unit,Yes,C85704,ug/PUFF,,Microgram per Puff
+C71620,Unit,Yes,C73728,ug/animal,Microgram per Animal,Microgram per Animal
+C71620,Unit,Yes,C67311,ug/cm2,mcg/cm2,Microgram per Square Centimeter
+C71620,Unit,Yes,C67305,ug/dL,Microgram per Deciliter,Microgram per Deciliter
+C71620,Unit,Yes,C71205,ug/day,mcg/day,Microgram per Day
+C71620,Unit,Yes,C124462,ug/dose,,Microgram per Dose
+C71620,Unit,Yes,C74921,ug/g/day,Microgram per Gram per Day,Microgram per Gram per Day
+C71620,Unit,Yes,C74922,ug/g/h,Microgram per Gram per Hour,Microgram per Gram per Hour
+C71620,Unit,Yes,C74923,ug/g/min,Microgram per Gram per Minute,Microgram per Gram per Minute
+C71620,Unit,Yes,C67394,ug/h,mcg/h,Microgram per Hour
+C71620,Unit,Yes,C67396,ug/kg,mcg/kg; Microgram per Kilogram; ng/g; pg/mg; ug/kg,Microgram per Kilogram
+C71620,Unit,Yes,C73729,ug/kg/day,Microgram per Kilogram per Day,Microgram per Kilogram per Day
+C71620,Unit,Yes,C73730,ug/kg/h,Microgram per Kilogram per Hour,Microgram per Kilogram per Hour
+C71620,Unit,Yes,C71210,ug/kg/min,Gamma per Kilogram per Minute; gamma/kg/min; mcg/kg/min; Microgram per Kilogram per Minute,Microgram per Kilogram per Minute
+C71620,Unit,Yes,C89830,ug/kg/wk,Microgram per Kilogram per Week,Microgram per Kilogram per Week
+C71620,Unit,Yes,C67312,ug/m2,Microgram per Square Meter,Microgram per Square Meter
+C71620,Unit,Yes,C73787,ug/m2/day,Microgram per Square Meter per Day,Microgram per Square Meter per Day
+C71620,Unit,Yes,C73727,ug/m2/h,Microgram per Square Meter per Hour,Microgram per Square Meter per Hour
+C71620,Unit,Yes,C73733,ug/m2/min,Microgram per Square Meter per Minute,Microgram per Square Meter per Minute
+C71620,Unit,Yes,C75905,ug/mL/h,Microgram per Milliliter per Hour,Microgram per Milliliter per Hour
+C71620,Unit,Yes,C71211,ug/min,mcg/min,Microgram per Minute
+C71620,Unit,Yes,C176385,ug/mol,ng/mmol; pg/umol,Microgram per Mole
+C71620,Unit,Yes,C105497,ugEq,Microgram Equivalent,Microgram Equivalent
+C71620,Unit,Yes,C122230,ugEq/L,ngEq/mL; ugEq/L,Microgram Equivalent per Liter
+C71620,Unit,Yes,C166087,ugEq/g,mgEq/kg; Milligram Equivalents/Kilogram; ngEq/mg; ugEq/g,Microgram Equivalents Per Gram
+C71620,Unit,Yes,C172587,ugEq/mL,mgEq/L; ngEq/uL,Microgram Equivalents Per Milliliter
+C71620,Unit,Yes,C70562,ukat,mckat; Microkatal,Microkatal
+C71620,Unit,Yes,C124465,ukat/10^12 RBC,mckat/10^12 RBC,Microkatal per Trillion Erythrocytes
+C71620,Unit,Yes,C67397,ukat/L,mckat/L; Microkatal per Liter,Microkatal per Liter
+C71620,Unit,Yes,C189651,ukat/g Hb,Microkatals per Gram Hemoglobin,Microkatal per Gram Hemoglobin
+C71620,Unit,Yes,C48510,um,mcm; Micron,Micron
+C71620,Unit,Yes,C126081,um/day,,Micrometer per Day
+C71620,Unit,Yes,C154858,um/s,Micrometers per Second; micron/sec; um/sec,Micrometer per Second
+C71620,Unit,Yes,C73770,um2,MicroSquare Meter,Square Micrometer
+C71620,Unit,Yes,C48509,umol,mcmol; Micromole,Micromole
+C71620,Unit,Yes,C48508,umol/L,nmol/mL,Micromole per Liter
+C71620,Unit,Yes,C124468,umol/L/h,nmol/mL/h,Micromole per Liter per Hour
+C71620,Unit,Yes,C120852,umol/L/min,,Micromole per Liter per Minute
+C71620,Unit,Yes,C105498,umol/L/s,Micromoles per Liter per Second; umol/(L*s); umol/(s*L); umol/L/sec; umol/s/L,Micromole Per Liter Per Second
+C71620,Unit,Yes,C67407,umol/dL,,Micromole per Deciliter
+C71620,Unit,Yes,C67406,umol/day,mcmol/day,Micromole per 24 Hours
+C71620,Unit,Yes,C124467,umol/h/mmol,,Micromole per Hour per Millimole
+C71620,Unit,Yes,C126082,umol/kg/min,,Micromole per Kilogram per Minute
+C71620,Unit,Yes,C73735,umol/mg/min,Micromole per Milligram per Minute,Micromole per Milligram per Minute
+C71620,Unit,Yes,C85708,umol/min,mcmol/min,Micromole per Minute
+C71620,Unit,Yes,C122231,umol/mol,nmol/mmol,Micromole per Mole
+C71620,Unit,Yes,C69149,us,Microsecond; usec,Microsecond
+C71620,Unit,Yes,C124471,vg/dose,Vector Genomes/dose; Vector Genomic Copies/dose; VGC/dose,Vector Genomes per Dose
+C71620,Unit,Yes,C163566,vg/kg,Vector Genomes per Kilogram; Vector Genomic Copies/kg; VGC/kg,Vector Genomes per Kilogram
+C71620,Unit,Yes,C124472,vg/mL,Vector Genomes/mL; Vector Genomic Copies/mL; VGC/mL,Vector Genomes per Milliliter
+C71620,Unit,Yes,C124473,vp/dose,Viral Particles/dose,Viral Particles per Dose
+C71620,Unit,Yes,C124474,vp/mL,Viral Particles/mL,Viral Particles per Milliliter
+C71620,Unit,Yes,C48553,yd,Yard,Yard
+C99076,Intervention Model Response,Yes,C82637,CROSS-OVER,,Crossover Study
+C99076,Intervention Model Response,Yes,C82638,FACTORIAL,,Factorial Study
+C99076,Intervention Model Response,Yes,C82639,PARALLEL,,Parallel Study
+C99076,Intervention Model Response,Yes,C142568,SEQUENTIAL,,Group Sequential Design
+C99076,Intervention Model Response,Yes,C82640,SINGLE GROUP,,Single Group Study
+C99077,Study Type Response,No,C98722,EXPANDED ACCESS,Compassionate Use,Expanded Access Study
+C99077,Study Type Response,No,C98388,INTERVENTIONAL,,Interventional Study
+C99077,Study Type Response,No,C16084,OBSERVATIONAL,,Observational Study
+C99077,Study Type Response,No,C129000,PATIENT REGISTRY,,Patient Registry Study
+C99078,Intervention Type Response,No,C15184,BEHAVIORAL THERAPY,,Behavioral Intervention
+C99078,Intervention Type Response,No,C307,BIOLOGIC,,Biological Agent
+C99078,Intervention Type Response,No,C54696,COMBINATION PRODUCT,,Combination Product
+C99078,Intervention Type Response,No,C16830,DEVICE,Medical Device,Medical Device
+C99078,Intervention Type Response,No,C18020,DIAGNOSTIC TEST,,Diagnostic Procedure
+C99078,Intervention Type Response,No,C1505,DIETARY SUPPLEMENT,,Dietary Supplement
+C99078,Intervention Type Response,No,C1909,DRUG,,Pharmacologic Substance
+C99078,Intervention Type Response,No,C15238,GENETIC,Gene Therapy,Gene Therapy
+C99078,Intervention Type Response,No,C218507,NON-SURGICAL PROCEDURE,,Non-Surgical Procedure
+C99078,Intervention Type Response,No,C98769,PROCEDURE,Medical Procedure,Physical Medical Procedure
+C99078,Intervention Type Response,No,C15313,RADIATION,Radiation Therapy; Radiotherapy,Radiation Therapy
+C99078,Intervention Type Response,No,C15329,SURGERY,Surgical Procedure,Surgical Procedure
+C99078,Intervention Type Response,No,C923,VACCINE,,Vaccine
