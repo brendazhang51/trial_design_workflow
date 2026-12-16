@@ -29,11 +29,13 @@
     ]
   },
   "countries": {
-    "title": "UN Statistics Division, Countries or areas and their codes (ISO 3166-1 alpha-3), workbook created 2008-02-01",
-    "source_filename": "country_code_web.xls",
-    "source_sha256": "687f832116b023008aa27c576f1a128f88e7a0452cc6539d68096a9fae34f766",
+    "title": "Debian iso-codes v4.20.1 (2026-01-01), ISO 3166-1",
+    "source_url": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-1.json",
+    "retrieved": "2026-12-16",
+    "source_filename": "iso_3166-1.json",
+    "source_sha256": "f01b812b57fba9f31ff621bf33e7c7570a01964dbeb5be2167e94decf538c89f",
     "file": "iso3166-alpha3.csv",
-    "sha256": "3126fce8b28ffd75a3befd2db31e767a61648194cfc6b9d326b48b8e388cdd97",
-    "count": 236
+    "sha256": "2a73d94d178c63226aadeeeab166790e25a73b9a662ad147fd837ba63b58036a",
+    "count": 249
   }
 }

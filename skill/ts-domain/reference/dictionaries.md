@@ -24,7 +24,8 @@ General rules from the IG:
   (IG p.418, Assumption 9); for PLANSUB or TITLE it is null.
 - Response codelists for each TSPARMCD are in the TS codetable (IG p.418,
   Assumption 8). Recipients may add their own terminology, such as the FDA Data
-  Standards Catalog; that catalog is **not** available locally.
+  Standards Catalog. That catalog is optional for the skill (user decision
+  2026-12-16) and is not available locally.
 - For CDISC CT rows, TSVCDVER is the CT release date (IG pp.420–421, Example 1).
 
 | Parameters | TSVAL | TSVALCD | TSVCDREF | TSVCDVER | Source |
@@ -54,7 +55,7 @@ General rules from the IG:
 | FCNTRY: alpha-3 repeated in TSVALCD, or blank? | **Blank.** TSVAL is the alpha-3 code. | IG p.421, Example 1 rows 33–35. |
 | FCNTRY TSVCDREF | **`ISO 3166`**, not the IG example's `ISO 3166-1 Alpha-3`. | TSVCDREF is DICTNAM-controlled (IG p.418); CT 2026-09-25 DICTNAM has `ISO 3166` (C209537) and no alpha-3 variant. The IG example predates that term. |
 | REGID: ID repeated in TSVALCD, or blank? | **Repeated.** | IG p.420, Example 1 rows 26–27 (`NCT123456789` / `ClinicalTrials.gov`; `XXYYZZ456` / `EudraCT`). |
-| Placebo in COMPTRT (plan: `PLACEBO`, blank code) | **Open: user decision D1.** Neither the IG nor the TCG says COMPTRT = `PLACEBO`. | CT defines COMPTRT as "a therapeutically active agent…" (C68612). TCG p.48 (§6.1.5) asks for UNIIs of "active comparators (TSPARMCD= COMPTRT)". IG Example 1 has TCNTRL = PLACEBO and no COMPTRT row (pp.420–421). Using TCNTRL's PLACEBO code on COMPTRT would take a code from another codelist. |
+| Placebo in COMPTRT (plan: `PLACEBO`, blank code) | **`PLACEBO`, blank TSVALCD and TSVCDREF (user decision D1, 2026-12-16).** Neither the IG nor the TCG states this; the user accepted the plan's convention for this edge case. | CT defines COMPTRT as "a therapeutically active agent…" (C68612). TCG p.48 (§6.1.5) asks for UNIIs of "active comparators (TSPARMCD= COMPTRT)". IG Example 1 has TCNTRL = PLACEBO and no COMPTRT row (pp.420–421). Using TCNTRL's PLACEBO code on COMPTRT would take a code from another codelist. |
 
 Other differences from the plan's §6 table:
 
@@ -62,10 +63,13 @@ Other differences from the plan's §6 table:
   C160923/C160924, so under IG Assumption 9 their codes are populated. FDA asks
   for the exact FDA Data Standards Catalog term (TCG p.15 and p.78); the catalog
   is not local. The user chose `2.0` and `3.4`, which are the CT submission values.
-- **ISO 3166 source**: CT 2026-09-25 has no country codelist. Country names and
-  codes come from the user-supplied UN Statistics Division list (2008). It lacks
-  TWN, SSD, CUW, SXM and BES and still has ANT (withdrawn 2010). A country missing
-  from it is a validator failure, not a guess.
+- **ISO 3166 source**: CT 2026-09-25 has no country codelist. Country codes and
+  names come from Debian iso-codes v4.20.1 (2026-01-01) `data/iso_3166-1.json`,
+  which tracks ISO 3166-1 (249 entries, fetched 2026-12-16; URL and SHA-256 in
+  `sources.json`). A value matches an alpha-3 code exactly, or one of the file's
+  name, common name or official name ignoring case and spacing. A country not
+  in the file is a validator failure, not a guess. The user-supplied UN list
+  (2008) was replaced because it lacked TWN, SSD, CUW, SXM and BES.
 - **SPREFID**: TCG p.51 says SPREFID is not in TSPARMCD CT; CT 2026-09-25 has it
   (C135009). The tier profile uses the CT label.
 - **External codes** (UNII, SNOMED, MED-RT, DUNS): the script checks only their

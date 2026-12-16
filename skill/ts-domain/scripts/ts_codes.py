@@ -13,6 +13,7 @@ from pathlib import Path
 
 from ts_reference import REFERENCE, ParameterCard
 
+PLACEBO = "PLACEBO"
 ISO_8601 = "ISO 8601"  # DICTNAM is extensible; SDTMIG v3.4 p.418 names ISO 8601.
 EXTERNAL_REF = {
     "UNII": ("UNII", r"^[A-Z0-9]{10}$"),
@@ -59,7 +60,12 @@ class Dictionaries:
                 term = Term(row["codelist"], row["code"], row["submission_value"], synonyms)
                 self.terms.setdefault(row["codelist"], []).append(term)
         with (reference / sources["countries"]["file"]).open(encoding="utf-8") as f:
-            self.countries = {r["alpha3"]: r["name"] for r in csv.DictReader(f)}
+            self.countries = {
+                r["alpha3"]: tuple(
+                    n for n in (r["name"], r["common_name"], r["official_name"]) if n
+                )
+                for r in csv.DictReader(f)
+            }
         self.dictnam = {t.value for t in self.terms["C66788"]}
 
     def lookup(self, codelist: str, value: str) -> tuple[Term, str]:
@@ -88,9 +94,13 @@ class Dictionaries:
     def country(self, value: str) -> tuple[str, str]:
         if value in self.countries:
             return value, "exact"
-        names = {normalise(n): a for a, n in self.countries.items()}
-        if normalise(value) in names:
-            return names[normalise(value)], "normalised"
+        codes = {
+            a for a, names in self.countries.items() if normalise(value) in map(normalise, names)
+        }
+        if len(codes) == 1:
+            return codes.pop(), "normalised"
+        if codes:
+            raise CodeLookupError(f"{value!r} is ambiguous among countries {sorted(codes)}")
         raise CodeLookupError(f"{value!r} is not in the pinned ISO 3166 alpha-3 list")
 
     def dictionary_name(self, name: str) -> str:
@@ -127,6 +137,8 @@ class Dictionaries:
             if reference is None:
                 raise CodeLookupError(f"registry for {value!r} must be named")
             return Coded(value, value, self.dictionary_name(reference), None, "literal")
+        if card.tsparmcd == "COMPTRT" and value == PLACEBO:
+            return Coded(value, None, None, None, "literal")  # User decision D1, 2026-12-16
         if card.dictionary in EXTERNAL_REF:
             name, pattern = EXTERNAL_REF[card.dictionary]
             if external_code is None:

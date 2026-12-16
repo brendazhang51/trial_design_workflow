@@ -29,7 +29,10 @@ this amendment wins; older decisions stay recorded as history.
   regulators, TA/TE/TV/TI, approval workflows, review UIs and automatic
   Pinnacle 21 remain out of scope.
 - The user selected CDISC CT 2026-09-25 (already pinned for v3) for the skill,
-  and SDTM 2.0 / SDTMIG 3.4 as the default SDTMVER / SDTIGVER values.
+  and SDTM 2.0 / SDTMIG 3.4 as the default SDTMVER / SDTIGVER values. A placebo
+  comparator is COMPTRT `PLACEBO` with blank codes (decision D1). The FDA Data
+  Standards Catalog is optional. Country codes come from a pinned Debian
+  iso-codes release fetched from the web at the user's request.
 - The Step 0–4 package, the usable-draft review loop and their assets are
   frozen, not deleted: keep them working and tested, do not change their
   behavior, and do not route the skill through their approval, fact-catalog or

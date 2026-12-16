@@ -61,6 +61,10 @@ def test_lookup_order_and_routing(dictionaries):
     assert (age.tsvalcd, age.tsvcdref) == (None, "ISO 8601")
     plan = dictionaries.code(CARDS["PLANSUB"], "120")
     assert (plan.tsvalcd, plan.tsvcdref, plan.tsvcdver) == (None, None, None)
+    assert dictionaries.code(CARDS["FCNTRY"], "Taiwan").tsval == "TWN"
+    assert dictionaries.code(CARDS["FCNTRY"], "south korea").tsval == "KOR"
+    placebo = dictionaries.code(CARDS["COMPTRT"], "PLACEBO")
+    assert (placebo.tsvalcd, placebo.tsvcdref, placebo.flags) == (None, None, ())
     assert dictionaries.code(CARDS["TRT"], "Drug").flags == ("EXTERNAL_CODE_NOT_VERIFIED",)
     assert dictionaries.code(CARDS["EGLEADPR"], "II").flags == ("NO_RESPONSE_TERMINOLOGY",)
 
@@ -80,6 +84,12 @@ def test_lookup_order_and_routing(dictionaries):
 def test_values_that_cannot_be_coded_fail(dictionaries, tsparmcd, tsval, options, message):
     with pytest.raises(CodeLookupError, match=message):
         dictionaries.code(CARDS[tsparmcd], tsval, **options)
+
+
+def test_country_names_are_unambiguous(dictionaries):
+    for alpha3, names in dictionaries.countries.items():
+        for name in names:
+            assert dictionaries.country(name)[0] == alpha3
 
 
 def test_ct_subset_builder_is_deterministic_and_complete(tmp_path):
@@ -106,3 +116,26 @@ def test_ct_subset_builder_is_deterministic_and_complete(tmp_path):
     ]
     with pytest.raises(ValueError, match="codelists not in CT source: C9"):
         ct_rows(tmp_path / "ct.xlsx", {"C1", "C9"})
+
+
+def test_country_builder_reads_iso_codes_json(tmp_path):
+    from build_ct_subset import country_rows
+
+    source = tmp_path / "iso_3166-1.json"
+    source.write_text(
+        json.dumps(
+            {
+                "3166-1": [
+                    {"alpha_3": "BBB", "name": "Beta", "common_name": "B"},
+                    {"alpha_3": "AAA", "name": "Alpha", "official_name": "Republic of Alpha"},
+                ]
+            }
+        )
+    )
+    assert country_rows(source) == [
+        {"alpha3": "AAA", "name": "Alpha", "common_name": "", "official_name": "Republic of Alpha"},
+        {"alpha3": "BBB", "name": "Beta", "common_name": "B", "official_name": ""},
+    ]
+    source.write_text(json.dumps({"3166-1": [{"alpha_3": "ab1", "name": "Bad"}]}))
+    with pytest.raises(ValueError, match="invalid alpha-3"):
+        country_rows(source)

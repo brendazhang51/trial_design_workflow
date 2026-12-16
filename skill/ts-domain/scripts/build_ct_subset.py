@@ -2,22 +2,33 @@
 
 The CT subset keeps the TSPARMCD/TSPARM codelists, DICTNAM (for TSVCDREF) and
 every response codelist named by a parameter card. The country list is read
-from the user-supplied UN Statistics Division workbook of ISO alpha-3 codes.
+from Debian iso-codes `data/iso_3166-1.json` at a pinned release tag, which
+tracks ISO 3166-1.
 
     uv run --locked python skill/ts-domain/scripts/build_ct_subset.py \
       --ct data/standards/local/terminology/SDTM_CT_2026-09-25.xlsx \
-      --countries data/standards/local/country_code_web.xls
+      --countries data/standards/local/iso-codes-v4.20.1/iso_3166-1.json
 """
 
 import argparse
 import csv
 import io
 import json
+import re
 from pathlib import Path
 
 from ts_reference import REFERENCE, load_cards, read_nci_terminology, sha256_file
 
 STRUCTURAL = {"C66738": "TSPARMCD", "C67152": "TSPARM", "C66788": "DICTNAM"}
+ISO_CODES_URL = (
+    "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-1.json"
+)
+COUNTRY_KEYS = {
+    "alpha3": "alpha_3",
+    "name": "name",
+    "common_name": "common_name",
+    "official_name": "official_name",
+}
 CT_COLUMNS = [
     "codelist",
     "codelist_name",
@@ -62,20 +73,13 @@ def ct_rows(path: Path, codelists: set[str]):
 
 
 def country_rows(path: Path):
-    import xlrd
-
-    sheet = xlrd.open_workbook(path).sheet_by_index(0)
-    header = sheet.row_values(2)
-    if header != ["Country or area name", "ISO ALPHA-3 code"]:
-        raise ValueError(f"unexpected country header {header}")
+    entries = json.loads(path.read_text(encoding="utf-8"))["3166-1"]
     rows = []
-    for index in range(3, sheet.nrows):
-        name, alpha3 = (str(v).strip() for v in sheet.row_values(index)[:2])
-        if not alpha3:
-            continue
-        if len(alpha3) != 3 or not alpha3.isalpha() or not alpha3.isupper():
-            raise ValueError(f"row {index + 1}: invalid alpha-3 {alpha3!r}")
-        rows.append({"alpha3": alpha3, "name": name})
+    for entry in entries:
+        alpha3 = entry["alpha_3"]
+        if not re.fullmatch(r"[A-Z]{3}", alpha3):
+            raise ValueError(f"invalid alpha-3 {alpha3!r}")
+        rows.append({column: entry.get(key, "") for column, key in COUNTRY_KEYS.items()})
     codes = [r["alpha3"] for r in rows]
     if len(set(codes)) != len(codes):
         raise ValueError("duplicate alpha-3 codes in country source")
@@ -104,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     ct_path.parent.mkdir(parents=True, exist_ok=True)
     write_csv(ct_path, terms, CT_COLUMNS)
     country_path = args.output / "iso3166-alpha3.csv"
-    write_csv(country_path, countries, ["alpha3", "name"])
+    write_csv(country_path, countries, list(COUNTRY_KEYS))
     sources = {
         "ct": {
             "release": release,
@@ -115,8 +119,9 @@ def main(argv: list[str] | None = None) -> int:
             "codelists": sorted(codelists),
         },
         "countries": {
-            "title": "UN Statistics Division, Countries or areas and their codes "
-            "(ISO 3166-1 alpha-3), workbook created 2008-02-01",
+            "title": "Debian iso-codes v4.20.1 (2026-01-01), ISO 3166-1",
+            "source_url": ISO_CODES_URL,
+            "retrieved": "2026-12-16",
             "source_filename": args.countries.name,
             "source_sha256": sha256_file(args.countries),
             "file": country_path.name,

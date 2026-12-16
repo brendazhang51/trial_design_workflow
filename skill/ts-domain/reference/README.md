@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | `fda-sdtcg-v6.3-clinical.json` | The 63 rows of FDA sdTCG v6.3 Appendix B (clinical): 38 `Y` (Tier 1) and 25 `Conditional` (Tier 2), with the FDA notes verbatim, printed page (76–78) and PDF page index (88–90) | Local sdTCG v6.3 PDF (SHA-256 pinned) and NCI EVS SDTM CT 2026-09-25 for TSPARM labels |
 | `ct/sdtm-ct-2026-09-25.csv` | 1,673 CT terms in 20 codelists: TSPARMCD, TSPARM, DICTNAM and every card's response codelist, with synonyms | NCI EVS SDTM Terminology 2026-09-25 workbook, by `scripts/build_ct_subset.py` |
-| `iso3166-alpha3.csv` | 236 country names and alpha-3 codes | User-supplied UN Statistics Division list (2008), by `scripts/build_ct_subset.py` |
+| `iso3166-alpha3.csv` | 249 ISO 3166-1 alpha-3 codes with name, common name and official name | Debian iso-codes v4.20.1 `data/iso_3166-1.json`, by `scripts/build_ct_subset.py` |
 | `sources.json` | Release, source file names and SHA-256 of both inputs and outputs | `scripts/build_ct_subset.py` |
 | `dictionaries.md` | Where TSVALCD, TSVCDREF and TSVCDVER come from, with SDTMIG v3.4 and sdTCG v6.3 page citations | Written from those sources |
 | `parameters.yaml` | One card per TSPARMCD the skill handles: all Tier 1 and Tier 2, plus common Tier 3 (DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP) | Generated once by `tools/bootstrap_parameter_cards.py`, then hand-edited |
@@ -21,6 +21,8 @@ Decisions recorded in the cards:
   are `external` with dictionary `unselected`; a value for them is flagged, not coded.
 - `THERAREA` has no response codelist in the codetable; it stays `text` with
   blank TSVALCD (see `dictionaries.md`).
+- `COMPTRT` for a placebo comparator is `PLACEBO` with blank codes (user decision
+  D1, 2026-12-16).
 - `SDTMVER` defaults to `2.0` and `SDTIGVER` to `3.4` (user decision 2026-12-16).
   Both are submission values in their CT codelists (C160923, C160924).
 
@@ -41,7 +43,7 @@ To rebuild the CT subset and country list (byte-identical for the same inputs):
 ```sh
 uv run --locked python skill/ts-domain/scripts/build_ct_subset.py \
   --ct data/standards/local/terminology/SDTM_CT_2026-09-25.xlsx \
-  --countries data/standards/local/country_code_web.xls
+  --countries data/standards/local/iso-codes-v4.20.1/iso_3166-1.json
 ```
 
 To rebuild the profile:
