@@ -66,12 +66,17 @@ class FactProposal(Model):
     cardinality_key: dict[FactKey, Text] = Field(default_factory=dict)
     status: FactStatus
     raw_value: Text | None = None
+    normalized_value: Text | None = None
     unit: Text | None = None
     evidence: tuple[FactEvidence, ...] = ()
     explanation: Text
 
     @model_validator(mode="after")
     def consistent_status(self) -> Self:
+        if self.normalized_value is not None and (
+            self.status != "proposed" or self.raw_value is None
+        ):
+            raise ValueError("semantic normalization requires an evidence-grounded proposal")
         if self.status == "proposed" and (self.raw_value is None or not self.evidence):
             raise ValueError("a proposed value requires exact evidence")
         if self.raw_value is not None and not self.evidence:
@@ -118,19 +123,24 @@ class ProviderProvenance(Model):
     name: Text
     version: Text
     model_id: Text | None = None
-    method: Literal["saved_response", "regex"]
-    acquisition: Literal["user_staged_not_verified", "local_deterministic"]
+    method: Literal["saved_response", "regex", "codex_session"]
+    acquisition: Literal[
+        "user_staged_not_verified", "local_deterministic", "authorized_codex_session"
+    ]
     response_sha256: Digest
     prompt_version: Text
     prompt_sha256: Digest
     # Deliberately no arbitrary settings dictionary that might capture credentials.
     temperature: Annotated[float, Field(ge=0, le=2)] | None = None
     seed: Annotated[int, Field(strict=True)] | None = None
+    pages_reviewed: tuple[Index, ...] = ()
 
     @model_validator(mode="after")
     def consistent_method(self) -> Self:
         if (self.method == "regex") != (self.acquisition == "local_deterministic"):
             raise ValueError("provider method and acquisition metadata disagree")
+        if (self.method == "codex_session") != (self.acquisition == "authorized_codex_session"):
+            raise ValueError("Codex-session provenance requires its explicit acquisition label")
         if self.method == "regex" and any(
             v is not None for v in (self.model_id, self.temperature, self.seed)
         ):
@@ -190,6 +200,12 @@ class StudyFactV2(Model):
 
         payload = self.model_dump(mode="json", exclude={"proposal_sha256", "fact_id"})
         digest = sha256(canonical_json(payload).encode())
+        if self.proposal_sha256 != digest:
+            # Pre-semantic v2 snapshots omitted this additive optional provider field.
+            for observation in payload["observations"]:
+                if observation["proposal"].get("normalized_value") is None:
+                    observation["proposal"].pop("normalized_value", None)
+            digest = sha256(canonical_json(payload).encode())
         if self.proposal_sha256 != digest or self.fact_id != self.fact_key + ":" + digest[:20]:
             raise ValueError("fact fingerprint does not match proposal content")
         if self.status != "proposed" and self.normalized_proposal is not None:
@@ -241,7 +257,7 @@ class FactsManifest(Model):
     python_version: Text
     generated_at: datetime
     network_used: Literal[False] = False
-    provider_execution: Literal["not_performed", "local_regex"]
+    provider_execution: Literal["not_performed", "local_regex", "external_codex_session"]
     parser_name: Text
     parser_version: Text
     parser_settings: dict[str, str]

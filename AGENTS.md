@@ -2,8 +2,57 @@
 
 ## Implementation contract and current phase
 
-Read `trial_design_workflow_lean_ts_mvp_implementation_plan.md` in full before
-implementation. The user has authorized development against that plan. Its
+One-click skill scope amendment (2026-12-16): the user approved a product scope
+change. The MVP product is now the one-click TS skill in `skill/ts-domain/`,
+specified by `docs/plans/TS_one_click_skill_plan.md`, with Tier 1/Tier 2
+parameters from `docs/plans/TS_parameter_tiers_plan.md` (its M1 regulatory
+profile is part of skill milestone S1; its M2–M6 are not on the skill path
+unless the user asks). Where this amendment conflicts with older text below,
+this amendment wins; older decisions stay recorded as history.
+
+- Work milestones S1–S6 in order on branch `ts-skill-mvp`, one PR each.
+- The skill output is one `ts.xlsx` (TS and Notes sheets) for programmer
+  review. Claude in the skill session reads the protocol; no model API or
+  saved-response provider is added. The skill decides where the protocol or a
+  documented rule supports a value, logs `default`/`derived` status in Notes, and
+  flags only the gaps listed in the skill plan §8. It never records a human
+  approval and never claims submission readiness or compliance.
+- Every TSVALCD, TSVCDREF and TSVCDVER comes from a pinned, hashed file read by a
+  script. Never write a code from memory; an unmatched value is a validator
+  failure, not a guess. No fuzzy matching for codes.
+- Each ⚠ in skill plan §6 is resolved only from SDTMIG v3.4 or FDA sdTCG v6.3,
+  with the document and page recorded. If a needed source is not available
+  locally under `data/standards/local/`, stop and ask the user for it.
+- Regulatory scope expands to one FDA clinical profile (sdTCG v6.3 Appendix B)
+  for Tier 1/Tier 2, plus a sponsor profile for Tier 3 elections. This supersedes
+  the 2026-10-26 "no regulator-specific profile" decision below. Other
+  regulators, TA/TE/TV/TI, approval workflows, review UIs and automatic
+  Pinnacle 21 remain out of scope.
+- The user selected CDISC CT 2026-09-25 (already pinned for v3) for the skill,
+  and SDTM 2.0 / SDTMIG 3.4 as the default SDTMVER / SDTIGVER values.
+- The Step 0–4 package, the usable-draft review loop and their assets are
+  frozen, not deleted: keep them working and tested, do not change their
+  behavior, and do not route the skill through their approval, fact-catalog or
+  replay machinery. The skill may reuse pure helpers (labels, long-text and
+  TSSEQ logic, CT pinning) without modifying them.
+- Commit only synthetic or public protocols. Real protocols, licensed standards
+  and sponsor reference files stay under ignored `data/` paths.
+- The earlier implementation plan is kept as history at
+  `docs/history/lean-ts-mvp-implementation-plan.md`.
+
+Usable Draft scope amendment (2026-10-27): the user explicitly requested genuine
+LLM extraction, evidence-supported provisional TS records before approval,
+root-cause action items, and a simple review/finalize loop. This supersedes the
+earlier reviewed-only generation and no-finalize/no-workbook-import constraints
+below for this milestone. Work is on `usable-draft-milestone`. Current Codex-session
+extraction is selected for Study A; no separate model API/provider is authorized.
+Never convert proposals into fabricated human approvals. Workbook review import
+must be explicit, content-bound and auditable; finalization requires explicit
+programmer confirmation and no unresolved blocking findings. Other domain,
+privacy, terminology, source and held-out Study B boundaries remain unchanged.
+
+Before 2026-12-16, development followed the earlier implementation plan, now at
+`docs/history/lean-ts-mvp-implementation-plan.md`. The user authorized it. Its
 plan-first response requirement has already been satisfied; do not repeatedly
 request permission to begin ordinary implementation work.
 
@@ -23,7 +72,10 @@ runs under `outputs/archive/pre-redesign/`; never commit those artifacts.
 
 The user authorized Step 1 development on 2026-10-26 and Steps 2 then 3 on
 2026-10-27. Current deterministic-core work is on `step2-3-deterministic-core`;
-the prior Step 1 branch is preserved. On 2026-10-27 the user explicitly approved
+the prior Step 1 branch is preserved. The user authorized Step 4 QC and Excel on
+2026-10-27; current work is isolated on `step4-qc-excel`. This does not authorize
+Skill packaging or declare the remaining real-study evaluation gates complete.
+On 2026-10-27 the user explicitly approved
 the unchanged clinical v3 profile for the normal MVP workflow. Its Step 0 approval
 gate is closed; Step 1 evaluation and the remaining MVP gates still apply.
 Step 0 includes typed profile contracts, offline validation,
@@ -305,7 +357,8 @@ docs/
 
 ## Development order
 
-Follow Steps 0-4 and their acceptance gates in the implementation contract.
+Follow skill milestones S1–S6 and their acceptance criteria in
+`docs/plans/TS_one_click_skill_plan.md`. Steps 0-4 are frozen.
 Run the locked baseline before changes and the tests, Ruff lint, and formatting
 checks after each phase. Track unmet human/source gates separately from passing
 engineering tests. Do not describe a partial standards draft as an approved

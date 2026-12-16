@@ -208,4 +208,5 @@ extraction accuracy or AI success rate is claimed. Study B has not been processe
 by this development path. Keep it held out until extraction schema, prompts and
 thresholds are frozen. Step 0 profile approval is complete; real reference-based
 Step 1 evaluation remains pending. The [Steps 2–3 development path](steps-2-3.md)
-now consumes saved facts separately; Step 4 and repository Skill packaging remain pending.
+now consumes saved facts separately. [Step 4 QC and Excel review](step-4-review.md)
+is available as a development workflow; repository Skill packaging remains gated.

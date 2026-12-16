@@ -20,6 +20,7 @@ from .study_context import (
     context_digest,
     digest,
     normalize_context,
+    provisional_fact_ids,
 )
 
 
@@ -200,6 +201,7 @@ class ParameterDecision(Model):
 class ParameterSelection(Model):
     schema_version: Literal["1"]
     algorithm_version: Literal["three-valued-selection-v1"]
+    mode: Literal["reviewed", "provisional"] = "reviewed"
     software_version: Text
     profile_id: Text
     profile_version: Text
@@ -216,21 +218,33 @@ class ParameterSelection(Model):
         return self
 
 
-def reviewed_values(facts: list[ContextFact], required_source: str | None = None):
+def reviewed_values(
+    facts: list[ContextFact], required_source: str | None = None, *, provisional_ids=frozenset()
+):
     if not facts:
         return None, "FACT_MISSING"
-    if any(f.status != "reviewed" for f in facts):
+    if any(f.status != "reviewed" and f.fact_id not in provisional_ids for f in facts):
         return None, "FACT_NOT_REVIEWED"
     if required_source and any(f.source_type != required_source for f in facts):
         return None, "FACT_SOURCE_MISMATCH"
-    values = {(f.reviewed_value, f.null_flavor, f.unit) for f in facts}
+    values = {
+        (f.reviewed_value if f.status == "reviewed" else f.proposed_value, f.null_flavor, f.unit)
+        for f in facts
+    }
     if len(values) != 1:
         return None, "FACT_CONFLICT"
-    return next(iter(values))[0], "REVIEWED"
+    return next(iter(values))[0], "REVIEWED" if all(
+        f.status == "reviewed" for f in facts
+    ) else "PROPOSED"
 
 
 def evaluate_predicate(
-    predicate: Predicate | None, context: StudyContext, runtime: RuntimeProfile, *, stack=()
+    predicate: Predicate | None,
+    context: StudyContext,
+    runtime: RuntimeProfile,
+    *,
+    stack=(),
+    mode="reviewed",
 ) -> PredicateTrace:
     if predicate is None:
         return PredicateTrace(
@@ -240,7 +254,8 @@ def evaluate_predicate(
     op = predicate.op
     if op in {"all", "any", "not"}:
         children = tuple(
-            evaluate_predicate(p, context, runtime, stack=stack) for p in predicate.children
+            evaluate_predicate(p, context, runtime, stack=stack, mode=mode)
+            for p in predicate.children
         )
         values = [c.result for c in children]
         if op == "not":
@@ -256,7 +271,9 @@ def evaluate_predicate(
         if predicate.rule_id in stack or predicate.rule_id not in rules:
             raise ValueError("unknown or circular rule reference")
         rule = rules[predicate.rule_id]
-        child = evaluate_predicate(rule.predicate, context, runtime, stack=(*stack, rule.rule_id))
+        child = evaluate_predicate(
+            rule.predicate, context, runtime, stack=(*stack, rule.rule_id), mode=mode
+        )
         if rule.predicate is None:
             result = (
                 True if rule.on_true == "include" else False if rule.on_true == "exclude" else None
@@ -276,7 +293,10 @@ def evaluate_predicate(
     ids = tuple(f.fact_id for f in facts)
     hashes = tuple(digest(f) for f in facts)
     domain = runtime.domains().get(predicate.fact_key)
-    value, reason = reviewed_values(facts, domain.source_type if domain else None)
+    provisional_ids = provisional_fact_ids(context) if mode == "provisional" else frozenset()
+    value, reason = reviewed_values(
+        facts, domain.source_type if domain else None, provisional_ids=provisional_ids
+    )
     result = None
     if op == "fact_count":
         complete = next(
@@ -301,9 +321,13 @@ def evaluate_predicate(
             else:
                 result = len(set(keys)) == predicate.value
                 reason = "Reviewed complete collection"
-    elif reason == "REVIEWED":
+    elif reason in {"REVIEWED", "PROPOSED"}:
         if op == "fact_status":
-            result = predicate.value == "reviewed"
+            result = (
+                predicate.value == "reviewed"
+                if all(f.status == "reviewed" for f in facts)
+                else None
+            )
         elif op == "fact_present":
             result = value is not None
         elif domain and value not in domain.values:
@@ -337,18 +361,23 @@ def trace_leaves(trace: PredicateTrace):
 
 
 def select_parameters(
-    context: StudyContext, runtime: RuntimeProfile, *, allow_draft=False
+    context: StudyContext, runtime: RuntimeProfile, *, allow_draft=False, mode="reviewed"
 ) -> ParameterSelection:
     context = normalize_context(StudyContext.model_validate_json(context.model_dump_json()))
     runtime = check_runtime(runtime, allow_draft=allow_draft)
     profile = runtime.profile
+    if mode not in {"reviewed", "provisional"}:
+        raise ValueError("Unknown selection mode")
+    provisional_ids = provisional_fact_ids(context) if mode == "provisional" else frozenset()
     rules = {r.rule_id: r for r in profile.applicability_rules}
     derivations = {d.derivation_id: d for d in profile.derivations}
     groups = {g.rule_id: g for g in profile.grouping_rules}
     decisions, findings = [], []
     for p in sorted(profile.parameters, key=lambda p: p.tsparmcd):
         rule = rules[p.applicability_rule_id]
-        trace = evaluate_predicate(rule.predicate, context, runtime, stack=(rule.rule_id,))
+        trace = evaluate_predicate(
+            rule.predicate, context, runtime, stack=(rule.rule_id,), mode=mode
+        )
         decision = (
             rule.on_unknown
             if trace.result is None
@@ -369,9 +398,11 @@ def select_parameters(
             if f.fact_key in needed or f.fact_id in {i for leaf in leaves for i in leaf.fact_ids}
         ]
         if decision == "include":
-            for key in sorted(needed):
+            for key in sorted(needed - set(p.repeat_key)):
                 matching = [f for f in relevant if f.fact_key == key]
-                if not matching or any(f.status != "reviewed" for f in matching):
+                if not matching or any(
+                    f.status != "reviewed" and f.fact_id not in provisional_ids for f in matching
+                ):
                     missing.add(key)
                     codes.add("VALUE_SOURCE_MISSING" if not matching else "VALUE_NOT_REVIEWED")
         if decision in {"manual_assessment", "needs_external_source", "blocked"}:
@@ -410,6 +441,7 @@ def select_parameters(
         findings.append(issue(f.code, None, f.message, severity=f.severity, blocking=f.blocking))
     return ParameterSelection(
         schema_version="1",
+        mode=mode,
         algorithm_version="three-valued-selection-v1",
         software_version=__version__,
         profile_id=profile.manifest.profile_id,

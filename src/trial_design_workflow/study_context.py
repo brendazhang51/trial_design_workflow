@@ -162,11 +162,23 @@ class IdentityReview(Model):
         return self
 
 
+class IdentityProposal(Model):
+    evidence: tuple[Citation, ...] = Field(min_length=1)
+    status: Literal["proposed"] = "proposed"
+
+
+class ReviewEvent(Model):
+    previous_fact: ContextFact
+    review: HumanReview
+    resulting_fact_sha256: Digest
+
+
 class CuratedInputs(Model):
     schema_version: Literal["1"]
     purpose: Literal["human_curated_study_inputs"]
     study_id: Text
     identity_review: IdentityReview | None = None
+    identity_proposal: IdentityProposal | None = None
     sources: tuple[SourceInput, ...]
     facts: tuple[ContextFact, ...]
     complete_collections: tuple[CollectionReview, ...] = ()
@@ -178,6 +190,8 @@ class StudyContext(Model):
     purpose: Literal["validated_study_context"]
     study_id: Text
     identity_review: IdentityReview | None
+    identity_proposal: IdentityProposal | None = None
+    review_events: tuple[ReviewEvent, ...] = ()
     sources: tuple[SourceSnapshot, ...]
     facts: tuple[ContextFact, ...]
     complete_collections: tuple[CollectionReview, ...]
@@ -193,6 +207,24 @@ class StudyContext(Model):
             if len(identifiers) != len(set(identifiers)):
                 raise ValueError("duplicate context source, fact or collection identifiers")
         sources = {s.source_id: s for s in self.sources}
+        latest_events = {e.previous_fact.fact_id: e for e in self.review_events}
+        current = {f.fact_id: f for f in self.facts}
+        prior_events = {}
+        for event in self.review_events:
+            identifier = event.previous_fact.fact_id
+            if (
+                identifier in prior_events
+                and digest(event.previous_fact) != prior_events[identifier].resulting_fact_sha256
+            ):
+                raise ValueError("review event chain differs from its prior result")
+            prior_events[identifier] = event
+        for identifier, event in latest_events.items():
+            if (
+                identifier not in current
+                or digest(current[identifier]) != event.resulting_fact_sha256
+                or current[identifier].review != event.review
+            ):
+                raise ValueError("review event does not bind to the resulting fact")
 
         def check(citation: Citation) -> SourceSnapshot:
             source = sources.get(citation.source_id)
@@ -209,6 +241,14 @@ class StudyContext(Model):
                 raise ValueError("citation is not grounded in the saved source")
             return source
 
+        if self.identity_proposal:
+            for citation in self.identity_proposal.evidence:
+                check(citation)
+            if not any(self.study_id in e.quote for e in self.identity_proposal.evidence):
+                raise ValueError("proposed identity must occur in its evidence")
+        for event in self.review_events:
+            for citation in event.previous_fact.evidence:
+                check(citation)
         proposals = (
             {f.fact_id: f for f in self.source_proposals.facts} if self.source_proposals else {}
         )
@@ -340,17 +380,42 @@ def from_proposals(proposals: StudyFactsV2, document, study_id: str) -> StudyCon
                 proposal_sha256=fact.proposal_sha256,
             )
         )
+    identity = tuple(
+        e
+        for f in facts
+        if f.fact_key == "protocol.sponsor_study_identifier" and f.proposed_value == study_id
+        for e in f.evidence
+        if study_id in e.quote
+    )
     return normalize_context(
         StudyContext(
             schema_version="1",
             purpose="validated_study_context",
             study_id=study_id,
             identity_review=None,
+            identity_proposal=IdentityProposal(evidence=identity) if identity else None,
             sources=(source,),
             facts=tuple(facts),
             complete_collections=(),
             source_proposals=proposals,
         )
+    )
+
+
+def provisional_fact_ids(context: StudyContext) -> frozenset[str]:
+    """Only unambiguous, source-bound LLM proposals qualify; no synthetic approvals."""
+    proposals = context.source_proposals
+    if proposals is None or proposals.provider.method == "regex":
+        return frozenset()
+    eligible = {f.fact_id for f in proposals.facts if f.status == "proposed"}
+    return frozenset(
+        f.fact_id
+        for f in context.facts
+        if f.status == "needs_review"
+        and f.proposal_id in eligible
+        and f.proposed_value is not None
+        and f.evidence
+        and f.source_type == "protocol"
     )
 
 

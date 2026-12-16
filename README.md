@@ -8,12 +8,12 @@ mapping and QC into one workflow, with the evidence and reasoning kept alongside
 the draft for programmer review.
 
 The end-to-end workflow is being developed in stages. **The v3 Master Lookup is
-approved, Study Facts extraction, parameter selection and TS generation are
-available as development workflows, and the new review workbook is next.**
+approved, and Steps 1–4 are available as development workflows, including the
+exception-first Excel review workbook.** Real-study evaluation remains open.
 
 ## How the workflow works
 
-[![Trial Design Workflow: an authorized protocol becomes evidence-linked Study Facts, followed by rule-based parameter selection, TS mapping and generation, and QC with Excel review. The approved Master Lookup supplies the selection and mapping rules. Steps 1–3 are development workflows; Step 4 is planned.](docs/ts-workflow.svg)](docs/ts-workflow.svg)
+[![Trial Design Workflow: an authorized protocol becomes evidence-linked Study Facts, followed by rule-based parameter selection, TS mapping and generation, and QC with Excel review. The approved Master Lookup supplies the selection and mapping rules. Steps 1–4 are development workflows.](docs/ts-workflow.svg)](docs/ts-workflow.svg)
 
 | Step | What happens | What you get |
 | --- | --- | --- |
@@ -44,8 +44,8 @@ relevant rule, and make uncertainty visible.
 
 ## What you will review
 
-The planned review workbook brings the following views together. **This new
-workbook is part of Step 4 and is not yet available.**
+The [Step 4 review workbook](docs/step-4-review.md) opens with exceptions, followed
+by the TS draft and its supporting material.
 
 | Sheet | What it helps you answer |
 | --- | --- |
@@ -56,7 +56,7 @@ workbook is part of Step 4 and is not yet available.**
 | **Evidence** | Which exact source statements support the proposals? |
 | **Run_Info** | Which documents, standards and rules were used? |
 
-Saved facts, decisions and QC findings will accompany the workbook so the same
+Saved facts, decisions and QC findings accompany the workbook so the same
 inputs can reproduce the same logical results. Workbook edits are review
 annotations; they do not automatically approve values or change the saved inputs.
 
@@ -68,7 +68,7 @@ annotations; they do not automatically approve values or change the saved inputs
 | **Study Facts · Step 1** | **Development workflow available.** Prepare a local protocol, validate a saved AI response or run the limited regex extractor, inspect findings, and replay the results. |
 | **Parameter selection · Step 2** | **Development workflow available.** Evaluate all candidates against the pinned rules, with explicit unknowns and a complete decision audit. |
 | **TS mapping and generation · Step 3** | **Development workflow available.** Generate supported TS record proposals from documented reviewed inputs, with exact mappings and a source/rule trace. |
-| **QC and the new Excel review workbook · Step 4** | Planned. |
+| **QC and the new Excel review workbook · Step 4** | **Development workflow available.** Recheck saved results, open blocking findings first, and review the six-sheet workbook with its reproducible JSON bundle. |
 
 The lookup covers the full candidate universe for review; **133 candidates does
 not mean 133 parameters belong in every study**. Approval of the lookup establishes
@@ -92,13 +92,17 @@ human-reviewed reference set.
 4. **Select and generate.** Supply documented [reviewed structured inputs](docs/steps-2-3.md)
    to evaluate applicability and generate supported TS record proposals. Unreviewed
    AI proposals keep their pending status; missing values remain exceptions.
-5. **Replay the run.** Check that the saved inputs reproduce the same facts,
+5. **Open the review workbook.** Follow the [QC and Excel guide](docs/step-4-review.md)
+   to export the saved generation bundle. Start with Exceptions, then inspect the
+   draft, full parameter audit and exact evidence.
+6. **Replay the run.** Check that the saved inputs reproduce the same facts,
    parameter decisions and logical TS records.
 
 The current package does not call a model API or upload your protocol. You choose
 and authorize the extraction session separately. Today, the new workflow produces
-Study Facts, parameter decisions, supported TS record proposals and trace files.
-The new Excel review workbook remains Step 4 work.
+Study Facts, parameter decisions, supported TS record proposals, trace files and
+the Excel review bundle. Missing study review inputs can leave TS_Draft empty;
+the workbook still presents the pending facts and parameter decisions.
 
 An [earlier candidate-workbook workflow](docs/history/legacy-workbook.md) remains
 available for compatibility. It produces the historical 129-row candidate workbook
@@ -115,5 +119,6 @@ submission-ready XPT and Define-XML are outside this MVP.
 - [Approved Master Lookup and build instructions](docs/step-0-full-lookup.md)
 - [Study Facts extraction and replay](docs/step-1-study-facts.md)
 - [Parameter selection and TS generation](docs/steps-2-3.md)
+- [QC and Excel review](docs/step-4-review.md)
 - [Known limitations and remaining work](docs/known-limitations.md)
 - [Documentation index](docs/README.md)

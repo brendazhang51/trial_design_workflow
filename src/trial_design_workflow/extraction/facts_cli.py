@@ -163,6 +163,7 @@ def extract_prepared(
     seed: int | None = None,
     replay_provenance: ProviderProvenance | None = None,
     expected_logical_sha256: str | None = None,
+    pages_reviewed: tuple[int, ...] = (),
 ) -> int:
     if output.exists():
         raise ValueError("Output already exists; use a new directory")
@@ -178,7 +179,7 @@ def extract_prepared(
         raise ValueError("Preparation prompt differs from the installed implementation")
     failed = False
     provider_issues = ()
-    if provider == "saved-response":
+    if provider in {"saved-response", "codex-session"}:
         if response is None or not provider_name or not provider_version:
             raise ValueError("Saved response requires a file, provider name, and provider version")
         response_bytes = response.read_bytes()
@@ -187,8 +188,10 @@ def extract_prepared(
             name=provider_name,
             version=provider_version,
             model_id=model_id,
-            method="saved_response",
-            acquisition="user_staged_not_verified",
+            method="codex_session" if provider == "codex-session" else "saved_response",
+            acquisition="authorized_codex_session"
+            if provider == "codex-session"
+            else "user_staged_not_verified",
             temperature=temperature,
             seed=seed,
         )
@@ -224,6 +227,7 @@ def extract_prepared(
         response_sha256=sha256(response_bytes),
         prompt_version=request.prompt_version,
         prompt_sha256=request.prompt_sha256,
+        pages_reviewed=pages_reviewed,
         **metadata,
     )
     if replay_provenance is not None and provenance != replay_provenance:
@@ -254,7 +258,11 @@ def extract_prepared(
         software_version=__version__,
         python_version=platform.python_version(),
         generated_at=datetime.now(UTC),
-        provider_execution="local_regex" if provider == "regex" else "not_performed",
+        provider_execution="local_regex"
+        if provider == "regex"
+        else "external_codex_session"
+        if provider == "codex-session"
+        else "not_performed",
         parser_name=document.parser_name,
         parser_version=document.parser_version,
         parser_settings={
@@ -289,17 +297,26 @@ def replay(*, bundle: Path, output: Path) -> int:
     result = extract_prepared(
         prepared=bundle,
         output=output,
-        provider="regex" if provenance.method == "regex" else "saved-response",
+        provider="regex"
+        if provenance.method == "regex"
+        else "codex-session"
+        if provenance.method == "codex_session"
+        else "saved-response",
         response=bundle / "provider_response.json"
-        if provenance.method == "saved_response"
+        if provenance.method in {"saved_response", "codex_session"}
         else None,
-        provider_name=provenance.name if provenance.method == "saved_response" else None,
-        provider_version=provenance.version if provenance.method == "saved_response" else None,
+        provider_name=provenance.name
+        if provenance.method in {"saved_response", "codex_session"}
+        else None,
+        provider_version=provenance.version
+        if provenance.method in {"saved_response", "codex_session"}
+        else None,
         model_id=provenance.model_id,
         temperature=provenance.temperature,
         seed=provenance.seed,
         replay_provenance=provenance,
         expected_logical_sha256=manifest.logical_study_facts_sha256,
+        pages_reviewed=provenance.pages_reviewed,
     )
     return result
 
@@ -350,13 +367,22 @@ def main(argv: list[str] | None = None) -> int:
         "extract", help="Validate a saved response or run the regex fallback"
     )
     extract.add_argument("--prepared", type=Path, required=True)
-    extract.add_argument("--provider", choices=["saved-response", "regex"], required=True)
+    extract.add_argument(
+        "--provider", choices=["saved-response", "regex", "codex-session"], required=True
+    )
     extract.add_argument("--response", type=Path)
     extract.add_argument("--provider-name")
     extract.add_argument("--provider-version")
     extract.add_argument("--model-id")
     extract.add_argument("--temperature", type=float)
     extract.add_argument("--seed", type=int)
+    extract.add_argument(
+        "--pages-reviewed",
+        type=int,
+        nargs="+",
+        default=(),
+        help="Explicit PDF page indexes read in the external extraction session",
+    )
     repeat = commands.add_parser("replay", help="Verify a saved bundle and reproduce facts offline")
     repeat.add_argument("--bundle", type=Path, required=True)
     assess = commands.add_parser("evaluate", help="Compare against a frozen reviewed reference")

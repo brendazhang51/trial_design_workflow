@@ -14,7 +14,9 @@ from .normalization import (
     integer,
     iso_date,
     iso_duration,
+    literal_duration,
     ratio,
+    semantic_input,
     split_tsval,
 )
 from .schemas import Digest, Model, Text
@@ -38,6 +40,7 @@ from .study_context import (
     dictionary_term,
     digest,
     normalize_context,
+    provisional_fact_ids,
 )
 
 BASE_COLUMNS = (
@@ -111,6 +114,9 @@ class TSRecord(Model):
 
 
 class RecordTrace(Model):
+    review_state: Literal["reviewed", "provisional"] = "reviewed"
+    proposed_values: tuple[Text | None, ...] = ()
+    normalization_rules: tuple[Text, ...] = ()
     record_id: Digest
     tsseq: int
     tsparmcd: Text
@@ -145,6 +151,7 @@ class ContinuationColumn(Model):
 class TSGeneration(Model):
     schema_version: Literal["1"]
     algorithm_version: Literal["deterministic-ts-v1"]
+    mode: Literal["reviewed", "provisional"] = "reviewed"
     software_version: Text
     profile_content_sha256: Digest
     study_context_sha256: Digest
@@ -210,13 +217,23 @@ def generate_ts(
     context = normalize_context(StudyContext.model_validate_json(context.model_dump_json()))
     runtime = check_runtime(runtime, allow_draft=allow_draft)
     selection = ParameterSelection.model_validate_json(selection.model_dump_json())
-    expected = select_parameters(context, runtime, allow_draft=allow_draft)
+    expected = select_parameters(context, runtime, allow_draft=allow_draft, mode=selection.mode)
     if digest(expected) != digest(selection):
         raise ValueError("Selection differs from deterministic replay of its pinned inputs")
     profile = runtime.profile
     findings = list(selection.findings)
     candidates = []
     continuation_refs = {}
+    provisional_ids = (
+        provisional_fact_ids(context) if selection.mode == "provisional" else frozenset()
+    )
+    identity_evidence = (
+        context.identity_review.evidence
+        if context.identity_review
+        else context.identity_proposal.evidence
+        if selection.mode == "provisional" and context.identity_proposal
+        else ()
+    )
     metadata = (
         tuple(sorted(runtime.content.variables, key=lambda v: v.order)) if runtime.content else ()
     )
@@ -234,7 +251,7 @@ def generate_ts(
                 "Source-backed metadata for all eleven TS variables is required.",
             )
         )
-    elif context.identity_review is None:
+    elif not identity_evidence:
         findings.append(
             issue(
                 "STUDY_ID_REVIEW_REQUIRED",
@@ -258,7 +275,20 @@ def generate_ts(
                 *value_profile.authority_refs,
                 *derivation.authority_refs,
             )
-            inputs = [f for f in context.facts if f.fact_key in derivation.fact_keys]
+            inputs = [
+                f
+                for f in context.facts
+                if f.fact_key in derivation.fact_keys
+                and (
+                    f.evidence
+                    or f.proposed_value is not None
+                    or f.reviewed_value is not None
+                    or f.null_flavor
+                )
+            ]
+            if parameter.tsparmcd == "DOSE":
+                # DOSE's literal unit is already independently grounded on the dose observation.
+                inputs = [f for f in inputs if f.fact_key != "interventions.dose_unit"]
             by_group = {}
             invalid = []
             for fact in inputs:
@@ -281,13 +311,32 @@ def generate_ts(
                 facts = sorted(facts, key=lambda f: f.fact_id)
                 ids = tuple(f.fact_id for f in facts)
                 try:
-                    if parameter.automation_level in {"manual", "unsupported"}:
+                    manual_coded = (
+                        selection.mode == "provisional"
+                        and value_profile.value_type == "external"
+                        and all(f.status == "reviewed" and f.coding for f in facts)
+                    )
+                    if (
+                        parameter.automation_level == "unsupported"
+                        or parameter.automation_level == "manual"
+                        and not manual_coded
+                    ):
                         raise MappingException("MANUAL_MAPPING_REQUIRED")
                     raw = []
                     for key in derivation.fact_keys:
+                        if key in parameter.repeat_key:
+                            raw.append(facts[0].cardinality_key[key])
+                            continue
                         matching = [f for f in facts if f.fact_key == key]
-                        value, reason = reviewed_values(matching, derivation.source_requirement)
-                        if reason != "REVIEWED":
+                        if key == "interventions.dose_unit" and parameter.tsparmcd == "DOSE":
+                            units = {f.unit for f in facts}
+                            if len(units) == 1 and None not in units:
+                                raw.append(next(iter(units)))
+                                continue
+                        value, reason = reviewed_values(
+                            matching, derivation.source_requirement, provisional_ids=provisional_ids
+                        )
+                        if reason not in {"REVIEWED", "PROPOSED"}:
                             raise MappingException(reason)
                         raw.append(value)
                     nulls = {f.null_flavor for f in facts}
@@ -344,7 +393,12 @@ def generate_ts(
                                 m
                                 for m in profile.value_maps
                                 if m.value_map_id == parameter.value_map_id
-                                and m.input_value == raw[0]
+                                and m.input_value
+                                == (
+                                    semantic_input(derivation.fact_keys[0], raw[0])
+                                    if selection.mode == "provisional"
+                                    else raw[0]
+                                )
                             ]
                             if len(mappings) != 1:
                                 raise MappingException("CONTROLLED_TERM_UNMAPPED")
@@ -388,12 +442,18 @@ def generate_ts(
                             ):
                                 raise MappingException("DATE_SOURCE_PRECISION_REQUIRES_REVIEW")
                         elif transform == "preserve_iso8601_duration":
-                            value = iso_duration(raw[0])
+                            value = (
+                                literal_duration(facts[0].raw_value, facts[0].unit)
+                                if selection.mode == "provisional"
+                                else None
+                            ) or iso_duration(raw[0])
                             if not any(
                                 f.raw_value is not None
                                 and value == f.raw_value.strip()
                                 or f.raw_value is None
                                 and any(value in e.quote for e in f.evidence)
+                                or selection.mode == "provisional"
+                                and literal_duration(f.raw_value, f.unit) == value
                                 for f in facts
                             ):
                                 raise MappingException("DURATION_SOURCE_PRECISION_REQUIRES_REVIEW")
@@ -525,6 +585,13 @@ def generate_ts(
         evidence = tuple(c.model_dump(mode="json") for f in facts for c in f.evidence)
         traces.append(
             RecordTrace(
+                review_state="provisional"
+                if context.identity_review is None or any(f.status != "reviewed" for f in facts)
+                else "reviewed",
+                proposed_values=tuple(f.proposed_value for f in facts),
+                normalization_rules=("semantic-input-v1", "literal-duration-v1")
+                if selection.mode == "provisional"
+                else (),
                 record_id=digest(record),
                 tsseq=i,
                 tsparmcd=record.TSPARMCD,
@@ -540,7 +607,7 @@ def generate_ts(
                     )
                 ),
                 evidence=evidence,
-                identity_evidence=context.identity_review.evidence,
+                identity_evidence=identity_evidence,
                 external_coding=tuple(f.coding for f in facts if f.coding),
                 derivation_id=derivation.derivation_id,
                 derivation_version=derivation.version,
@@ -559,6 +626,7 @@ def generate_ts(
         at = columns.index("TSVAL") + 1
         columns[at:at] = extra
     return TSGeneration(
+        mode=selection.mode,
         schema_version="1",
         algorithm_version="deterministic-ts-v1",
         software_version=__version__,
