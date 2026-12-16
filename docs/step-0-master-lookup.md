@@ -4,8 +4,8 @@ For the current 133-parameter clinical profile v3, start with the
 [full lookup guide](step-0-full-lookup.md) and [open notes](known-limitations.md).
 The foundation and legacy migration described below remain supported.
 
-The implementation contract is
-[`trial_design_workflow_lean_ts_mvp_implementation_plan.md`](../trial_design_workflow_lean_ts_mvp_implementation_plan.md).
+The Step 0 implementation contract (superseded on 2026-12-16) is
+[`docs/history/lean-ts-mvp-implementation-plan.md`](history/lean-ts-mvp-implementation-plan.md).
 The baseline is commit `b7825b2f0d06ac7349bb71f3db43f8562240a988`
 with 93 passing tests. This increment adds profile maintenance APIs. The existing
 `trial-ts --protocol ...`, registry/hybrid workbook behavior and `trial-extract`

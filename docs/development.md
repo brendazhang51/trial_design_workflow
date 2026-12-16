@@ -73,7 +73,8 @@ Adjust `files.exclude` in [.vscode/settings.json](../.vscode/settings.json) to s
 - [Steps 2–3 structured inputs, selection and generation](steps-2-3.md)
 - [Step 4 QC, workbook and review bundle replay](step-4-review.md)
 - [Legacy workbook commands](history/legacy-workbook.md)
-- [Implementation contract and acceptance gates](../trial_design_workflow_lean_ts_mvp_implementation_plan.md)
+- [One-click skill plan (current MVP)](plans/TS_one_click_skill_plan.md)
+- [Earlier implementation contract (superseded)](history/lean-ts-mvp-implementation-plan.md)
 
 Step 1 development is preserved on `step1-study-facts`. Deterministic Steps 2–3
 are on `step2-3-deterministic-core`. Step 4 development is on `step4-qc-excel`,

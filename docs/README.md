@@ -13,7 +13,9 @@ for current standards content.
 | [step-4-review.md](step-4-review.md) | Exception-first QC, six-sheet Excel review bundle, annotation boundaries and offline replay |
 | [step-0-master-lookup.md](step-0-master-lookup.md) | Step 0 engineering interfaces, profile contracts, validation, and diff commands |
 | [step-0-content-review.md](step-0-content-review.md) | Source registration, content checks, and readable review exports |
-| [Implementation contract](../trial_design_workflow_lean_ts_mvp_implementation_plan.md) | Steps 0–4, deliverables, and acceptance requirements |
+| [One-click skill plan](plans/TS_one_click_skill_plan.md) | Current MVP: the `skill/ts-domain/` skill and milestones S1–S6 |
+| [Parameter tiers plan](plans/TS_parameter_tiers_plan.md) | FDA Tier 1/2 regulatory profile and sponsor Tier 3 elections |
+| [Earlier implementation plan](history/lean-ts-mvp-implementation-plan.md) | Superseded Steps 0–4 contract, kept as history |
 
 [history/](history/) preserves earlier material: `changes-*` are release notes,
 `milestone-*` describe early designs, and `step-0-first-eight-draft.md` documents
