@@ -1,0 +1,49 @@
+"""Build ts.xlsx from Claude's params.json and an optional study_config.yaml.
+
+    uv run --locked python skill/ts-domain/scripts/build_ts.py \
+      --params work/params.json --config work/study_config.yaml --output work/ts.xlsx [--xpt]
+
+Exit 0: ts.xlsx written (FLAG rows may remain; see the Notes sheet).
+Exit 2: QC errors or invalid input; nothing is written. Errors print as JSON.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from pydantic import ValidationError
+from ts_build import BuildError, build
+from ts_inputs import load_config, load_params
+from ts_output import xlsx_bytes, xpt_bytes
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--params", type=Path, required=True)
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--output", type=Path, required=True, help="Path of ts.xlsx")
+    parser.add_argument("--xpt", action="store_true", help="Also write ts.xpt beside it")
+    args = parser.parse_args(argv)
+    try:
+        dataset = build(load_params(args.params), load_config(args.config))
+        workbook = xlsx_bytes(dataset)
+        transport = xpt_bytes(dataset) if args.xpt else None
+    except BuildError as exc:
+        print(json.dumps({"errors": [vars(f) for f in exc.findings]}, indent=2))
+        return 2
+    except (ValidationError, ValueError) as exc:
+        print(json.dumps({"errors": [{"code": "INVALID_INPUT", "message": str(exc)}]}))
+        return 2
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes(workbook)
+    if transport is not None:
+        args.output.with_suffix(".xpt").write_bytes(transport)
+    print(f"Rows written: {len(dataset.rows)} -> {args.output}")
+    print(f"Tier 1 coverage: {dataset.tier1_covered}/{dataset.tier1_total}")
+    print(f"Flags: {dataset.flags} (Notes sheet lists them first)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

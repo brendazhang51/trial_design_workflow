@@ -1,0 +1,324 @@
+"""Turn params.json + study_config.yaml into TS rows, with QC (skill plan §8–§10).
+
+Errors stop the build: nothing is written. Real gaps become FLAG rows that are
+written and listed first in the Notes sheet.
+"""
+
+import re
+from dataclasses import dataclass, field
+from datetime import date
+
+from ts_codes import CodeLookupError, Dictionaries
+from ts_inputs import CONFIG_PARAMETERS, Params, ParamValue, StudyConfig
+from ts_reference import REFERENCE, ParameterCard, load_cards, load_regulatory
+
+DURATION = re.compile(
+    r"^P(?=\d|T\d)(\d+(\.\d+)?Y)?(\d+(\.\d+)?M)?(\d+(\.\d+)?W)?(\d+(\.\d+)?D)?"
+    r"(T(?=\d)(\d+(\.\d+)?H)?(\d+(\.\d+)?M)?(\d+(\.\d+)?S)?)?$"
+)
+DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+NUMBER = {"integer": re.compile(r"^\d+$"), "decimal": re.compile(r"^\d+(\.\d+)?$")}
+# Null flavours backed by SDTMIG v3.4 TS Assumption 10 (p.418) and Assumption 17 (p.419).
+NULL_FLAVORS = {("AGEMAX", "PINF"), ("INDIC", "NA")}
+# ACTSUB far above PLANSUB is a warning for review (skill plan §10).
+ACTSUB_OVER_PLANSUB = 1.5
+DEPENDENCIES = [  # (trigger parameter, trigger value, required parameters)
+    ("ADDON", "Y", ["CURTRT"]),
+    ("RANDOM", "Y", ["RANDQT"]),
+    ("HLTSUBJI", "N", ["TDIGRP"]),
+    ("STYPE", "INTERVENTIONAL", ["INTMODEL", "INTTYPE", "TRT"]),
+]
+DCUT_GROUP = "DCUT"
+TSVAL_LIMIT = 200
+
+
+def split_text(value: str, limit: int = TSVAL_LIMIT) -> tuple[str, ...]:
+    """SDTMIG v3.4 TS Assumption 4 (p.418) and §4.5.3.2 (p.55): split text over 200
+    characters into TSVAL, TSVAL1, ... between words. The boundary space is dropped,
+    so no part starts or ends with a blank (SAS V5 transport drops trailing blanks);
+    the parts rejoin with one space. A word longer than the limit cannot be split.
+    """
+    parts = []
+    while len(value) > limit:
+        cut = value.rfind(" ", 0, limit + 1)
+        if cut <= 0:
+            raise ValueError("text over 200 characters has no word boundary")
+        parts.append(value[:cut].rstrip())
+        value = value[cut:].lstrip()
+    return (*parts, value)
+
+
+@dataclass(frozen=True)
+class Finding:
+    code: str
+    tsparmcd: str
+    message: str
+
+
+class BuildError(ValueError):
+    def __init__(self, findings: list[Finding]):
+        self.findings = findings
+        super().__init__(f"{len(findings)} QC error(s)")
+
+
+@dataclass
+class Row:
+    tsparmcd: str
+    tsparm: str
+    tier: int
+    tsval: str | None
+    tsvalnf: str | None = None
+    tsvalcd: str | None = None
+    tsvcdref: str | None = None
+    tsvcdver: str | None = None
+    tsgrpid: str | None = None
+    tsseq: int = 0
+    status: str = "ok"
+    page: str | None = None
+    quote: str | None = None
+    rule: str | None = None
+    reasons: list[str] = field(default_factory=list)
+
+    def flag(self, reason: str) -> None:
+        self.status = "FLAG"
+        self.reasons.append(reason)
+
+    @property
+    def parts(self) -> tuple[str, ...]:
+        return split_text(self.tsval) if self.tsval else ()
+
+
+@dataclass
+class Dataset:
+    studyid: str
+    rows: list[Row]
+    tier1_covered: int
+    tier1_total: int
+
+    @property
+    def flags(self) -> int:
+        return sum(r.status == "FLAG" for r in self.rows)
+
+    @property
+    def max_parts(self) -> int:
+        return max((len(r.parts) for r in self.rows), default=1)
+
+
+def config_values(config: StudyConfig, cards: dict[str, ParameterCard]) -> dict[str, list]:
+    values: dict[str, list[ParamValue]] = {}
+    for key, code in CONFIG_PARAMETERS.items():
+        raw = getattr(config, key)
+        items = raw if isinstance(raw, list) else [] if raw is None else [str(raw)]
+        if items:
+            values[code] = [
+                ParamValue(tsparmcd=code, tsval=item, status="derived", rule="study_config.yaml")
+                for item in items
+            ]
+    return values
+
+
+def check_format(card: ParameterCard, value: str) -> str | None:
+    if card.value_type == "duration" and not DURATION.match(value):
+        return f"{value!r} is not an ISO 8601 duration"
+    if card.value_type == "date":
+        if not DATE.match(value):
+            return f"{value!r} is not an ISO 8601 date"
+        if len(value) == 10:
+            try:
+                date.fromisoformat(value)
+            except ValueError:
+                return f"{value!r} is not a calendar date"
+    if card.value_type in NUMBER and not NUMBER[card.value_type].match(value):
+        return f"{value!r} is not a non-negative {card.value_type}"
+    return None
+
+
+def external_code(config: StudyConfig, value: ParamValue) -> tuple[str | None, str | None, str]:
+    """Code, version and where the code came from: config first, then a cited lookup."""
+    if value.tsparmcd == "SPONSOR" and config.sponsor_duns:
+        return config.sponsor_duns, None, "study_config.yaml"
+    for entry in config.external_codes.get(value.tsparmcd, []):
+        if entry.tsval == value.tsval:
+            return entry.code, entry.version, "study_config.yaml"
+    return value.external_code, value.version, value.code_source
+
+
+def build(params: Params, config: StudyConfig, reference=REFERENCE) -> Dataset:
+    cards = {c.tsparmcd: c for c in load_cards(reference / "parameters.yaml")}
+    profile = load_regulatory(reference / "fda-sdtcg-v6.3-clinical.json")
+    dictionaries = Dictionaries(reference)
+    errors: list[Finding] = []
+
+    def error(code: str, tsparmcd: str, message: str) -> None:
+        errors.append(Finding(code, tsparmcd, message))
+
+    if config.ct_release and config.ct_release != dictionaries.release:
+        error("CT_RELEASE", "", f"config CT {config.ct_release} is not the pinned "
+              f"{dictionaries.release}")  # fmt: skip
+    if config.studyid and params.studyid and config.studyid != params.studyid:
+        error("STUDYID", "", "study_config.yaml and params.json give different STUDYID")
+    studyid = config.studyid or params.studyid
+    if not studyid:
+        error("STUDYID", "", "STUDYID is missing from study_config.yaml and params.json")
+    for code in config.tier3:
+        if code not in cards or cards[code].tier != 3:
+            error("TIER3_ELECTION", code, "elected Tier 3 parameter has no Tier 3 card")
+    allowed = {c for c, card in cards.items() if card.tier < 3} | set(config.tier3)
+
+    supplied: dict[str, list[ParamValue]] = {}
+    for value in params.values:
+        if value.tsparmcd not in allowed:
+            reason = "is Tier 3 and not elected in study_config.yaml tier3"
+            if value.tsparmcd not in cards:
+                reason = "has no parameter card"
+            error("PARAMETER_NOT_ALLOWED", value.tsparmcd, f"{value.tsparmcd} {reason}")
+            continue
+        supplied.setdefault(value.tsparmcd, []).append(value)
+    from_config = config_values(config, cards)
+    overridden = sorted(code for code in from_config if code in supplied)
+    supplied.update(from_config)
+
+    rows: list[Row] = []
+    for code, values in supplied.items():
+        card = cards[code]
+        if len(values) > 1 and not card.multiple:
+            error("NOT_MULTIPLE", code, f"{code} allows one row; {len(values)} supplied")
+        seen = set()
+        for value in values:
+            row = Row(code, card.tsparm, card.tier, value.tsval, value.tsvalnf)
+            row.tsgrpid, row.page, row.quote, row.rule = (
+                value.tsgrpid, value.page, value.quote, value.rule
+            )  # fmt: skip
+            row.status = "config" if code in from_config else value.status
+            if code in overridden:
+                row.rule = "study_config.yaml (overrides protocol value)"
+            if value.status == "flag":
+                row.flag(value.flag_reason)
+            if value.status == "default" and value.tsval != card.default:
+                error("DEFAULT", code, f"default for {code} is {card.default!r}")
+            if (value.tsgrpid, value.tsval) in seen:
+                error("DUPLICATE", code, f"{value.tsval!r} is supplied twice")
+            seen.add((value.tsgrpid, value.tsval))
+            if value.tsvalnf is not None and (code, value.tsvalnf) not in NULL_FLAVORS:
+                error("NULL_FLAVOR", code, f"TSVALNF {value.tsvalnf!r} has no versioned rule")
+            if value.external_code and card.value_type != "external":
+                error("CODE_NOT_EXTERNAL", code, f"{code} codes come from CT, not params")
+            if row.tsval is not None:
+                if problem := check_format(card, row.tsval):
+                    error("FORMAT", code, problem)
+                code_value, version, code_source = external_code(config, value)
+                try:
+                    coded = dictionaries.code(
+                        card,
+                        row.tsval,
+                        external_code=code_value,
+                        reference=value.reference,
+                        version=version,
+                    )
+                except CodeLookupError as exc:
+                    error("CODE_LOOKUP", code, str(exc))
+                    continue
+                row.tsval, row.tsvalcd, row.tsvcdref, row.tsvcdver = (
+                    coded.tsval, coded.tsvalcd, coded.tsvcdref, coded.tsvcdver
+                )  # fmt: skip
+                for reason in coded.flags:
+                    row.flag(
+                        {
+                            "EXTERNAL_CODE_NOT_VERIFIED": f"{card.dictionary} code not verified",
+                            "NO_RESPONSE_TERMINOLOGY": "No response terminology is pinned",
+                        }[reason]
+                    )
+                if card.value_type == "external" and coded.tsvalcd and code_source:
+                    row.rule = f"{row.rule + '; ' if row.rule else ''}code: {code_source}"
+                try:
+                    split_text(row.tsval)
+                except ValueError as exc:
+                    error("LONG_TEXT", code, str(exc))
+            rows.append(row)
+
+    present = {r.tsparmcd for r in rows}
+    for card in cards.values():
+        if card.tier == 1 and card.tsparmcd not in present:
+            row = Row(card.tsparmcd, card.tsparm, 1, None)
+            if card.source == "config" and card.default:
+                row.tsval, row.status, row.rule = card.default, "default", "card default"
+                coded = dictionaries.code(card, card.default)
+                row.tsval, row.tsvalcd, row.tsvcdref, row.tsvcdver = (
+                    coded.tsval, coded.tsvalcd, coded.tsvcdref, coded.tsvcdver
+                )  # fmt: skip
+            elif card.source == "config":
+                row.flag("Missing from study_config.yaml")
+            else:
+                row.flag("Tier 1 parameter not supplied in params.json")
+            rows.append(row)
+    qc_rows(rows, cards, params, dictionaries, errors)
+    if errors:
+        raise BuildError(errors)
+    assign_order(rows)
+    covered = {r.tsparmcd for r in rows if r.tier == 1 and r.status != "FLAG"}
+    total = sum(p.flag == "Y" for p in profile.parameters)
+    return Dataset(studyid, rows, len(covered), total)
+
+
+def values_of(rows: list[Row], code: str) -> list[str]:
+    return [r.tsval for r in rows if r.tsparmcd == code and r.tsval is not None]
+
+
+def qc_rows(rows: list[Row], cards, params: Params, dictionaries, errors: list[Finding]) -> None:
+    present = {r.tsparmcd for r in rows}
+    for trigger, value, required in DEPENDENCIES:
+        if value in values_of(rows, trigger):
+            for code in required:
+                if code not in present and code in cards:
+                    row = Row(code, cards[code].tsparm, cards[code].tier, None)
+                    row.flag(f"Required because {trigger} = {value}")
+                    rows.append(row)
+                    present.add(code)
+    if "Y" in values_of(rows, "RANDOM") and "STRATFCT" not in present:
+        for row in rows:
+            if row.tsparmcd == "RANDOM":
+                row.reasons.append("Randomized: confirm whether STRATFCT applies")
+    narms = values_of(rows, "NARMS")
+    if params.arms and narms and narms != [str(len(params.arms))]:
+        errors.append(
+            Finding("NARMS", "NARMS", f"NARMS {narms} but {len(params.arms)} arms were listed")
+        )
+    actsub, plansub = values_of(rows, "ACTSUB"), values_of(rows, "PLANSUB")
+    if actsub and plansub and int(actsub[0]) > ACTSUB_OVER_PLANSUB * int(plansub[0]):
+        for row in rows:
+            if row.tsparmcd == "ACTSUB":
+                row.flag(f"ACTSUB {actsub[0]} is far above PLANSUB {plansub[0]}")
+    agemin = values_of(rows, "AGEMIN")
+    if "Y" in values_of(rows, "PDSTIND") and agemin and re.fullmatch(r"P(\d+)Y", agemin[0]):
+        if int(agemin[0][1:-1]) >= 18:
+            for row in rows:
+                if row.tsparmcd == "PDSTIND":
+                    row.flag(f"PDSTIND = Y but AGEMIN = {agemin[0]}")
+    dcut = [r for r in rows if r.tsparmcd in {"DCUTDTC", "DCUTDESC"} and r.tsval]
+    if len(dcut) == 2 and dcut[0].tsparmcd != dcut[1].tsparmcd:
+        if not any(r.tsgrpid for r in dcut):
+            for row in dcut:
+                row.tsgrpid = DCUT_GROUP  # sdTCG p.76: GRPID relates DCUTDTC to DCUTDESC
+    for row in rows:
+        card = cards[row.tsparmcd]
+        if card.value_type in {"codelist", "yn"} and row.tsval:
+            terms = {(t.code, t.value) for t in dictionaries.terms.get(card.codelist, [])}
+            if not row.tsvalcd or not row.tsvcdref:
+                errors.append(Finding("CODED_WITHOUT_CODE", row.tsparmcd, "CT value has no code"))
+            elif (row.tsvalcd, row.tsval) not in terms:
+                errors.append(
+                    Finding("CODELIST", row.tsparmcd, f"{row.tsvalcd} is not in {card.codelist}")
+                )
+        for name in ("tsval", "tsvalcd", "tsvcdref", "tsvcdver", "tsgrpid", "tsparm"):
+            text = getattr(row, name)
+            if text is not None and (not text.strip() or text != text.strip()):
+                errors.append(Finding("WHITESPACE", row.tsparmcd, f"{name.upper()} whitespace"))
+
+
+def assign_order(rows: list[Row]) -> None:
+    """TSSEQ counts within TSPARMCD in supplied order; rows sort by TSPARMCD, TSSEQ."""
+    counts: dict[str, int] = {}
+    for row in rows:
+        counts[row.tsparmcd] = counts.get(row.tsparmcd, 0) + 1
+        row.tsseq = counts[row.tsparmcd]
+    rows.sort(key=lambda r: (r.tsparmcd, r.tsseq))

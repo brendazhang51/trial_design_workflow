@@ -38,6 +38,9 @@ the frozen Step 0–4 package. Skill-specific status:
 | ECG lead and read method | EGLEADPR and EGRDMETH have no codetable response codelist; values are flagged, not coded | A pinned response source if FDA or CDISC names one |
 | Dictionary routing (plan §6) | Resolved with SDTMIG v3.4 / sdTCG v6.3 page citations in `skill/ts-domain/reference/dictionaries.md`; placebo COMPTRT is `PLACEBO` with blank codes (user decision D1) | — |
 | Country list | Debian iso-codes v4.20.1 (ISO 3166-1, 249 entries); a country not in it fails validation | Refresh when ISO 3166-1 changes |
+| TS build (S3) | `build_ts.py` codes, splits, orders and checks rows; output is byte-stable; see `skill/ts-domain/reference/build.md` | DM-based SSTDTC/ACTSUB derivation (`dm_path`) is not implemented |
+| XPT | Project-written SAS V5 writer, checked by reading back with pandas | No Pinnacle 21 or SAS validation |
+| Null flavours | Only AGEMAX `PINF` and healthy-volunteer INDIC `NA`, from SDTMIG Assumptions 10 and 17 | Other null flavours need a cited rule first |
 | FDA Data Standards Catalog | Optional (user decision 2026-12-16); SDTMVER/SDTIGVER use the user's 2.0/3.4, which are CT submission values | Only if exact catalog terms must be confirmed |
 
 For a new unresolved case, retain the affected parameter/fact, exact source

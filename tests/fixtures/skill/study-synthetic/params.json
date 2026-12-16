@@ -1,0 +1,295 @@
+{
+ "schema_version": "1",
+ "protocol": "synthetic-protocol.pdf",
+ "arms": [
+  "Synthamab 10 mg",
+  "Placebo"
+ ],
+ "values": [
+  {
+   "tsparmcd": "TITLE",
+   "tsval": "A Randomized, Double-blind, Placebo-controlled Phase 2 Study of Synthamab in Synthetic Disease",
+   "status": "ok",
+   "page": "1",
+   "quote": "A Randomized, Double-blind, Placebo-controlled Phase 2 Study of Synthamab in Synthetic Disease"
+  },
+  {
+   "tsparmcd": "REGID",
+   "tsval": "NCT00000000",
+   "status": "ok",
+   "page": "1",
+   "quote": "ClinicalTrials.gov: NCT00000000"
+  },
+  {
+   "tsparmcd": "SPONSOR",
+   "tsval": "Synthetic Pharma",
+   "status": "ok",
+   "page": "1",
+   "quote": "Sponsor: Synthetic Pharma"
+  },
+  {
+   "tsparmcd": "THERAREA",
+   "tsval": "Synthetic Medicine",
+   "status": "ok",
+   "page": "1",
+   "quote": "Therapeutic area: Synthetic Medicine"
+  },
+  {
+   "tsparmcd": "TPHASE",
+   "tsval": "PHASE II TRIAL",
+   "status": "ok",
+   "page": "2",
+   "quote": "Phase 2"
+  },
+  {
+   "tsparmcd": "STYPE",
+   "tsval": "INTERVENTIONAL",
+   "status": "ok",
+   "page": "2",
+   "quote": "interventional study"
+  },
+  {
+   "tsparmcd": "TBLIND",
+   "tsval": "DOUBLE BLIND",
+   "status": "ok",
+   "page": "2",
+   "quote": "double-blind"
+  },
+  {
+   "tsparmcd": "TCNTRL",
+   "tsval": "PLACEBO",
+   "status": "ok",
+   "page": "2",
+   "quote": "placebo-controlled"
+  },
+  {
+   "tsparmcd": "COMPTRT",
+   "tsval": "PLACEBO",
+   "status": "ok",
+   "page": "2",
+   "quote": "matching placebo"
+  },
+  {
+   "tsparmcd": "TTYPE",
+   "tsval": "EFFICACY",
+   "status": "ok",
+   "page": "3",
+   "quote": "efficacy and safety"
+  },
+  {
+   "tsparmcd": "TTYPE",
+   "tsval": "SAFETY",
+   "status": "ok",
+   "page": "3",
+   "quote": "efficacy and safety"
+  },
+  {
+   "tsparmcd": "INTMODEL",
+   "tsval": "PARALLEL",
+   "status": "ok",
+   "page": "3",
+   "quote": "two parallel groups"
+  },
+  {
+   "tsparmcd": "INTTYPE",
+   "tsval": "DRUG",
+   "status": "ok",
+   "page": "3",
+   "quote": "Synthamab injection"
+  },
+  {
+   "tsparmcd": "TRT",
+   "tsval": "Synthamab",
+   "status": "ok",
+   "page": "3",
+   "quote": "Synthamab 10 mg"
+  },
+  {
+   "tsparmcd": "INDIC",
+   "tsval": "Synthetic disease",
+   "status": "ok",
+   "page": "1",
+   "quote": "in Synthetic Disease"
+  },
+  {
+   "tsparmcd": "TINDTP",
+   "tsval": "TREATMENT",
+   "status": "ok",
+   "page": "3",
+   "quote": "treatment of synthetic disease"
+  },
+  {
+   "tsparmcd": "RANDOM",
+   "tsval": "Y",
+   "status": "ok",
+   "page": "4",
+   "quote": "randomized 1:1"
+  },
+  {
+   "tsparmcd": "RANDQT",
+   "tsval": "0.5",
+   "status": "derived",
+   "rule": "1:1 allocation: half of subjects receive Synthamab"
+  },
+  {
+   "tsparmcd": "STRATFCT",
+   "tsval": "REGION",
+   "status": "ok",
+   "page": "4",
+   "quote": "stratified by region"
+  },
+  {
+   "tsparmcd": "NARMS",
+   "tsval": "2",
+   "status": "derived",
+   "rule": "two planned arms in section 4"
+  },
+  {
+   "tsparmcd": "NCOHORT",
+   "tsval": "2",
+   "status": "ok",
+   "page": "4",
+   "quote": "two treatment groups"
+  },
+  {
+   "tsparmcd": "PLANSUB",
+   "tsval": "120",
+   "status": "ok",
+   "page": "9",
+   "quote": "A total of 120 participants are planned"
+  },
+  {
+   "tsparmcd": "AGEMIN",
+   "tsval": "P18Y",
+   "status": "ok",
+   "page": "5",
+   "quote": "aged 18 years or older"
+  },
+  {
+   "tsparmcd": "AGEMAX",
+   "tsvalnf": "PINF",
+   "status": "ok",
+   "page": "5",
+   "quote": "no upper age limit"
+  },
+  {
+   "tsparmcd": "PDSTIND",
+   "tsval": "N",
+   "status": "derived",
+   "rule": "AGEMIN >= P18Y"
+  },
+  {
+   "tsparmcd": "SEXPOP",
+   "tsval": "BOTH",
+   "status": "default",
+   "rule": "protocol silent"
+  },
+  {
+   "tsparmcd": "HLTSUBJI",
+   "tsval": "N",
+   "status": "ok",
+   "page": "5",
+   "quote": "diagnosis of synthetic disease"
+  },
+  {
+   "tsparmcd": "TDIGRP",
+   "tsval": "Synthetic disease",
+   "status": "ok",
+   "page": "5",
+   "quote": "diagnosis of synthetic disease"
+  },
+  {
+   "tsparmcd": "ADAPT",
+   "tsval": "N",
+   "status": "default",
+   "rule": "protocol silent"
+  },
+  {
+   "tsparmcd": "ADDON",
+   "tsval": "N",
+   "status": "default",
+   "rule": "protocol silent"
+  },
+  {
+   "tsparmcd": "EXTTIND",
+   "tsval": "N",
+   "status": "default",
+   "rule": "protocol silent"
+  },
+  {
+   "tsparmcd": "RDIND",
+   "tsval": "N",
+   "status": "default",
+   "rule": "protocol silent"
+  },
+  {
+   "tsparmcd": "LENGTH",
+   "tsval": "P38W",
+   "status": "derived",
+   "rule": "screening 4 weeks + treatment 30 weeks + follow-up 4 weeks"
+  },
+  {
+   "tsparmcd": "OBJPRIM",
+   "tsval": "To evaluate whether weekly subcutaneous Synthamab reduces the annual rate of synthetic disease flares compared with placebo over 30 weeks in adults with moderate to severe synthetic disease who remain symptomatic despite stable background care.",
+   "status": "ok",
+   "page": "6",
+   "quote": "primary objective"
+  },
+  {
+   "tsparmcd": "OBJSEC",
+   "tsval": "To evaluate the safety and tolerability of Synthamab",
+   "status": "ok",
+   "page": "6",
+   "quote": "secondary objective"
+  },
+  {
+   "tsparmcd": "OUTMSPRI",
+   "tsval": "Annual rate of synthetic disease flares",
+   "status": "ok",
+   "page": "7",
+   "quote": "primary endpoint"
+  },
+  {
+   "tsparmcd": "OUTMSSEC",
+   "tsval": "Incidence of adverse events",
+   "status": "ok",
+   "page": "7",
+   "quote": "secondary endpoint"
+  },
+  {
+   "tsparmcd": "STOPRULE",
+   "tsval": "Interim analysis for futility",
+   "status": "ok",
+   "page": "9",
+   "quote": "futility interim analysis"
+  },
+  {
+   "tsparmcd": "DOSE",
+   "tsval": "10",
+   "status": "ok",
+   "page": "3",
+   "quote": "Synthamab 10 mg"
+  },
+  {
+   "tsparmcd": "DOSU",
+   "tsval": "mg",
+   "status": "ok",
+   "page": "3",
+   "quote": "10 mg"
+  },
+  {
+   "tsparmcd": "DOSFRQ",
+   "tsval": "QD",
+   "status": "ok",
+   "page": "3",
+   "quote": "once daily"
+  },
+  {
+   "tsparmcd": "ROUTE",
+   "tsval": "SUBCUTANEOUS",
+   "status": "ok",
+   "page": "3",
+   "quote": "subcutaneous injection"
+  }
+ ]
+}

@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1", "pandas>=2.2,<3"]
 
 [project.scripts]
 trial-extract = "trial_design_workflow.extraction.cli:main"
