@@ -117,3 +117,67 @@ def split_tsval(value: str, *, limit=200) -> tuple[str, ...]:
     if value:
         parts.append(value)
     return tuple(parts)
+
+
+def semantic_input(key: str, value: str) -> str:
+    """Project semantic-input-v1 aliases; exact pinned CT mapping still follows."""
+    token = " ".join(value.strip().lower().replace("-", " ").split())
+    if token in {"yes", "true"}:
+        return "Y"
+    if token in {"no", "false"}:
+        return "N"
+    if key == "study_phase":
+        phases = {
+            "1": "I",
+            "1a": "IA",
+            "1b": "IB",
+            "2": "II",
+            "2a": "IIA",
+            "2b": "IIB",
+            "3": "III",
+            "3a": "IIIA",
+            "3b": "IIIB",
+            "4": "IV",
+        }
+        number = token.removeprefix("phase ")
+        if number in phases:
+            return "PHASE " + phases[number] + " TRIAL"
+    if key in {
+        "blinding",
+        "design.study_type",
+        "design.trial_types",
+        "design.control_types",
+        "design.trial_intent",
+        "design.intervention_model",
+        "interventions.types",
+        "interventions.administration_route",
+        "interventions.dosage_form",
+    }:
+        return token.upper()
+    if key == "eligibility.sex_of_participants" and token in {
+        "male and female",
+        "both sexes",
+        "both",
+    }:
+        return "BOTH"
+    return value
+
+
+def literal_duration(raw: str | None, unit: str | None) -> str | None:
+    """Project literal-duration-v1: preserve a single stated magnitude/unit exactly."""
+    if raw is None:
+        return None
+    text = raw.strip()
+    try:
+        return iso_duration(text)
+    except MappingException:
+        pass
+    match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s*(years?|months?|weeks?|days?)", text, re.I)
+    if match:
+        magnitude, unit = match.groups()
+    elif re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", text) and unit:
+        magnitude = text
+    else:
+        return None
+    suffix = {"year": "Y", "month": "M", "week": "W", "day": "D"}.get(unit.lower().rstrip("s"))
+    return "P" + magnitude + suffix if suffix else None

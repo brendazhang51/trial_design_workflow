@@ -71,10 +71,15 @@ Adjust `files.exclude` in [.vscode/settings.json](../.vscode/settings.json) to s
 - [Step 0 contracts and maintenance CLI](step-0-master-lookup.md)
 - [Step 1 provider boundary, evidence checks and CLI](step-1-study-facts.md)
 - [Steps 2–3 structured inputs, selection and generation](steps-2-3.md)
+- [Step 4 QC, workbook and review bundle replay](step-4-review.md)
 - [Legacy workbook commands](history/legacy-workbook.md)
 - [Implementation contract and acceptance gates](../trial_design_workflow_lean_ts_mvp_implementation_plan.md)
 
 Step 1 development is preserved on `step1-study-facts`. Deterministic Steps 2–3
-are on `step2-3-deterministic-core`, version `0.7.0.dev0`. The approved v3
+are on `step2-3-deterministic-core`. Step 4 development is on `step4-qc-excel`,
+version `0.8.0.dev0`. New `qc.py`, `review_excel.py` and `review_bundle.py` keep
+checks, presentation and bundle persistence separate. `trial-ts review` consumes
+the saved generation manifest; `trial-ts replay` also handles review bundles.
+The approved v3
 lookup does not approve study facts or complete the remaining MVP gates. Remote
 protocol transmission still requires explicit provider authorization.

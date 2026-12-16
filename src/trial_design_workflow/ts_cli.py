@@ -33,6 +33,14 @@ def run(
 
 
 def main() -> int:
+    if sys.argv[1:2] and sys.argv[1] in {"draft", "review-apply", "finalize"}:
+        from .usable_cli import main as usable_main
+
+        return usable_main(sys.argv[1], sys.argv[2:])
+    if sys.argv[1:2] == ["review"]:
+        from .review_bundle import main as review_main
+
+        return review_main(sys.argv[2:])
     if sys.argv[1:2] and sys.argv[1] in {"select", "generate", "replay", "schemas"}:
         from .pipeline_cli import main as stage_main
 
@@ -47,7 +55,11 @@ def main() -> int:
         return standards_main(sys.argv[2:])
     parser = argparse.ArgumentParser(
         description="Create a programmer-review TS Excel candidate draft",
-        epilog="Stages: facts, standards, select, generate, replay, schemas (use <stage> --help).",
+        epilog=(
+            "Stages: facts, standards, draft, review-apply, finalize, select, generate, "
+            "review, replay, schemas "
+            "(use <stage> --help)."
+        ),
     )
     parser.add_argument("--nct-id")
     parser.add_argument("--protocol", type=Path)

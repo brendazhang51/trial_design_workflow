@@ -148,6 +148,7 @@ def run_stage(
     source_root: Path | None = None,
     study_id: str | None = None,
     allow_draft_standards=False,
+    provisional=False,
 ):
     if stage not in {"select", "generate"}:
         raise ValueError("Unsupported deterministic stage")
@@ -164,7 +165,10 @@ def run_stage(
     else:
         runtime = load_runtime(profile, allow_draft=allow_draft_standards)
     context = load_context(facts, source_root=source_root, study_id=study_id)
-    proposed = select_parameters(context, runtime, allow_draft=allow_draft_standards)
+    mode = "provisional" if provisional else "reviewed"
+    if stage == "generate" and selection is not None:
+        mode = ParameterSelection.model_validate_json(selection.read_bytes()).mode
+    proposed = select_parameters(context, runtime, allow_draft=allow_draft_standards, mode=mode)
     input_hashes = {"facts": sha256(facts.read_bytes())}
     if runtime_profile:
         input_hashes["runtime_profile"] = sha256(runtime_profile.read_bytes())
@@ -186,9 +190,8 @@ def run_stage(
     )
 
 
-def replay(*, manifest: Path, output: Path):
-    if output.exists():
-        raise ValueError("Output already exists")
+def read_processing_bundle(manifest: Path, *, check_implementation=True):
+    """Verify a closed bundle before a consumer reads any structured snapshot."""
     saved = ProcessingManifest.model_validate_json(manifest.read_bytes())
     expected = {
         "study_context.json",
@@ -207,7 +210,7 @@ def replay(*, manifest: Path, output: Path):
     for name, expected_hash in saved.files.items():
         if sha256(safe_path(root, name).read_bytes()) != expected_hash:
             raise ValueError("Stage bundle hash mismatch")
-    if (
+    if check_implementation and (
         saved.implementation_sha256 != implementation_hashes()
         or saved.software_version != __version__
         or saved.python_version != platform.python_version()
@@ -223,15 +226,49 @@ def replay(*, manifest: Path, output: Path):
     }
     if source_hashes != saved.source_artifact_hashes:
         raise ValueError("Source provenance ledger differs from the saved snapshots")
-    selection = select_parameters(context, runtime, allow_draft=saved.allow_draft_standards)
+    selection = ParameterSelection.model_validate_json(
+        (root / "parameter_selection.json").read_bytes()
+    )
     if digest(selection) != saved.logical_selection_sha256:
+        raise ValueError("Selection logical hash differs")
+    generation = None
+    if saved.stage == "generate":
+        generation = TSGeneration.model_validate_json((root / "ts_generation.json").read_bytes())
+        if digest(generation) != saved.logical_generation_sha256:
+            raise ValueError("TS logical hash differs")
+        if json.loads((root / "ts_records.json").read_bytes()) != [
+            r.model_dump(mode="json") for r in generation.records
+        ] or json.loads((root / "record_trace.json").read_bytes()) != [
+            t.model_dump(mode="json") for t in generation.trace
+        ]:
+            raise ValueError("TS sidecars differ from the bound generation")
+    if json.loads((root / "qc_findings.json").read_bytes()) != [
+        f.model_dump(mode="json")
+        for f in (generation.findings if generation else selection.findings)
+    ]:
+        raise ValueError("Findings sidecar differs from its stage")
+    return saved, context, runtime, selection, generation
+
+
+def replay(*, manifest: Path, output: Path):
+    if output.exists():
+        raise ValueError("Output already exists")
+    if json.loads(manifest.read_bytes()).get("stage") == "review":
+        from .review_bundle import replay_review
+
+        return replay_review(manifest=manifest, output=output)
+    saved, context, runtime, saved_selection, saved_generation = read_processing_bundle(manifest)
+    selection = select_parameters(
+        context, runtime, allow_draft=saved.allow_draft_standards, mode=saved_selection.mode
+    )
+    if digest(selection) != digest(saved_selection):
         raise ValueError("Selection replay differs")
     generation = None
     if saved.stage == "generate":
         generation = generate_ts(
             context, selection, runtime, allow_draft=saved.allow_draft_standards
         )
-        if digest(generation) != saved.logical_generation_sha256:
+        if digest(generation) != digest(saved_generation):
             raise ValueError("TS replay differs")
     return write_bundle(
         context,
@@ -245,11 +282,19 @@ def replay(*, manifest: Path, output: Path):
 
 
 def export_schemas(output: Path):
+    from .qc import QCPolicy, QCReport
+    from .review_bundle import ReviewManifest
+    from .triage import ActionItem
+
     models = {
         "curated-study-inputs-v1.schema.json": CuratedInputs,
         "study-context-v1.schema.json": StudyContext,
         "parameter-selection-v1.schema.json": ParameterSelection,
         "ts-generation-v1.schema.json": TSGeneration,
+        "qc-policy-v1.schema.json": QCPolicy,
+        "qc-report-v1.schema.json": QCReport,
+        "review-manifest-v1.schema.json": ReviewManifest,
+        "review-action-item-v1.schema.json": ActionItem,
     }
     payloads = {name: json_bytes(model.model_json_schema()) for name, model in models.items()}
     output.mkdir(parents=True, exist_ok=False)
@@ -279,6 +324,11 @@ def main(stage: str, argv: list[str] | None = None):
         parser.add_argument("--source-root", type=Path)
         parser.add_argument("--study-id")
         parser.add_argument("--allow-draft-standards", action="store_true")
+        parser.add_argument(
+            "--provisional",
+            action="store_true",
+            help="Use grounded LLM proposals without treating them as approved",
+        )
         if stage == "generate":
             parser.add_argument("--selection", type=Path, required=True)
     args = vars(parser.parse_args(argv))

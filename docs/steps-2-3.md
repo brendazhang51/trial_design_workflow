@@ -2,8 +2,8 @@
 
 Version `0.7.0.dev0` adds the deterministic Step 2 and Step 3 development path.
 Work is on `step2-3-deterministic-core`. The approved clinical v3 lookup remains
-unchanged. New TS records are proposals for programmer review; Step 4's Excel
-workbook and full QC presentation remain separate work.
+unchanged. New TS records are proposals for programmer review. The subsequent
+[Step 4 QC and Excel workflow](step-4-review.md) is available in version `0.8.0.dev0`.
 
 ## What you can do
 
@@ -197,4 +197,5 @@ and ignored by Git.
 Synthetic tests cover the complete 133-parameter policy matrix as well as separate
 coding, precision, repetition, source, null-flavor, security and replay cases.
 No reviewed real-study accuracy result is implied. Study B remains held out, and
-the frozen Study A reference and Step 4 review workbook are still pending.
+the frozen Study A reference remains pending. The [Step 4 review workbook](step-4-review.md)
+is now available as a development workflow.

@@ -2,6 +2,17 @@
 
 ## Implementation contract and current phase
 
+Usable Draft scope amendment (2026-10-27): the user explicitly requested genuine
+LLM extraction, evidence-supported provisional TS records before approval,
+root-cause action items, and a simple review/finalize loop. This supersedes the
+earlier reviewed-only generation and no-finalize/no-workbook-import constraints
+below for this milestone. Work is on `usable-draft-milestone`. Current Codex-session
+extraction is selected for Study A; no separate model API/provider is authorized.
+Never convert proposals into fabricated human approvals. Workbook review import
+must be explicit, content-bound and auditable; finalization requires explicit
+programmer confirmation and no unresolved blocking findings. Other domain,
+privacy, terminology, source and held-out Study B boundaries remain unchanged.
+
 Read `trial_design_workflow_lean_ts_mvp_implementation_plan.md` in full before
 implementation. The user has authorized development against that plan. Its
 plan-first response requirement has already been satisfied; do not repeatedly
@@ -23,7 +34,10 @@ runs under `outputs/archive/pre-redesign/`; never commit those artifacts.
 
 The user authorized Step 1 development on 2026-10-26 and Steps 2 then 3 on
 2026-10-27. Current deterministic-core work is on `step2-3-deterministic-core`;
-the prior Step 1 branch is preserved. On 2026-10-27 the user explicitly approved
+the prior Step 1 branch is preserved. The user authorized Step 4 QC and Excel on
+2026-10-27; current work is isolated on `step4-qc-excel`. This does not authorize
+Skill packaging or declare the remaining real-study evaluation gates complete.
+On 2026-10-27 the user explicitly approved
 the unchanged clinical v3 profile for the normal MVP workflow. Its Step 0 approval
 gate is closed; Step 1 evaluation and the remaining MVP gates still apply.
 Step 0 includes typed profile contracts, offline validation,
