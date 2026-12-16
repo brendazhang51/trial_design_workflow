@@ -1,0 +1,584 @@
+{
+  "schema_version": "1",
+  "profile_id": "fda-sdtcg-v6.3-clinical",
+  "source": {
+    "title": "FDA Study Data Technical Conformance Guide",
+    "version": "6.3",
+    "date": "2026-10",
+    "locator": "Appendix B: Trial Summary (TS) Parameters for Submission - Clinical",
+    "filename": "sdTCG-v6.3-October-2026-FINAL.pdf",
+    "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/sdTCG-v6.3-October-2026-FINAL.pdf",
+    "sha256": "3455b7dc93d1866bc94684d8dd3200f15a297e8d84d36e4be63d45e36a1bf689"
+  },
+  "ct_release": "2026-09-25",
+  "ct_sha256": "e618da4b0d22ea270d7c948a3f1be1c19ed6d43d95eb6c114db1356aa896ef33",
+  "parameters": [
+    {
+      "tsparmcd": "ACTSUB",
+      "tsparm": "Actual Number of Subjects",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "ADAPT",
+      "tsparm": "Adaptive Design",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "ADDON",
+      "tsparm": "Added on to Existing Treatments",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "AGEMAX",
+      "tsparm": "Planned Maximum Age of Subjects",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "AGEMIN",
+      "tsparm": "Planned Minimum Age of Subjects",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "COMPTRT",
+      "tsparm": "Comparative Treatment Name",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "CRMDUR",
+      "tsparm": "Confirmed Response Minimum Duration",
+      "flag": "Conditional",
+      "fda_notes": "If applicable.",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "CTAUG",
+      "tsparm": "CDISC Therapeutic Area User Guide",
+      "flag": "Conditional",
+      "fda_notes": "If applicable. the value should be the exact listing as in section 5.2 of the Technical Conformance Guide. Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "CURTRT",
+      "tsparm": "Current Therapy or Treatment",
+      "flag": "Conditional",
+      "fda_notes": "Where ADDON = ‘Y’. Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "DCUTDESC",
+      "tsparm": "Data Cutoff Description",
+      "flag": "Y",
+      "fda_notes": "GRPID relates DCUTDTC to DCUTDESC.",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "DCUTDTC",
+      "tsparm": "Data Cutoff Date",
+      "flag": "Y",
+      "fda_notes": "GRPID relates DCUTDTC to DCUTDESC.",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGBLIND",
+      "tsparm": "ECG Reading Blinded",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGCTMON",
+      "tsparm": "ECG Continuous Monitoring",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGLEADPR",
+      "tsparm": "ECG Planned Primary Lead",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGLEADSM",
+      "tsparm": "ECG Used Same Lead",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGRDMETH",
+      "tsparm": "ECG Read Method",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGREPLBL",
+      "tsparm": "ECG Replicates at Baseline",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGREPLTR",
+      "tsparm": "ECG Replicates On-Treatment",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EGTWVALG",
+      "tsparm": "ECG Twave Algorithm",
+      "flag": "Conditional",
+      "fda_notes": "For QTc evaluation per ICH E14 or ICH E14/S7B Q&As",
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "EXTTIND",
+      "tsparm": "Extension Trial Indicator",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 76,
+      "pdf_page_index": 88
+    },
+    {
+      "tsparmcd": "FCNTRY",
+      "tsparm": "Planned Country of Investigational Sites",
+      "flag": "Y",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "FDATCHSP",
+      "tsparm": "FDA Technical Specification",
+      "flag": "Conditional",
+      "fda_notes": "If applicable. the value should be the exact listing as in the appendix of the Technical Conformance Guide. Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "HLTSUBJI",
+      "tsparm": "Healthy Subject Indicator",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "INDIC",
+      "tsparm": "Trial Disease/Condition Indication",
+      "flag": "Conditional",
+      "fda_notes": "For a healthy volunteer study, TSVALNF = 'NA'.",
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "INTMODEL",
+      "tsparm": "Intervention Model",
+      "flag": "Conditional",
+      "fda_notes": "Where STYPE = ‘INTERVENTIONAL’.",
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "INTTYPE",
+      "tsparm": "Intervention Type",
+      "flag": "Conditional",
+      "fda_notes": "Where STYPE = ‘INTERVENTIONAL’.",
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "LENGTH",
+      "tsparm": "Trial Length",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "NARMS",
+      "tsparm": "Planned Number of Arms",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "NCOHORT",
+      "tsparm": "Number of Groups/Cohorts",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "OBJPRIM",
+      "tsparm": "Trial Primary Objective",
+      "flag": "Y",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "OBJSEC",
+      "tsparm": "Trial Secondary Objective",
+      "flag": "Y",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "ONGOSIND",
+      "tsparm": "Ongoing Study Indicator",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "OUTMSEXP",
+      "tsparm": "Exploratory Outcome Measure",
+      "flag": "Conditional",
+      "fda_notes": "If applicable. Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "OUTMSPRI",
+      "tsparm": "Primary Outcome Measure",
+      "flag": "Y",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "OUTMSSEC",
+      "tsparm": "Secondary Outcome Measure",
+      "flag": "Conditional",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "PCLAS",
+      "tsparm": "Pharmacologic Class",
+      "flag": "Conditional",
+      "fda_notes": "If STYPE = ‘INTERVENTIONAL’ and where applicable for INTTYPE.",
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "PDPSTIND",
+      "tsparm": "Pediatric Postmarket Study Indicator",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "PDSTIND",
+      "tsparm": "Pediatric Study Indicator",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "PIPIND",
+      "tsparm": "Pediatric Investigation Plan Indicator",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "PLANSUB",
+      "tsparm": "Planned Number of Subjects",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 77,
+      "pdf_page_index": 89
+    },
+    {
+      "tsparmcd": "RANDQT",
+      "tsparm": "Randomization Quotient",
+      "flag": "Conditional",
+      "fda_notes": "Where ‘1’ denotes all subjects randomized to the investigational treatment.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "RDIND",
+      "tsparm": "Rare Disease Indicator",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "REGID",
+      "tsparm": "Registry Identifier",
+      "flag": "Y",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "RLPSCRIT",
+      "tsparm": "Relapse Criteria",
+      "flag": "Conditional",
+      "fda_notes": "If applicable.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SDMDUR",
+      "tsparm": "Stable Disease Minimum Duration",
+      "flag": "Conditional",
+      "fda_notes": "If applicable.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SENDTC",
+      "tsparm": "Study End Date",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SEXPOP",
+      "tsparm": "Sex of Participants",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SPONSOR",
+      "tsparm": "Clinical Study Sponsor",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SDTMVER",
+      "tsparm": "SDTM Version",
+      "flag": "Y",
+      "fda_notes": "The value should be the exact term listed in the FDA Data Standards Catalog in Column E. If multiple SDTM Versions are used for a study the every version should be listed on each row.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SDTIGVER",
+      "tsparm": "SDTM IG Version",
+      "flag": "Y",
+      "fda_notes": "The value should be the exact term listed in the FDA Data Standards Catalog in Column F. If multiple SDTM IG Versions are used for a study the every version should be listed on each row.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SPREFID",
+      "tsparm": "Sponsor's Study Reference ID",
+      "flag": "Conditional",
+      "fda_notes": "If applicable.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "STOPRULE",
+      "tsparm": "Study Stop Rules",
+      "flag": "Y",
+      "fda_notes": "If no stopping rule, STOPRULE = ‘NONE’.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "STRATFCT",
+      "tsparm": "Stratification Factor",
+      "flag": "Conditional",
+      "fda_notes": "If applicable. Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "SSTDTC",
+      "tsparm": "Study Start Date",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "STYPE",
+      "tsparm": "Study Type",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "TBLIND",
+      "tsparm": "Trial Blinding Schema",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "TCNTRL",
+      "tsparm": "Control Type",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "TDIGRP",
+      "tsparm": "Diagnosis Group",
+      "flag": "Conditional",
+      "fda_notes": "Where HLTSUBJI = ‘N’.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "THERAREA",
+      "tsparm": "Therapeutic Area",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "TITLE",
+      "tsparm": "Trial Title",
+      "flag": "Y",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "TPHASE",
+      "tsparm": "Trial Phase Classification",
+      "flag": "Y",
+      "fda_notes": null,
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "TRT",
+      "tsparm": "Investigational Therapy or Treatment",
+      "flag": "Conditional",
+      "fda_notes": "If STYPE = ‘INTERVENTIONAL’.",
+      "multiple_rows": false,
+      "page": 78,
+      "pdf_page_index": 90
+    },
+    {
+      "tsparmcd": "TTYPE",
+      "tsparm": "Trial Type",
+      "flag": "Y",
+      "fda_notes": "Use as many rows as needed.",
+      "multiple_rows": true,
+      "page": 78,
+      "pdf_page_index": 90
+    }
+  ]
+}

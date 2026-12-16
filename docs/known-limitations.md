@@ -26,6 +26,18 @@ per-study exceptions, not a pending reconfirmation of unchanged v3.
 | QC policy | A versioned project triage policy is saved and hash-bound to the selected runtime profile in each QC report | This is project review policy, not a regulator ruleset or independent clinical review. A custom severity override is explicitly recorded and never approves data |
 | Workbook presentation | Exact JSON remains authoritative; long review cells use keyed continuation rows and illegal XML characters use visible display escapes | TS cells that Excel cannot represent faithfully stop export with a sanitized input error. Annotated workbooks must be kept separately from the immutable run bundle; they are never imported |
 
+## One-click skill (from 2026-12-16)
+
+The MVP product is now the skill in `skill/ts-domain/`; the table above describes
+the frozen Step 0–4 package. Skill-specific status:
+
+| Area | Current handling | Material or work needed |
+| --- | --- | --- |
+| Tier source | FDA sdTCG v6.3 Appendix B (clinical, printed pp. 76–78) read from the local PDF; 38 `Y` / 25 `Conditional`, matching the plan | FDA-only; other regulators would need their own profile |
+| Tier 3 | Produced only when the sponsor elects it; cards exist for DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP | More Tier 3 cards as sponsors need them |
+| ECG lead and read method | EGLEADPR and EGRDMETH have no codetable response codelist; values are flagged, not coded | A pinned response source if FDA or CDISC names one |
+| Dictionary routing (plan §6) | THERAREA, FCNTRY, REGID and placebo COMPTRT checks are open | Resolve in S2 from SDTMIG v3.4 and sdTCG v6.3 with page citations |
+
 For a new unresolved case, retain the affected parameter/fact, exact source
 locator, what cannot be determined, required material and next action in structured
 exceptions or review notes. Missing information does not authorize exclusion,
