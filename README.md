@@ -22,15 +22,23 @@ The result is a draft for programmer review, not a submission-ready dataset.
 
 ## Run it
 
-Set up once (Python 3.11+ and [uv](https://docs.astral.sh/uv/)):
+Install [uv](https://docs.astral.sh/uv/), then copy the skill folder into your
+Claude Code skills:
 
 ```sh
-uv sync --locked
+git clone https://github.com/brendazhang51/trial_design_workflow.git
+mkdir -p ~/.claude/skills
+cp -R trial_design_workflow/skill/ts-domain ~/.claude/skills/
 ```
 
-In Claude Code, from the repository root, ask for it in plain words, for example
-*"Use the ts-domain skill on protocols/my-study.pdf"*. The skill lives in
-[`skill/ts-domain/`](skill/ts-domain/SKILL.md) and is linked from `.claude/skills/`.
+The folder is self-contained: the clone is not needed afterwards. On the first run uv
+downloads the scripts' Python packages, at the versions locked beside each script. To
+update, delete `~/.claude/skills/ts-domain` and copy the new version.
+
+In Claude Code, in any folder, ask for it in plain words, for example
+*"Use the ts-domain skill on protocols/my-study.pdf"*. Inside this repository it works
+without installing, because [`skill/ts-domain/`](skill/ts-domain/SKILL.md) is linked
+from `.claude/skills/`.
 Give it an optional [`study_config.yaml`](skill/ts-domain/templates/study_config.yaml)
 with what a protocol cannot tell: actual enrollment, study dates, countries, the
 sponsor's D-U-N-S number and any verified external codes.
@@ -38,7 +46,7 @@ sponsor's D-U-N-S number and any verified external codes.
 The build step can also be run directly on a saved `params.json`:
 
 ```sh
-uv run --locked python skill/ts-domain/scripts/build_ts.py \
+uv run --locked --script ~/.claude/skills/ts-domain/scripts/build_ts.py \
   --params work/params.json --config work/study_config.yaml --output work/ts.xlsx --xpt
 ```
 

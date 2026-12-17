@@ -1,6 +1,12 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "pypdf>=6,<7",
+# ]
+# ///
 """Write a local protocol PDF as page-marked text for reading, quoting and citing.
 
-    uv run --locked python skill/ts-domain/scripts/protocol_text.py \
+    uv run --locked --script <skill>/scripts/protocol_text.py \
       --pdf protocol.pdf --output work/protocol.txt
 
 Each page starts with "=== PDF page <n> (printed <label>) ===", where n is 1-based

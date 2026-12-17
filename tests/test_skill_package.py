@@ -25,8 +25,6 @@ def test_skill_front_matter_and_references():
     assert "Use when" in meta["description"] and len(meta["description"]) <= 1024
     for path in re.findall(r"`((?:reference|scripts|templates)/[^`\s]+)`", text):
         assert (SKILL / path).exists(), path
-    for script in re.findall(r"skill/ts-domain/(scripts/\w+\.py)", text):
-        assert (SKILL / script).exists(), script
 
 
 def test_claude_code_discovers_the_skill():

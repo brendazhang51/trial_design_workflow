@@ -16,7 +16,7 @@ behave as specified; they do not show that a TS draft is clinically correct.
 | DM derivation | `dm_path` (SSTDTC and ACTSUB from an SDTM DM dataset) is not implemented | Implement when needed |
 | XPT | Project-written SAS V5 writer, checked by reading back with pandas | No Pinnacle 21 or SAS validation |
 | Null flavors | Only AGEMAX `PINF` and healthy-volunteer INDIC `NA`, from SDTMIG Assumptions 10 and 17 | Other null flavors need a cited rule first |
-| Portability | The skill runs its scripts with `uv run` from the repository root | A self-contained skill folder installable in `~/.claude/skills/` |
+| Portability | The folder is self-contained and can be copied to `~/.claude/skills/`; needs uv, and the network on first run to download locked packages | No offline package bundle; tested on macOS only |
 
 ## Earlier pipeline
 
