@@ -13,9 +13,29 @@ uv run --locked ruff check .
 uv run --locked ruff format --check .
 ```
 
-Tests use synthetic inputs only and need no network or local standards. Nothing is
-installed as a package: the skill's scripts run in place, and pytest adds
-`skill/ts-domain/scripts` to the import path.
+Tests use synthetic inputs only and need no local standards. `test_skill_install.py`
+copies the skill folder elsewhere and runs it with uv, which needs the network once if
+the locked packages are not cached. Nothing is installed as a package: the skill's
+scripts run in place, and pytest adds `skill/ts-domain/scripts` to the import path.
+
+## Script dependencies
+
+An installed skill has no `pyproject.toml`, so `protocol_text.py` and `build_ts.py`
+declare their packages in a `# /// script` header, each with a lock file beside it
+(`<script>.lock`). A test checks that these locks name the same versions as `uv.lock`.
+After changing a dependency or `uv.lock`, relock both scripts at the
+repository's versions:
+
+```sh
+pins=$(uv export --locked --all-extras --no-hashes --no-annotate --no-header |
+  sed -E 's/ *;.*//; s/^/--upgrade-package=/')
+for s in protocol_text build_ts; do
+  echo "$pins" | xargs uv lock --script skill/ts-domain/scripts/$s.py
+done
+```
+
+`check_reference.py` and `build_ct_subset.py` are maintainer tools and use the
+repository environment.
 
 ## Repository layout
 

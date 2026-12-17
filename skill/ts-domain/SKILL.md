@@ -11,18 +11,25 @@ programmer review, never a submission-ready or validated dataset.
 
 ## Before you start
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`; the `scripts/`, `reference/` and
+`templates/` paths below are inside it. Write outputs to the user's working folder,
+never into the skill folder. The scripts need [uv](https://docs.astral.sh/uv/), which
+downloads their locked Python packages on the first run. If `uv` is missing, tell the
+user how to install it and stop.
+
 1. Get the protocol PDF path, an optional `study_config.yaml`, and a **new** output
    folder (default `outputs/ts-<studyid>/`). The protocol must be a local file the
    user is allowed to use. Do not upload it or paste large parts of it anywhere.
 2. Without a config, copy `templates/study_config.yaml` to the output folder, fill
    what the user tells you, and leave the rest `null`. Missing config values become
    flagged rows; do not ask about them one by one.
-3. In this repository, Study B (`data/source_documents/study_b_*`) is a held-out
-   evaluation case. Do not run on it unless the user explicitly says so.
+3. In the skill's development repository (`trial_design_workflow`), Study B
+   (`data/source_documents/study_b_*`) is a held-out evaluation case. Do not run on
+   it there unless the user explicitly says so.
 
 ## Steps
 
-1. **Text.** `uv run --locked python skill/ts-domain/scripts/protocol_text.py --pdf <protocol.pdf> --output <out>/protocol.txt`.
+1. **Text.** `uv run --locked --script "${CLAUDE_SKILL_DIR}/scripts/protocol_text.py" --pdf "<protocol.pdf>" --output "<out>/protocol.txt"`.
    Each page starts with `=== PDF page n (printed p) ===`. Cite the printed page
    when there is one, otherwise `PDF n`.
 2. **Read by section.** Use the table of contents and `reference/sections.md` to
@@ -32,7 +39,7 @@ programmer review, never a submission-ready or validated dataset.
    tier 1, every tier 2 card whose condition holds, and every tier 3 card listed in
    the config `tier3`, follow the card's `guidance`. The format is in
    `reference/build.md`. List the planned arms in `arms`.
-4. **Build.** `uv run --locked python skill/ts-domain/scripts/build_ts.py --params <out>/params.json --config <out>/study_config.yaml --output <out>/ts.xlsx`
+4. **Build.** `uv run --locked --script "${CLAUDE_SKILL_DIR}/scripts/build_ts.py" --params "<out>/params.json" --config "<out>/study_config.yaml" --output "<out>/ts.xlsx"`
    (add `--xpt` if asked).
 5. **Fix once.** Exit 2 prints JSON errors. Correct `params.json` once (e.g. pick the
    CT submission value, fix an ISO 8601 duration) and rebuild. If it still fails,

@@ -30,6 +30,10 @@ Decisions recorded in the cards:
 
 ## Check
 
+The commands below are for maintainers. Run them from the root of the
+`trial_design_workflow` repository, which has their environment and the local sources;
+using the skill does not need them.
+
 ```sh
 uv run --locked python skill/ts-domain/scripts/check_reference.py \
   --pdf data/standards/local/sdTCG-v6.3-October-2026-FINAL.pdf \

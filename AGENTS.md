@@ -33,6 +33,8 @@ compliant.
 - 2026-12-16: no reference TS for now; S5 (evaluation) is deferred, S6 done first.
 - 2026-12-16: the Step 0–4 pipeline was tagged `pipeline-v0.9` and removed from
   `main` (superseding the earlier "frozen, not deleted" note). Remote branches stay.
+- 2026-12-17: the skill must be installable: a self-contained folder that can be copied
+  to `~/.claude/skills/`. The two user-facing scripts carry their own locked dependencies.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 

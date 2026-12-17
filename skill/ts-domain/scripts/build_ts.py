@@ -1,6 +1,14 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "openpyxl>=3.1,<4",
+#     "pydantic>=2.10,<3",
+#     "pyyaml>=6,<7",
+# ]
+# ///
 """Build ts.xlsx from Claude's params.json and an optional study_config.yaml.
 
-    uv run --locked python skill/ts-domain/scripts/build_ts.py \
+    uv run --locked --script <skill>/scripts/build_ts.py \
       --params work/params.json --config work/study_config.yaml --output work/ts.xlsx [--xpt]
 
 Exit 0: ts.xlsx written (FLAG rows may remain; see the Notes sheet).

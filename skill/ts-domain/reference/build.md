@@ -1,9 +1,12 @@
 # build_ts.py: inputs, rules and QC
 
 ```sh
-uv run --locked python skill/ts-domain/scripts/build_ts.py \
+uv run --locked --script <skill>/scripts/build_ts.py \
   --params work/params.json --config work/study_config.yaml --output work/ts.xlsx [--xpt]
 ```
+
+`<skill>` is the skill's folder: `skill/ts-domain` in the repository, or
+`~/.claude/skills/ts-domain` when installed.
 
 Exit 0 writes `ts.xlsx` (and `ts.xpt` with `--xpt`) and prints three lines: rows
 written, Tier 1 coverage and the number of flags. Exit 2 prints QC errors as JSON
@@ -45,7 +48,7 @@ and writes nothing. Re-running on the same files gives byte-identical output.
 
 ## study_config.yaml (optional)
 
-Values a protocol cannot give (skill plan §7): `studyid`, `sponsor_duns`, `regid`,
+Values a protocol cannot give: `studyid`, `sponsor_duns`, `regid`,
 `fcntry`, `sstdtc`, `sendtc`, `dcutdtc`, `dcutdesc`, `actsub`, `ongosind`, `pipind`,
 `pdpstind`, `sdtmver`, `sdtigver`, `sprefid`, `ctaug`, `fdatchsp`, `ct_release`,
 `tier3` (elected Tier 3 parameters) and `external_codes`. A config value replaces
