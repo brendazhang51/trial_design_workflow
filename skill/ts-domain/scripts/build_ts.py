@@ -71,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         args.output.with_suffix(".xpt").write_bytes(transport)
     print(f"Rows written: {len(dataset.rows)} -> {args.output}")
     print(f"Codes from {dataset.ct}")
+    print(f"Sources: {dataset.sources}")
     print(f"Tier 1 coverage: {dataset.tier1_covered}/{dataset.tier1_total}")
     quotes = sum(value.quote is not None for value in params.values)
     print(f"Quotes verified: {quotes}/{quotes} found in the protocol text on the cited page")

@@ -11,7 +11,7 @@ uv run --locked --script <skill_dir>/scripts/build_ts.py \
 `python -m pip install -r <skill_dir>/scripts/requirements.txt` in a virtual environment.
 
 Exit 0 writes `ts.xlsx` (and `ts.xpt` with `--xpt`) and prints rows written,
-the CT release used, Tier 1 coverage, quotes verified and the number of flags. Exit 2 prints
+the CT release used, rows per source, Tier 1 coverage, quotes verified and the number of flags. Exit 2 prints
 every input, quote and QC error as JSON and writes nothing. Re-running on the same files gives byte-identical output.
 
 ## params.json (written by the agent)
@@ -105,6 +105,20 @@ give the study's CDISC SDTM Terminology file (NCI EVS or CDISC Library, `.txt` o
   FLAG. A value missing from a codelist the release does have is still an error.
 - Response codelists per parameter and the FDA tiers stay as pinned in the skill.
 
+## Which source wins
+
+For one parameter: user answer, then existing config, registry, protocol, default. When a
+higher source replaces a protocol value, `Rule` names the replaced value. When both agree,
+the row keeps the protocol's page and quote. Other registry IDs stated in the protocol
+stay beside the registry's own.
+
+For design facts the protocol is the source and the registry only a check: phase,
+blinding, randomization, intervention model, planned enrollment (while estimated), ages,
+sex, healthy volunteers, sponsor name and number of arms. A difference is a note in
+`Registry check`, e.g. `registry: PHASE2`; it never flags or changes the row. The registry
+has no phase 2a/2b/3b, and its DOUBLE, TRIPLE and QUADRUPLE masking all count as
+`DOUBLE BLIND`, so these are not differences.
+
 ## Output
 
 - **TS**: STUDYID, DOMAIN, TSSEQ, TSGRPID, TSPARMCD, TSPARM, TSVAL, TSVAL1…n,
@@ -112,8 +126,10 @@ give the study's CDISC SDTM Terminology file (NCI EVS or CDISC Library, `.txt` o
   rows within a TSPARMCD in supplied order. Text over 200 characters is split
   between words (SDTMIG Assumption 4, p.418; §4.5.3.2, p.55). The boundary blank
   is dropped, so the parts rejoin with one space.
-- **Notes**: TSPARMCD, TSSEQ, Status (`ok`, `derived`, `default`, `config`,
-  `FLAG`), Page, Quote (≤ 200 characters), Rule, Flag reason. FLAG rows come first.
+- **Notes**: TSPARMCD, TSSEQ, Status, Page, Quote (≤ 200 characters), Rule, Flag reason,
+  Registry check. FLAG rows come first; the last row names the CT release used. Status is
+  `ok` or `derived` (protocol), `registry`, `user`, `config` (a config not written by
+  `make_config.py`), `default`, or `FLAG`.
 - **ts.xpt** (`--xpt`): SAS V5 transport, member TS, written by the script.
 
 ## QC

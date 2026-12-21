@@ -16,10 +16,12 @@ from html import escape
 from pathlib import Path
 
 FIGURES = Path(__file__).resolve().parents[1] / "docs/figures"
-STATUSES = ["ok", "derived", "default", "config", "FLAG"]
+STATUSES = ["ok", "derived", "registry", "user", "default", "config", "FLAG"]
 STATUS_LABELS = {
     "ok": "Stated in protocol",
     "derived": "Derived by rule",
+    "registry": "From ClinicalTrials.gov",
+    "user": "User answer",
     "default": "Default rule",
     "config": "From study config",
     "FLAG": "⚠ FLAG for review",
@@ -50,7 +52,7 @@ def counts_from_notes(path: Path, label: str, config: str) -> dict:
         "run": label,
         "config": config,
         "rows": len(rows),
-        "status": {s: statuses.get(s, 0) for s in STATUSES},
+        "status": {s: statuses[s] for s in STATUSES if statuses[s] or s == "FLAG"},
         "flag_cause": {c: causes.get(c, 0) for c in CAUSES},
     }
 
@@ -71,7 +73,8 @@ def bars(x: int, y: int, title: str, items: list[tuple[str, int, bool]], scale: 
 
 
 def svg(counts: dict) -> str:
-    status = [(STATUS_LABELS[s], counts["status"][s], s == "FLAG") for s in STATUSES]
+    shown = [s for s in STATUSES if s in counts["status"]]
+    status = [(STATUS_LABELS[s], counts["status"][s], s == "FLAG") for s in shown]
     causes = sorted(
         ((CAUSES[c], n, False) for c, n in counts["flag_cause"].items()), key=lambda t: -t[1]
     )

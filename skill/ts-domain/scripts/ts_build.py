@@ -4,10 +4,13 @@ Errors stop the build: nothing is written. Real gaps become FLAG rows that are
 written and listed first in the Notes sheet.
 """
 
+import json
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 
+from registry import disagreement
 from ts_codes import CodelistNotInRelease, CodeLookupError, Dictionaries
 from ts_ct import WHICH_FILE, CTFileError, CTSubset, load_ct
 from ts_inputs import CONFIG_PARAMETERS, Params, ParamValue, StudyConfig
@@ -31,6 +34,7 @@ DEPENDENCIES = [  # (trigger parameter, trigger value, required parameters)
 ]
 DCUT_GROUP = "DCUT"
 TSVAL_LIMIT = 200
+ORIGINS = ("protocol", "registry", "user", "config", "default")
 
 
 def split_text(value: str, limit: int = TSVAL_LIMIT) -> tuple[str, ...]:
@@ -75,6 +79,8 @@ class Row:
     tsgrpid: str | None = None
     tsseq: int = 0
     status: str = "ok"
+    origin: str | None = None  # protocol, registry, user, config or default
+    registry_check: str | None = None
     page: str | None = None
     quote: str | None = None
     rule: str | None = None
@@ -103,27 +109,85 @@ class Dataset:
         return sum(r.status == "FLAG" for r in self.rows)
 
     @property
+    def sources(self) -> str:
+        """How many rows with a value came from where, e.g. 'protocol 45, registry 6'."""
+        counts = Counter(r.origin for r in self.rows if r.tsval or r.tsvalnf)
+        shown = [k for k in ORIGINS if k != "config" or counts[k]]
+        return ", ".join(f"{k} {counts[k]}" for k in shown)
+
+    @property
     def max_parts(self) -> int:
         return max((len(r.parts) for r in self.rows), default=1)
 
 
-def config_values(config: StudyConfig, cards: dict[str, ParameterCard]) -> dict[str, list]:
-    values: dict[str, list[ParamValue]] = {}
+@dataclass(frozen=True)
+class Supplied:
+    """One value for a row, the Status to show, and who it came from."""
+
+    value: ParamValue
+    status: str
+    origin: str
+
+
+def origin_of(source: str) -> str:
+    """The Notes status for a source text written by make_config.py."""
+    if source.startswith("user answer"):
+        return "user"
+    if source.startswith("ClinicalTrials.gov"):
+        return "registry"
+    return "default" if source.startswith("default") else "config"
+
+
+def config_values(config: StudyConfig) -> dict[str, list[Supplied]]:
+    values: dict[str, list[Supplied]] = {}
     for key, code in CONFIG_PARAMETERS.items():
         raw = getattr(config, key)
         items = raw if isinstance(raw, list) else [] if raw is None else [str(raw)]
+        source = config.sources.get(key, "study_config.yaml")
         for item in items:
             text, name = (item.id, item.reference) if key == "regid" else (item, None)
+            value = ParamValue(
+                tsparmcd=code, tsval=text, reference=name, status="derived", rule=source
+            )
             values.setdefault(code, []).append(
-                ParamValue(
-                    tsparmcd=code,
-                    tsval=text,
-                    reference=name,
-                    status="derived",
-                    rule="study_config.yaml",
-                )
+                Supplied(value, origin_of(source), origin_of(source))
             )
     return values
+
+
+def protocol_value(value: ParamValue) -> Supplied:
+    return Supplied(value, value.status, "default" if value.status == "default" else "protocol")
+
+
+def combine(protocol: list[Supplied], settings: list[Supplied]) -> list[Supplied]:
+    """Precedence for one parameter: user, existing config, registry, protocol, default.
+
+    A setting equal to the protocol's value keeps the protocol's page and quote; one that
+    replaces it says so in the rule.
+    """
+    if not settings or not protocol:
+        return settings or protocol
+    if settings[0].origin == "default":
+        return protocol
+    stated = {p.value.tsval: p.value for p in protocol}
+    chosen = {s.value.tsval for s in settings}
+    replaced = [v for v in stated if v is not None and v not in chosen]
+    code = settings[0].value.tsparmcd
+    if code == "REGID" and settings[0].origin == "registry":
+        # The registry lists its own number; other IDs the protocol states stay.
+        kept, replaced = [p for p in protocol if p.value.tsval not in chosen], []
+    else:
+        kept = []
+    result = []
+    for item in settings:
+        rule = item.value.rule
+        if replaced:
+            rule += f"; replaces protocol value {', '.join(replaced)}"
+        same = stated.get(item.value.tsval)
+        evidence = {"page": same.page, "quote": same.quote} if same else {}
+        value = item.value.model_copy(update={"rule": rule, **evidence})
+        result.append(Supplied(value, item.status, item.origin))
+    return result + kept
 
 
 def check_format(card: ParameterCard, value: str) -> str | None:
@@ -187,7 +251,7 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
             error("TIER3_ELECTION", code, "elected Tier 3 parameter has no Tier 3 card")
     allowed = {c for c, card in cards.items() if card.tier < 3} | set(config.tier3)
 
-    supplied: dict[str, list[ParamValue]] = {}
+    stated: dict[str, list[Supplied]] = {}
     for value in params.values:
         if value.tsparmcd not in allowed:
             reason = "is Tier 3 and not elected in study_config.yaml tier3"
@@ -195,10 +259,12 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
                 reason = "has no parameter card"
             error("PARAMETER_NOT_ALLOWED", value.tsparmcd, f"{value.tsparmcd} {reason}")
             continue
-        supplied.setdefault(value.tsparmcd, []).append(value)
-    from_config = config_values(config, cards)
-    overridden = sorted(code for code in from_config if code in supplied)
-    supplied.update(from_config)
+        stated.setdefault(value.tsparmcd, []).append(protocol_value(value))
+    settings = config_values(config)
+    supplied = {
+        code: combine(stated.get(code, []), settings.get(code, []))
+        for code in dict.fromkeys([*stated, *settings])
+    }
 
     rows: list[Row] = []
     for code, values in supplied.items():
@@ -206,14 +272,13 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
         if len(values) > 1 and not card.multiple:
             error("NOT_MULTIPLE", code, f"{code} allows one row; {len(values)} supplied")
         seen = set()
-        for value in values:
+        for item in values:
+            value = item.value
             row = Row(code, card.tsparm, card.tier, value.tsval, value.tsvalnf)
             row.tsgrpid, row.page, row.quote, row.rule = (
                 value.tsgrpid, value.page, value.quote, value.rule
             )  # fmt: skip
-            row.status = "config" if code in from_config else value.status
-            if code in overridden:
-                row.rule = "study_config.yaml (overrides protocol value)"
+            row.status, row.origin = item.status, item.origin
             if value.status == "flag":
                 row.flag(value.flag_reason)
             if value.status == "default" and value.tsval != card.default:
@@ -268,6 +333,7 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
             row = Row(card.tsparmcd, card.tsparm, 1, None)
             if card.source == "config" and card.default:
                 row.tsval, row.status, row.rule = card.default, "default", "card default"
+                row.origin = "default"
                 try:
                     coded = dictionaries.code(card, card.default)
                 except CodelistNotInRelease as exc:
@@ -289,6 +355,12 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
         for row in rows:
             if row.tsparmcd == CONFIG_PARAMETERS.get(key):
                 row.flag(reason)
+    if config.registry_file:
+        checks = json.loads(config.registry_file.read_text(encoding="utf-8"))["checks"]
+        for row in rows:
+            values = [v for r in rows if r.tsparmcd == row.tsparmcd
+                      for v in (r.tsval, r.tsvalnf) if v]  # fmt: skip
+            row.registry_check = disagreement(checks.get(row.tsparmcd), values)
     qc_rows(rows, cards, params, dictionaries, errors)
     if errors:
         raise BuildError(errors)

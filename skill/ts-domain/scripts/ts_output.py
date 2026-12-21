@@ -27,7 +27,8 @@ LABELS = {  # SDTMIG v3.4 TS specification, pp.417-418
     "TSVCDREF": "Name of the Reference Terminology",
     "TSVCDVER": "Version of the Reference Terminology",
 }
-NOTES = ["TSPARMCD", "TSSEQ", "Status", "Page", "Quote", "Rule", "Flag reason"]
+NOTES = ["TSPARMCD", "TSSEQ", "Status", "Page", "Quote", "Rule", "Flag reason",
+         "Registry check"]  # fmt: skip
 QUOTE_LIMIT = 200
 FIXED_TIME = datetime(2000, 1, 1)
 FLAG_FILL = PatternFill("solid", fgColor="FFE699")
@@ -63,7 +64,7 @@ def notes(row: Row) -> list:
     if quote and len(quote) > QUOTE_LIMIT:
         quote = quote[: QUOTE_LIMIT - 1] + "…"
     return [row.tsparmcd, row.tsseq, row.status, row.page, quote, row.rule,
-            "; ".join(row.reasons) or None]  # fmt: skip
+            "; ".join(row.reasons) or None, row.registry_check]  # fmt: skip
 
 
 def stable_zip(content: bytes) -> bytes:
@@ -109,7 +110,7 @@ def xlsx_bytes(dataset: Dataset) -> bytes:
     for index, row in enumerate(ordered, start=2):
         write_text(sheet, index, notes(row))
     if dataset.ct:  # last row: about the run, not a TS row
-        about = [None, None, "info", None, None, f"Codes from {dataset.ct}", None]
+        about = [None, None, "info", None, None, f"Codes from {dataset.ct}", None, None]
         write_text(sheet, len(ordered) + 2, about)
         if row.status == "FLAG":
             for cell in sheet[index]:
