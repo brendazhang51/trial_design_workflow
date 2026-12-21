@@ -1,6 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
+#     "fonttools>=4.55,<5",
 #     "pypdf>=6,<7",
 # ]
 # ///
@@ -20,14 +21,21 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+# A line that is only a page number: "12", "- 12 -", "6 of 88", "Page: 6 of 88".
+NUMBER_LINE = re.compile(r"(?:Page:?\s*)?(\d{1,4})(?:\s+of\s+\d+)?|[-–—]\s*(\d{1,4})\s*[-–—]", re.I)
+# A header or footer line that ends with one: "Protocol ABC-123 Page 7 of 90".
+NUMBER_AT_END = re.compile(r".*\b(?:Page|PAGE):?\s*(\d{1,4})(?:\s*(?:of|/)\s*\d+)?")
+
 
 def printed_label(text: str) -> str | None:
-    """The page's own number from its first or last lines: 'Page: 6 of 88', '6 of 88', '12'."""
+    """The page's own number, read from its first or last lines."""
     lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
-    for line in lines[:8] + lines[-8:]:
-        match = re.fullmatch(r"(?:Page:?\s*)?(\d{1,4})(?:\s+of\s+\d+)?", line, re.I)
-        if match:
+    for line in lines[:3] + lines[-3:]:
+        if match := NUMBER_AT_END.fullmatch(line):
             return match[1]
+    for line in lines[:8] + lines[-8:]:
+        if match := NUMBER_LINE.fullmatch(line):
+            return match[1] or match[2]
     return None
 
 

@@ -9,13 +9,20 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
 TEXT = r"^\S(.*\S)?$"  # no leading/trailing whitespace, not whitespace-only
 
 
 class Model(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
 
 
 class ParamValue(Model):
@@ -32,6 +39,11 @@ class ParamValue(Model):
     code_source: str | None = Field(default=None, pattern=TEXT)
     reference: str | None = Field(default=None, pattern=TEXT)
     version: str | None = Field(default=None, pattern=TEXT)
+
+    @field_validator("quote", mode="before")
+    @classmethod
+    def quote_on_one_line(cls, quote):
+        return " ".join(quote.split()) if isinstance(quote, str) else quote
 
     @model_validator(mode="after")
     def evidence(self):
@@ -109,8 +121,28 @@ CONFIG_PARAMETERS = {
 }
 
 
-def load_params(path: Path) -> Params:
-    return Params.model_validate(json.loads(path.read_text(encoding="utf-8")))
+def load_params(path: Path) -> tuple[Params, list[tuple[str, str]]]:
+    """The valid entries, and (parameter, problem) for each invalid one.
+
+    Setting invalid entries aside lets the other checks run, so one build reports
+    every error. A problem outside `values` still raises ValidationError.
+    """
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        return Params.model_validate(raw), []
+    except ValidationError as exc:
+        errors = exc.errors()
+        if any(len(e["loc"]) < 2 or e["loc"][0] != "values" for e in errors):
+            raise
+    problems = []
+    for error in errors:
+        entry = raw["values"][error["loc"][1]]
+        name = entry.get("tsparmcd") if isinstance(entry, dict) else None
+        where = ".".join(str(part) for part in error["loc"])
+        problems.append((str(name or ""), f"{where}: {error['msg']}"))
+    invalid = {e["loc"][1] for e in errors}
+    valid = [entry for i, entry in enumerate(raw["values"]) if i not in invalid]
+    return Params.model_validate({**raw, "values": valid}), problems
 
 
 def load_config(path: Path | None) -> StudyConfig:

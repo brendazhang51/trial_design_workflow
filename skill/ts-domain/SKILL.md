@@ -39,12 +39,16 @@ user how to install it and stop.
    tier 1, every tier 2 card whose condition holds, and every tier 3 card listed in
    the config `tier3`, follow the card's `guidance`. The format is in
    `reference/build.md`. List the planned arms in `arms`.
-4. **Build.** `uv run --locked --script "${CLAUDE_SKILL_DIR}/scripts/build_ts.py" --params "<out>/params.json" --config "<out>/study_config.yaml" --output "<out>/ts.xlsx"`
+4. **Build.** `uv run --locked --script "${CLAUDE_SKILL_DIR}/scripts/build_ts.py" --params "<out>/params.json" --config "<out>/study_config.yaml" --text "<out>/protocol.txt" --output "<out>/ts.xlsx"`
    (add `--xpt` if asked).
 5. **Fix once.** Exit 2 prints JSON errors. Correct `params.json` once (e.g. pick the
    CT submission value, fix an ISO 8601 duration) and rebuild. If it still fails,
-   stop and report the errors.
-6. **Report** in three lines: rows written, Tier 1 coverage, number of flags. Then
+   stop and report the errors. All errors are listed at once, so fix every one before
+   rebuilding. For `QUOTE_NOT_FOUND`, copy the sentence again from protocol.txt; if
+   the protocol does not say it, the value has no evidence, so drop the quote and
+   flag the row. Never pick an unrelated sentence just to pass.
+6. **Report** in four lines: rows written, Tier 1 coverage, quotes verified, number
+   of flags. Then
    list each flag (parameter and reason) in one line each.
 
 ## Decision policy
@@ -71,7 +75,9 @@ card: e.g. INTMODEL when STYPE = INTERVENTIONAL, ECG parameters only for QTc stu
 - Never write TSVALCD, TSVCDREF or TSVCDVER. For CT parameters give the CT
   submission value as `tsval`; the script finds the code in
   `reference/ct/sdtm-ct-2026-09-25.csv`. Search that file when unsure of the term
-  (e.g. weekly is `EVERY WEEK`, not `QW`).
+  (e.g. `QW` is not a CT term). When two terms fit, take the one whose preferred term
+  matches the protocol's words: "once weekly" is `1 TIME PER WEEK` (Once Weekly), "every
+  week" or "weekly" is `EVERY WEEK` (Weekly).
 - External codes come from `study_config.yaml` `external_codes` or `sponsor_duns`.
   Only if web access is available may you look up a UNII, SNOMED CT or MED-RT code
   by **exact name match**, and then give `external_code` and `code_source` (the

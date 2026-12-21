@@ -23,9 +23,12 @@
   value_type: yn
   codelist: C66742
   dictionary: null
-  guidance: Y if the protocol prospectively plans adaptations (e.g. sample-size re-estimation,
-    arm dropping, adaptive randomization); otherwise N. A protocol amendment alone is not
-    adaptive design. Default N when the protocol is silent.
+  guidance: Y if the protocol prospectively plans an opportunity to modify the design or hypotheses
+    based on data from the study (CT definition of ADAPT), e.g. sample-size re-estimation, adaptive
+    randomization, or dropping an arm at an interim analysis, including for futility. If the only
+    planned action is stopping the whole trial, give N with status flag and reason "interim stopping
+    of the whole trial only; confirm ADAPT", and record the rule in STOPRULE. A protocol amendment
+    alone is not adaptive design. Default N when the protocol is silent.
   default: N
   multiple: false
 - tsparmcd: ADDON
@@ -174,8 +177,9 @@
   codelist: null
   dictionary: null
   guidance: Planned time for one subject from screening to end of follow-up, as ISO 8601 (e.g.
-    screening 2 weeks + treatment 68 weeks + follow-up 7 weeks = P77W). Not calendar duration
-    of the whole trial.
+    screening 2 weeks + treatment 68 weeks + follow-up 7 weeks = P77W). Always include screening,
+    at its maximum planned length, and list each period in the rule so a reviewer can apply another
+    convention. Not calendar duration of the whole trial.
   default: null
   multiple: false
 - tsparmcd: NARMS
@@ -446,7 +450,7 @@
   codelist: null
   dictionary: null
   guidance: Rules for stopping the whole trial (e.g. futility or safety interim analysis),
-    short text. NONE only if the protocol says there are no stopping rules. Subject withdrawal
+    short text. Dropping one arm while the trial continues belongs to ADAPT, not here. NONE only if the protocol says there are no stopping rules. Subject withdrawal
     criteria are not stopping rules.
   default: null
   multiple: true
@@ -936,7 +940,8 @@
   value_type: codelist
   codelist: C71113
   dictionary: null
-  guidance: Dosing frequency as the CT term (QD, BID, Q24H, EVERY WEEK, ...).
+  guidance: Dosing frequency as the CT term (QD, BID, Q24H, ...). "Once weekly" is 1 TIME PER WEEK;
+    "every week" or "weekly" is EVERY WEEK.
   default: null
   multiple: true
 - tsparmcd: DOSU

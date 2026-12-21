@@ -57,6 +57,7 @@ repository environment.
 | `protocol_text.py` | Protocol PDF → page-marked text with printed page labels |
 | `build_ts.py` | `params.json` + `study_config.yaml` → `ts.xlsx` (and `ts.xpt`) |
 | `ts_inputs.py`, `ts_build.py`, `ts_output.py` | Input models; rows, rules and QC; workbook and XPT writers |
+| `ts_evidence.py` | Checks every quote and its page against `protocol.txt` |
 | `ts_codes.py` | Attaches TSVALCD, TSVCDREF and TSVCDVER from the pinned files |
 | `ts_reference.py`, `check_reference.py` | Reference-data models and the offline reference check |
 | `build_ct_subset.py` | Rebuilds the CT subset and country list from local sources |
