@@ -12,6 +12,7 @@ Start with the [README](../README.md).
 | [Development notes](development.md) | Setup, tests, layout and how to change reference data |
 | [One-click skill plan](plans/TS_one_click_skill_plan.md) | Design and milestones S1–S6 |
 | [Parameter tiers plan](plans/TS_parameter_tiers_plan.md) | FDA Tier 1/2 profile and sponsor Tier 3 elections |
+| [Intake, registry and portability plan](plans/TS_skill_intake_registry_portability_plan.md) | Question round, ClinicalTrials.gov, uploaded CT and dictionaries, any agent (M0–M7) |
 | [figures/](figures/) | Paper figures |
 
 The earlier Step 0–4 pipeline and its documents are preserved at the Git tag

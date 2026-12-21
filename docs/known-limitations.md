@@ -13,7 +13,12 @@ behave as specified; they do not show that a TS draft is clinically correct.
 | FDA Data Standards Catalog | Optional (user decision 2026-12-16); SDTMVER/SDTIGVER default to 2.0/3.4, which are CT submission values | Only if exact catalog terms must be confirmed |
 | Quotes | The build fails unless every quote in `params.json` is in the protocol text on its cited page (whitespace and line-end hyphens normalized) | This shows the words exist, not that they support the value. Derived, default, config and flagged rows may have no quote. Text that pypdf extracts wrongly or not at all (scans) cannot be checked |
 | Country list | Debian iso-codes v4.20.1 (ISO 3166-1, 249 entries); a country not in it fails validation | Refresh when ISO 3166-1 changes |
-| External codes | UNII, SNOMED CT, MED-RT and D-U-N-S come only from config or an exact-name lookup with its source recorded; only their format is checked | No automatic dictionary lookup |
+| External codes | UNII, SNOMED CT and MED-RT codes come only from the user's lists or `external_codes`, D-U-N-S from the user; exact term match; only the code's format is checked | Nothing checks that an uploaded list is current or correct |
+| CT releases | Any SDTM CT release from an uploaded file; 2026-09-25 is bundled. Terms, codes and labels follow the release; what it lacks is flagged | Tested with the real 2026-09-25 workbook and synthetic files. The real NCI `.txt` layout was not available to test. Response codelists per parameter and FDA tiers stay at their pinned versions; a new TSPARMCD needs a card. Whether a regulator accepts the release is not checked |
+| ClinicalTrials.gov | Fills REGID, FCNTRY, ACTSUB, SENDTC, SSTDTC and ONGOSIND; differences from the protocol are notes | The registry start date is not the earliest informed-consent date, so SSTDTC is always flagged. Site countries are those registered, not necessarily those planned. The record may be out of date |
+| Network off | The registry step ends with a message; the user can save the record in a browser and give the file, otherwise the rows are flagged | — |
+| PIPIND, PDPSTIND | Flagged unless an existing config gives them: SDTMIG v3.4 and sdTCG v6.3 state no rule | A cited rule, or a question in the intake |
+| Hosts | Run in Claude Code on macOS | Codex CLI and the ChatGPT desktop app are untested |
 | DM derivation | `dm_path` (SSTDTC and ACTSUB from an SDTM DM dataset) is not implemented | Implement when needed |
 | XPT | Project-written SAS V5 writer, checked by reading back with pandas | No Pinnacle 21 or SAS validation |
 | Null flavors | Only AGEMAX `PINF` and healthy-volunteer INDIC `NA`, from SDTMIG Assumptions 10 and 17 | Other null flavors need a cited rule first |

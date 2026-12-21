@@ -2,11 +2,12 @@
 
 ## Product
 
-A Claude Code skill, `skill/ts-domain/`, that turns a clinical study protocol PDF
+An agent skill, `skill/ts-domain/`, that turns a clinical study protocol PDF
 into a draft SDTM Trial Summary (TS) domain, `ts.xlsx`, for programmer review.
-Claude reads the protocol and chooses each value; scripts attach every code from
+The agent reads the protocol and chooses each value; scripts attach every code from
 pinned files, check the rows and write the workbook. The design is in
-`docs/plans/TS_one_click_skill_plan.md` and `docs/plans/TS_parameter_tiers_plan.md`.
+`docs/plans/TS_one_click_skill_plan.md`, `docs/plans/TS_parameter_tiers_plan.md` and
+`docs/plans/TS_skill_intake_registry_portability_plan.md`.
 
 It is decision support for qualified clinical programmers, not an autonomous or
 submission-ready system. Never describe output as approved, validated, complete or

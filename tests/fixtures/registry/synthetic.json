@@ -1,0 +1,26 @@
+{
+ "protocolSection": {
+  "identificationModule": {"nctId": "NCT00000000", "orgStudyIdInfo": {"id": "SYN-001"}},
+  "statusModule": {
+   "overallStatus": "COMPLETED",
+   "startDateStruct": {"date": "2026-01-20", "type": "ACTUAL"},
+   "completionDateStruct": {"date": "2026-09-30", "type": "ACTUAL"},
+   "lastUpdatePostDateStruct": {"date": "2026-11-02", "type": "ACTUAL"}
+  },
+  "sponsorCollaboratorsModule": {"leadSponsor": {"name": "Synthetic Pharma"}},
+  "designModule": {
+   "phases": ["PHASE3"],
+   "designInfo": {
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "maskingInfo": {"masking": "DOUBLE"}
+   },
+   "enrollmentInfo": {"count": 118, "type": "ACTUAL"}
+  },
+  "armsInterventionsModule": {"armGroups": [{"label": "A"}, {"label": "B"}]},
+  "eligibilityModule": {"healthyVolunteers": false, "sex": "ALL", "minimumAge": "18 Years"},
+  "contactsLocationsModule": {
+   "locations": [{"country": "United States"}, {"country": "Canada"}, {"country": "Canada"}]
+  }
+ }
+}

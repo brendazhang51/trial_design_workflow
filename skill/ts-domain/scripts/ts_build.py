@@ -147,8 +147,9 @@ def config_values(config: StudyConfig) -> dict[str, list[Supplied]]:
         source = config.sources.get(key, "study_config.yaml")
         for item in items:
             text, name = (item.id, item.reference) if key == "regid" else (item, None)
+            rule = "card default" if source == "default" else source
             value = ParamValue(
-                tsparmcd=code, tsval=text, reference=name, status="derived", rule=source
+                tsparmcd=code, tsval=text, reference=name, status="derived", rule=rule
             )
             values.setdefault(code, []).append(
                 Supplied(value, origin_of(source), origin_of(source))

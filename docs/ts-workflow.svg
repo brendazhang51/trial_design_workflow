@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-labelledby="workflow-title workflow-desc">
   <title id="workflow-title">TS domain skill — from protocol to ts.xlsx in one run</title>
-  <desc id="workflow-desc">The one-click TS skill. Claude reads the local protocol PDF by section and writes params.json, one entry per TS value with its page, quote or rule. The script build_ts.py attaches every TSVALCD, TSVCDREF and TSVCDVER from pinned files, formats ISO 8601 values and long text, runs QC and writes ts.xlsx with a TS sheet and a Notes sheet that lists flagged rows first. An optional study_config.yaml supplies study-level values. The pinned reference holds the FDA sdTCG v6.3 Appendix B tiers, CDISC CT 2026-09-25, the ISO 3166-1 country list and 69 parameter cards. A QC error sends Claude back to correct params.json once. The programmer reviews the flagged rows.</desc>
+  <desc id="workflow-desc">The one-click TS skill. The agent reads the local protocol PDF by section and writes params.json, one entry per TS value with its page, quote or rule. The script build_ts.py attaches every TSVALCD, TSVCDREF and TSVCDVER from pinned files, formats ISO 8601 values and long text, runs QC and writes ts.xlsx with a TS sheet and a Notes sheet that lists flagged rows first. A script writes study_config.yaml from the user's answers and the ClinicalTrials.gov record. The pinned reference holds the FDA sdTCG v6.3 Appendix B tiers, CDISC CT 2026-09-25, the ISO 3166-1 country list and 69 parameter cards. A QC error sends the agent back to correct params.json once. The programmer reviews the flagged rows.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M1 1 L7 4 L1 7" fill="none" stroke="#7c90a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -58,7 +58,7 @@
   <text x="44" y="42" class="eyebrow">TS DOMAIN SKILL</text>
   <text x="1076" y="42" text-anchor="end" class="eyebrow">TS ONLY · SDTMIG 3.4 · FDA sdTCG 6.3</text>
   <text x="44" y="87" class="title">From protocol to ts.xlsx in one run</text>
-  <text x="44" y="118" class="sub">Claude chooses each value from the protocol. Scripts attach every code from pinned files.</text>
+  <text x="44" y="118" class="sub">The agent chooses each value from the protocol. Scripts attach every code from pinned files.</text>
 
   <!-- Inputs -->
   <rect class="input" x="44" y="146" width="228" height="58" rx="12"/>
@@ -66,14 +66,14 @@
   <text x="62" y="192" class="body" style="font-size:13.5px">Local file · never uploaded</text>
   <rect class="input" x="580" y="146" width="228" height="58" rx="12"/>
   <text x="598" y="171" class="mono" style="font-size:16px">study_config.yaml</text>
-  <text x="598" y="192" class="body" style="font-size:13.5px">Optional study-level values</text>
+  <text x="598" y="192" class="body" style="font-size:13.5px">Your answers + registry</text>
   <path class="connector" d="M158 206 V240"/>
   <path class="connector" d="M694 206 V240"/>
 
   <!-- Stages -->
   <rect class="stage" x="44" y="246" width="228" height="156" rx="16"/>
   <rect class="pill-ai" x="62" y="262" width="58" height="22" rx="11"/>
-  <text x="91" y="277" text-anchor="middle" class="who who-ai">CLAUDE</text>
+  <text x="91" y="277" text-anchor="middle" class="who who-ai">AGENT</text>
   <text x="62" y="316" class="stage-title">Read the protocol</text>
   <text x="62" y="344" class="body">By section: synopsis,</text>
   <text x="62" y="364" class="body">design, eligibility,</text>
@@ -81,7 +81,7 @@
 
   <rect class="stage-code" x="312" y="246" width="228" height="156" rx="16"/>
   <rect class="pill-ai" x="330" y="262" width="58" height="22" rx="11"/>
-  <text x="359" y="277" text-anchor="middle" class="who who-ai">CLAUDE</text>
+  <text x="359" y="277" text-anchor="middle" class="who who-ai">AGENT</text>
   <text x="330" y="316" class="mono">params.json</text>
   <text x="330" y="344" class="body">One entry per value:</text>
   <text x="330" y="364" class="body">submission value, page</text>
@@ -109,12 +109,12 @@
 
   <!-- Fix-once loop -->
   <path class="loop" d="M694 404 C694 436 426 436 426 410"/>
-  <text x="560" y="452" text-anchor="middle" class="label">QC error → Claude corrects params.json once</text>
+  <text x="560" y="452" text-anchor="middle" class="label">QC error → the agent corrects params.json once</text>
 
   <!-- Pinned reference -->
   <rect class="reference" x="44" y="474" width="764" height="88" rx="14"/>
   <text x="62" y="500" class="ref-title">PINNED REFERENCE (hash-recorded)</text>
-  <text x="62" y="526" class="ref-body">FDA sdTCG v6.3 Appendix B tiers (38 Y · 25 Conditional) · CDISC CT 2026-09-25</text>
+  <text x="62" y="526" class="ref-body">FDA sdTCG v6.3 Appendix B tiers (38 Y · 25 Conditional) · CDISC CT 2026-09-25 or your upload</text>
   <text x="62" y="548" class="ref-body">ISO 3166-1 country list · 69 parameter cards with reading guidance</text>
   <path class="rule" d="M158 472 V408"/>
   <path class="rule" d="M770 472 V408"/>
