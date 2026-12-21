@@ -33,6 +33,7 @@ from registry import ongoing
 from ts_codes import CodelistNotInRelease, CodeLookupError, Dictionaries
 from ts_ct import WHICH_FILE, CTFileError, load_ct, write_subset
 from ts_inputs import CONFIG_PARAMETERS, FILE_KEYS, StudyConfig, load_config
+from ts_lists import LIST_FILES, read_list
 from ts_reference import REFERENCE, load_cards, sha256_file
 
 TEMPLATE = REFERENCE.parent / "templates/study_config.yaml"
@@ -74,6 +75,10 @@ def answers(args: argparse.Namespace) -> dict:
         "ct_release": args.ct_release,
         "ct_file": args.ct_file,
         "tier3": tier3,
+        "snomed_file": args.snomed_file,
+        "snomed_version": args.snomed_version,
+        "unii_file": args.unii_file,
+        "medrt_file": args.medrt_file,
     }
     return {key: value for key, value in given.items() if value is not None}
 
@@ -159,7 +164,7 @@ def merge(given: dict, old: StudyConfig, record: dict | None) -> tuple[dict, dic
     return values, sources, flags
 
 
-def resolve_ct(values: dict, sources: dict, given: dict, cards: dict, folder: Path):
+def resolve_ct(values: dict, sources: dict, given: dict, cards: dict):
     """Read the CT file, set ct_release from it, and check the SDTM versions against it."""
     subset = None
     if values["ct_file"]:
@@ -224,7 +229,10 @@ def make(args: argparse.Namespace) -> tuple[str, dict, dict, list[str], object]:
     values, sources, flags = merge(given, old, record)
     if registry_file:
         sources["registry_file"] = f"registry.py, {record['nct']}"
-    subset = resolve_ct(values, sources, given, cards, folder)
+    subset = resolve_ct(values, sources, given, cards)
+    for dictionary, key in LIST_FILES.items():
+        if values[key]:
+            read_list(values[key], dictionary)
     hashes = {}
     for key in FILE_KEYS:
         if values[key]:
@@ -241,6 +249,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--studyid", help="STUDYID for every TS row")
     parser.add_argument("--ct-file", type=Path, help="SDTM Terminology file, .txt or .xlsx")
     parser.add_argument("--ct-release", help="Only when the CT file does not say its release")
+    parser.add_argument("--snomed-file", type=Path, help="Terms and concept IDs, .csv or .xlsx")
+    parser.add_argument("--snomed-version", help="Only when the SNOMED file has no version")
+    parser.add_argument("--unii-file", type=Path, help="Substances and UNIIs, .csv or .xlsx")
+    parser.add_argument("--medrt-file", type=Path, help="Classes and MED-RT codes, .csv or .xlsx")
     parser.add_argument("--sdtigver", help="SDTMIG version, a CT term such as 3.4")
     parser.add_argument("--sdtmver", help="SDTM version, a CT term such as 2.0")
     parser.add_argument("--cutoff-date", help="Data cutoff, YYYY-MM-DD")

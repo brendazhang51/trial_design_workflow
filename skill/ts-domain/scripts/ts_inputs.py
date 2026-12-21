@@ -59,8 +59,11 @@ class ParamValue(Model):
             raise ValueError(f"{name}: TSVAL can only be null when TSVALNF is populated")
         if self.tsval is not None and self.tsvalnf is not None:
             raise ValueError(f"{name}: TSVALNF is populated only when TSVAL is null")
-        if self.external_code and not self.code_source:
-            raise ValueError(f"{name}: an external code needs code_source (exact lookup URL)")
+        if self.external_code or self.code_source or self.version:
+            raise ValueError(
+                f"{name}: codes are not accepted in params.json; they come from the user's "
+                "code list file or external_codes in study_config.yaml"
+            )
         return self
 
 
@@ -110,6 +113,10 @@ class StudyConfig(Model):
     ct_file: Path | None = None
     tier3: list[str] = Field(default_factory=list)
     external_codes: dict[str, list[ExternalCode]] = Field(default_factory=dict)
+    snomed_file: Path | None = None
+    snomed_version: str | None = Field(default=None, pattern=TEXT)
+    unii_file: Path | None = None
+    medrt_file: Path | None = None
     dm_path: None = Field(default=None, description="DM derivation is not implemented yet")
     registry_file: Path | None = None
     # Written by make_config.py: key -> file hash, source of the value, reason to flag it.
@@ -119,7 +126,7 @@ class StudyConfig(Model):
 
 
 # Config keys that name a file, by a path from the config's folder.
-FILE_KEYS = ("ct_file", "registry_file")
+FILE_KEYS = ("ct_file", "snomed_file", "unii_file", "medrt_file", "registry_file")
 
 # Config key -> TSPARMCD for config-sourced cards (skill plan §7).
 CONFIG_PARAMETERS = {

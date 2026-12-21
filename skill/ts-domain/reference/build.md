@@ -43,9 +43,8 @@ every input, quote and QC error as JSON and writes nothing. Re-running on the sa
   `protocol_text.py`). Only whitespace, line breaks and hyphens at a line end are
   normalized. `page` must name
   a page the quote is on: the printed number, or `PDF n`.
-- External codes (UNII, SNOMED, MED-RT) go in `study_config.yaml`
-  `external_codes`, or in `external_code` with `code_source` naming the exact
-  lookup. Without a code the row is flagged.
+- Codes are never accepted in `params.json`: UNII, SNOMED and MED-RT codes come from the
+  user's list files or `external_codes` (see "Code lists"). Without one the row is flagged.
 - `TSVALNF` is allowed only where SDTMIG v3.4 gives the rule: AGEMAX `PINF`
   (Assumption 10, p.418) and INDIC `NA` for healthy volunteers (Assumptions 10 and 17).
 - `arms` lists the planned arms; NARMS must equal their count.
@@ -61,8 +60,8 @@ by hand. Fields:
   `sendtc`, `dcutdtc`, `dcutdesc`, `actsub`, `ongosind`, `pipind`, `pdpstind`, `sdtmver`,
   `sdtigver`, `sprefid`, `ctaug`, `fdatchsp`, `external_codes`, and `tier3` (elected
   Tier 3 parameters).
-- Files, by path from the config's folder: `ct_file` (with `ct_release`) and
-  `registry_file`. `file_sha256` records each file's hash; if a file changed since, the
+- Files, by path from the config's folder: `ct_file` (with `ct_release`), `snomed_file`
+  (with `snomed_version`), `unii_file`, `medrt_file` and `registry_file`. `file_sha256` records each file's hash; if a file changed since, the
   build stops and names it.
 - `sources` (where each value came from) and `flags` (why a value needs a human).
 
@@ -88,6 +87,26 @@ its field and retrieval date.
 | SENDTC | completion date | only when ACTUAL and a full date; flagged when after the data cutoff |
 | SSTDTC | start date | only when ACTUAL and a full date, and always flagged: it is not the earliest informed-consent date (sdTCG section 4.1.1.3) |
 | ONGOSIND | status and completion date | at the data cutoff when there is one, otherwise from the status |
+
+## Code lists
+
+The user can give lists of their own terms and codes to `make_config.py`; nothing is
+looked up online.
+
+| Option | For | Columns |
+| --- | --- | --- |
+| `--snomed-file` | INDIC, TDIGRP | term, concept ID, version (or `--snomed-version`) |
+| `--unii-file` | TRT, COMPTRT, CURTRT | term, code |
+| `--medrt-file` | PCLAS | term, code |
+
+Files are `.csv` or `.xlsx` (first sheet, header in row 1). `description`, `code` and
+`SCTID` are also accepted as headers. Store long codes as text: Excel damages numbers over
+15 digits, and such a cell is refused.
+
+A TSVAL matches a listed term by its exact text, ignoring case and spacing. The row is
+flagged when the term is not listed or has several codes, when the listed term is not in
+the row's protocol quote, or when SNOMED has no version. A code in `external_codes` wins
+over the file. A malformed code stops the build.
 
 ## Other CT releases
 
@@ -136,7 +155,7 @@ has no phase 2a/2b/3b, and its DOUBLE, TRIPLE and QUADRUPLE masking all count as
 
 Errors stop the build: quote not in the protocol text (`QUOTE_NOT_FOUND`) or not on
 the cited page (`QUOTE_PAGE`); invalid entry (`INVALID_INPUT`); unknown or non-elected parameter; value not in the
-parameter's own codelist; code supplied for a CT parameter; malformed external
+parameter's own codelist; code supplied in `params.json`; malformed external
 code; invalid ISO 8601 date or duration; non-numeric
 count; TSVALNF without a rule; default that differs from the card; several
 rows for a single-row parameter; duplicate values; NARMS ≠ number of arms; CT

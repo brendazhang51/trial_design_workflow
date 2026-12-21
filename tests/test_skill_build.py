@@ -113,10 +113,8 @@ def test_long_text_splits_between_words_without_edge_blanks():
         split_text("x" * 201)
 
 
-def test_codes_from_the_wrong_codelist_or_params_are_rejected():
+def test_a_term_from_the_wrong_codelist_is_rejected():
     assert ("CODE_LOOKUP", "TBLIND") in errors(with_value("TBLIND", tsval="PLACEBO"))
-    params = with_value("THERAREA", external_code="C49656", code_source="memory")
-    assert ("CODE_NOT_EXTERNAL", "THERAREA") in errors(params)
 
 
 def test_whitespace_is_trimmed_at_input_and_rejected_in_rows():

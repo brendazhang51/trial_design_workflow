@@ -152,7 +152,7 @@ class Dictionaries:
         reference: str | None = None,
         version: str | None = None,
     ) -> Coded:
-        """External codes must come from config or a verified lookup."""
+        """External codes must come from the user: config or an uploaded code list."""
         kind = card.value_type
         if kind in {"codelist", "yn"}:
             term, match = self.lookup(card.codelist, value)

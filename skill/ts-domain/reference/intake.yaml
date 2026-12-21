@@ -7,6 +7,14 @@
   default: the bundled CT 2026-09-25
   upload: true
   option: [--ct-file, --ct-release]
+- id: snomed_file
+  ask: >-
+    Upload your SNOMED CT codelist for INDIC and TDIGRP (columns: term, concept ID, version),
+    or skip.
+  show: the INDIC and TDIGRP terms found in the protocol
+  default: the rows are written without a code and flagged
+  upload: true
+  option: [--snomed-file, --snomed-version]
 - id: sdtm_versions
   ask: SDTMIG and SDTM versions?
   choices: ["3.4 / 2.0", "3.3 / 1.7"]

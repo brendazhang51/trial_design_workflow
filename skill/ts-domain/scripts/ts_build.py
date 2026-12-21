@@ -11,9 +11,10 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from registry import disagreement
-from ts_codes import CodelistNotInRelease, CodeLookupError, Dictionaries
+from ts_codes import PLACEBO, CodelistNotInRelease, CodeLookupError, Dictionaries, normalise
 from ts_ct import WHICH_FILE, CTFileError, CTSubset, load_ct
 from ts_inputs import CONFIG_PARAMETERS, Params, ParamValue, StudyConfig
+from ts_lists import LIST_FILES, CodeList, read_list
 from ts_reference import REFERENCE, ParameterCard, load_cards, load_regulatory
 
 DURATION = re.compile(
@@ -206,14 +207,46 @@ def check_format(card: ParameterCard, value: str) -> str | None:
     return None
 
 
-def external_code(config: StudyConfig, value: ParamValue) -> tuple[str | None, str | None, str]:
-    """Code, version and where the code came from: config first, then a cited lookup."""
-    if value.tsparmcd == "SPONSOR" and config.sponsor_duns:
-        return config.sponsor_duns, None, "study_config.yaml"
-    for entry in config.external_codes.get(value.tsparmcd, []):
+@dataclass(frozen=True)
+class ExternalLookup:
+    code: str | None = None
+    version: str | None = None
+    source: str | None = None
+    problem: str | None = None  # why the row needs a human
+
+
+def external_lookup(
+    config: StudyConfig, lists: dict[str, CodeList], card: ParameterCard, value: ParamValue
+) -> ExternalLookup:
+    """A code the user typed in the config wins over the user's code list file."""
+    if card.tsparmcd == "SPONSOR" and config.sponsor_duns:
+        return ExternalLookup(config.sponsor_duns, source="study_config.yaml")
+    for entry in config.external_codes.get(card.tsparmcd, []):
         if entry.tsval == value.tsval:
-            return entry.code, entry.version, "study_config.yaml"
-    return value.external_code, value.version, value.code_source
+            return ExternalLookup(entry.code, entry.version, "study_config.yaml")
+    codes = lists.get(card.dictionary)
+    if codes is None or (card.tsparmcd == "COMPTRT" and value.tsval == PLACEBO):
+        return ExternalLookup()
+    entry, problem = codes.find(value.tsval)
+    if entry is None:
+        return ExternalLookup(problem=problem)
+    words = rf"(?<!\w){re.escape(normalise(entry.term))}(?!\w)"
+    if not re.search(words, normalise(value.quote or "")):
+        problem = f"listed term {entry.term!r} is not in the protocol quote; confirm it fits"
+    elif card.dictionary == "SNOMED" and not entry.version:
+        problem = f"{codes.filename} gives no SNOMED version for TSVCDVER"
+    version = entry.version if card.dictionary == "SNOMED" else None
+    return ExternalLookup(entry.code, version, codes.filename, problem)
+
+
+def load_lists(config: StudyConfig) -> dict[str, CodeList]:
+    return {
+        dictionary: read_list(
+            file, dictionary, config.snomed_version if dictionary == "SNOMED" else None
+        )
+        for dictionary, key in LIST_FILES.items()
+        if (file := getattr(config, key))
+    }
 
 
 def load_dictionaries(config: StudyConfig, cards, reference=REFERENCE, ct_file=None):
@@ -236,6 +269,7 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
     cards = {c.tsparmcd: c for c in load_cards(reference / "parameters.yaml")}
     profile = load_regulatory(reference / "fda-sdtcg-v6.3-clinical.json")
     dictionaries = load_dictionaries(config, cards, reference, ct_file)
+    lists = load_lists(config)
     errors: list[Finding] = []
 
     def error(code: str, tsparmcd: str, message: str) -> None:
@@ -288,19 +322,17 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
             seen.add((value.tsgrpid, value.tsval))
             if value.tsvalnf is not None and (code, value.tsvalnf) not in NULL_FLAVORS:
                 error("NULL_FLAVOR", code, f"TSVALNF {value.tsvalnf!r} has no versioned rule")
-            if value.external_code and card.value_type != "external":
-                error("CODE_NOT_EXTERNAL", code, f"{code} codes come from CT, not params")
             if row.tsval is not None:
                 if problem := check_format(card, row.tsval):
                     error("FORMAT", code, problem)
-                code_value, version, code_source = external_code(config, value)
+                found = external_lookup(config, lists, card, value)
                 try:
                     coded = dictionaries.code(
                         card,
                         row.tsval,
-                        external_code=code_value,
+                        external_code=found.code,
                         reference=value.reference,
-                        version=version,
+                        version=found.version,
                     )
                 except CodelistNotInRelease as exc:
                     row.flag(str(exc))
@@ -319,8 +351,10 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
                             "NO_RESPONSE_TERMINOLOGY": "No response terminology is pinned",
                         }.get(reason, reason)
                     )
-                if card.value_type == "external" and coded.tsvalcd and code_source:
-                    row.rule = f"{row.rule + '; ' if row.rule else ''}code: {code_source}"
+                if found.problem:
+                    row.flag(found.problem)
+                if card.value_type == "external" and coded.tsvalcd and found.source:
+                    row.rule = f"{row.rule + '; ' if row.rule else ''}code: {found.source}"
                 try:
                     split_text(row.tsval)
                 except ValueError as exc:
