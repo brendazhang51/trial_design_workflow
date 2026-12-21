@@ -38,6 +38,7 @@ def run_script(installed: Path, script: str, *args, cwd: Path):
 
 def test_installed_build_matches_the_repository_build(installed, tmp_path):
     inputs = ["--params", str(STUDY / "params.json"), "--config", str(STUDY / "study_config.yaml")]
+    inputs += ["--text", str(STUDY / "protocol.txt")]
     result = run_script(
         installed, "build_ts.py", *inputs, "--output", "out/ts.xlsx", "--xpt", cwd=tmp_path
     )
@@ -69,6 +70,16 @@ def test_script_lock_agrees_with_the_repository_lock(script):
     repo = versions(ROOT / "uv.lock")
     locked = versions(SKILL / "scripts" / f"{script}.lock")
     assert locked and locked == {name: repo.get(name) for name in locked}
+
+
+def test_protocol_text_locks_fonttools_so_pypdf_can_decode_cff_fonts():
+    lock = tomllib.loads((SKILL / "scripts/protocol_text.py.lock").read_text())
+    assert "fonttools" in {p["name"] for p in lock["package"]}
+
+
+def test_build_command_passes_the_protocol_text():
+    text = (SKILL / "SKILL.md").read_text()
+    assert re.search(r'build_ts\.py" [^`]*--text "<out>/protocol\.txt"', text)
 
 
 def test_skill_instructions_do_not_depend_on_the_repository():

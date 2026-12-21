@@ -4,6 +4,7 @@ version = "0.10.0.dev0"
 description = "Claude Code skill that drafts an SDTM Trial Summary (TS) domain from a protocol, with codes from pinned CDISC CT"
 requires-python = ">=3.11"
 dependencies = [
+    "fonttools>=4.55,<5",
     "pydantic>=2.10,<3",
     "pypdf>=6,<7",
     "openpyxl>=3.1,<4",

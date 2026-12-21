@@ -15,7 +15,7 @@ The result is a draft for programmer review, not a submission-ready dataset.
 | --- | --- | --- |
 | **1 · Read** | Claude | Reads the protocol by section (synopsis, design, eligibility, treatment, statistics), guided by one card per TS parameter. |
 | **2 · Decide** | Claude | Writes `params.json`: one entry per value with its page and exact quote, the derivation rule, or the default rule. |
-| **3 · Build** | Script | `build_ts.py` attaches TSVALCD, TSVCDREF and TSVCDVER from pinned files, checks ISO 8601 values, splits long text, assigns TSSEQ and runs QC. An error sends Claude back to fix `params.json` once. |
+| **3 · Build** | Script | `build_ts.py` attaches TSVALCD, TSVCDREF and TSVCDVER from pinned files, checks ISO 8601 values, splits long text, assigns TSSEQ and runs QC. It stops if any quote is not in the protocol text on its cited page. An error sends Claude back to fix `params.json` once. |
 | **4 · Review** | Programmer | Opens `ts.xlsx`: the **TS** sheet has the submission columns; the **Notes** sheet shows where each value came from, with flagged rows first. |
 
 **Claude decides values. Scripts attach every code. Programmers review the flags.**
@@ -47,7 +47,8 @@ The build step can also be run directly on a saved `params.json`:
 
 ```sh
 uv run --locked --script ~/.claude/skills/ts-domain/scripts/build_ts.py \
-  --params work/params.json --config work/study_config.yaml --output work/ts.xlsx --xpt
+  --params work/params.json --config work/study_config.yaml \
+  --text work/protocol.txt --output work/ts.xlsx --xpt
 ```
 
 Rebuilding from the same `params.json` gives a byte-identical workbook. The input

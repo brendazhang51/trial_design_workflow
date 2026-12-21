@@ -35,6 +35,8 @@ compliant.
   `main` (superseding the earlier "frozen, not deleted" note). Remote branches stay.
 - 2026-12-17: the skill must be installable: a self-contained folder that can be copied
   to `~/.claude/skills/`. The two user-facing scripts carry their own locked dependencies.
+- 2026-12-17: the build must enforce quotes: `build_ts.py --text protocol.txt` is
+  required, and a quote not in the protocol stops the build.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 

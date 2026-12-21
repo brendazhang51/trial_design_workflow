@@ -1,0 +1,57 @@
+=== PDF page 1 (printed 1) ===
+A Randomized, Double-blind, Placebo-controlled Phase 2 Study of Synthamab in Synthetic Disease
+ClinicalTrials.gov: NCT00000000
+Sponsor: Synthetic Pharma
+Therapeutic area: Synthetic Medicine
+in Synthetic Disease
+1
+
+=== PDF page 2 (printed 2) ===
+Phase 2
+interventional study
+double-blind
+placebo-controlled
+matching placebo
+2
+
+=== PDF page 3 (printed 3) ===
+efficacy and safety
+two parallel groups
+Synthamab injection
+Synthamab 10 mg
+treatment of synthetic disease
+10 mg
+once daily
+subcutaneous injection
+3
+
+=== PDF page 4 (printed 4) ===
+randomized 1:1
+stratified by region
+two treatment groups
+4
+
+=== PDF page 5 (printed 5) ===
+aged 18 years or older
+no upper age limit
+diagnosis of synthetic disease
+5
+
+=== PDF page 6 (printed 6) ===
+primary objective
+secondary objective
+6
+
+=== PDF page 7 (printed 7) ===
+primary endpoint
+secondary endpoint
+7
+
+=== PDF page 8 (printed 8) ===
+Synthetic filler text.
+8
+
+=== PDF page 9 (printed 9) ===
+A total of 120 participants are planned
+futility interim analysis
+9

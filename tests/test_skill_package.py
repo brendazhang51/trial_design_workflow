@@ -50,6 +50,13 @@ def test_config_template_loads_and_elects_tier3_cards():
 def test_printed_page_labels():
     assert printed_label("Protocol\nPage: 6 of 88\nbody\n6 of 88") == "6"
     assert printed_label("Header\ntext\n12") == "12"
+    assert printed_label("body\n- 3 -") == printed_label("body\n\u2013 3 \u2013") == "3"
+    assert printed_label("\u00a9 2021 Sponsor, Inc.   Page 60\n2021-11-29\nbody") == "60"
+    assert printed_label("body\nProtocol ABC-123 Page 7/90") == "7"
+    assert printed_label("Sponsor   Page 28\nbody\n1\n2") == "28"  # not a table cell
+    middle = ["text"] * 20
+    assert printed_label("\n".join([*middle, "as shown on Page 12", *middle])) is None
+    assert printed_label("body\nBlood pressure 120/80") is None
     assert printed_label("Cover Page for Protocol\nNCT number NCT04074161") is None
 
 

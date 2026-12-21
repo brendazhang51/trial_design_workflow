@@ -119,9 +119,9 @@ def test_codes_from_the_wrong_codelist_or_params_are_rejected():
     assert ("CODE_NOT_EXTERNAL", "THERAREA") in errors(params)
 
 
-def test_whitespace_is_rejected_at_input_and_in_rows():
-    with pytest.raises(ValidationError):
-        Params.model_validate(with_value("TBLIND", tsval=" DOUBLE BLIND"))
+def test_whitespace_is_trimmed_at_input_and_rejected_in_rows():
+    params = Params.model_validate(with_value("TBLIND", tsval=" DOUBLE BLIND\n"))
+    assert [v.tsval for v in params.values if v.tsparmcd == "TBLIND"] == ["DOUBLE BLIND"]
     found: list[Finding] = []
     rows = [Row("TBLIND", "Trial Blinding Schema ", 1, "DOUBLE BLIND", tsvalcd="C15228",
                 tsvcdref="CDISC CT")]  # fmt: skip
@@ -183,6 +183,6 @@ def test_cli_writes_nothing_on_error(tmp_path, capsys):
     params.write_text(json.dumps(with_value("TBLIND", tsval="PLACEBO")))
     output = tmp_path / "ts.xlsx"
     code = main(["--params", str(params), "--config", str(STUDY / "study_config.yaml"),
-                 "--output", str(output)])  # fmt: skip
+                 "--text", str(STUDY / "protocol.txt"), "--output", str(output)])  # fmt: skip
     assert code == 2 and not output.exists()
     assert json.loads(capsys.readouterr().out)["errors"][0]["code"] == "CODE_LOOKUP"

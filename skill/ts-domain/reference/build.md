@@ -2,15 +2,16 @@
 
 ```sh
 uv run --locked --script <skill>/scripts/build_ts.py \
-  --params work/params.json --config work/study_config.yaml --output work/ts.xlsx [--xpt]
+  --params work/params.json --config work/study_config.yaml \
+  --text work/protocol.txt --output work/ts.xlsx [--xpt]
 ```
 
 `<skill>` is the skill's folder: `skill/ts-domain` in the repository, or
 `~/.claude/skills/ts-domain` when installed.
 
-Exit 0 writes `ts.xlsx` (and `ts.xpt` with `--xpt`) and prints three lines: rows
-written, Tier 1 coverage and the number of flags. Exit 2 prints QC errors as JSON
-and writes nothing. Re-running on the same files gives byte-identical output.
+Exit 0 writes `ts.xlsx` (and `ts.xpt` with `--xpt`) and prints four lines: rows
+written, Tier 1 coverage, quotes verified and the number of flags. Exit 2 prints
+every input, quote and QC error as JSON and writes nothing. Re-running on the same files gives byte-identical output.
 
 ## params.json (written by Claude)
 
@@ -36,7 +37,10 @@ and writes nothing. Re-running on the same files gives byte-identical output.
 - One entry per TS row. `status`: `ok` needs `page` and `quote`; `derived` needs
   `rule`; `default` must equal the card's `default`; `flag` needs `flag_reason`.
 - `tsval` is the submission value or text. Never supply TSVALCD for CT parameters;
-  the script attaches it. Values must not start or end with blanks.
+  the script attaches it. Blanks at either end of a value are trimmed.
+- Every `quote`, whatever the status, must be in `protocol.txt` (`--text`, written by
+  `protocol_text.py`). Only whitespace and line breaks are normalized. `page` must name
+  a page the quote is on: the printed number, or `PDF n`.
 - External codes (UNII, SNOMED, MED-RT) go in `study_config.yaml`
   `external_codes`, or in `external_code` with `code_source` naming the exact
   lookup. Without a code the row is flagged.
@@ -69,9 +73,10 @@ parameter is a FLAG row, except SDTMVER/SDTIGVER, which use the card defaults
 
 ## QC
 
-Errors stop the build: unknown or non-elected parameter; value not in the
+Errors stop the build: quote not in the protocol text (`QUOTE_NOT_FOUND`) or not on
+the cited page (`QUOTE_PAGE`); invalid entry (`INVALID_INPUT`); unknown or non-elected parameter; value not in the
 parameter's own codelist; code supplied for a CT parameter; malformed external
-code; leading/trailing blanks; invalid ISO 8601 date or duration; non-numeric
+code; invalid ISO 8601 date or duration; non-numeric
 count; TSVALNF without a rule; default that differs from the card; several
 rows for a single-row parameter; duplicate values; NARMS ≠ number of arms; CT
 release in config ≠ pinned release; missing STUDYID; text over 200 characters
