@@ -1,6 +1,6 @@
 ---
 name: ts-domain
-description: Builds a complete SDTM Trial Summary (TS) domain as ts.xlsx from a clinical study protocol PDF, with TSVALCD/TSVCDREF/TSVCDVER attached from pinned CDISC CT, FDA sdTCG v6.3 Tier 1/2 parameters and a short list of rows that need a human. Use when a statistical programmer asks to create, draft or populate the TS dataset or trial summary parameters from a protocol.
+description: Drafts the SDTM Trial Summary (TS) domain (TSPARMCD, TSVAL, TSVALCD) as ts.xlsx from a clinical study protocol PDF, with codes attached by scripts from CDISC CT, FDA sdTCG v6.3 Tier 1/2 parameters, a source for every value and a short list of rows that need a human. Use when a statistical programmer asks to create, draft or populate the TS dataset or trial summary parameters from a protocol.
 ---
 
 # TS domain from a protocol
@@ -11,11 +11,14 @@ programmer review, never a submission-ready or validated dataset.
 
 ## Before you start
 
-This skill's folder is `${CLAUDE_SKILL_DIR}`; the `scripts/`, `reference/` and
-`templates/` paths below are inside it. Write outputs to the user's working folder,
-never into the skill folder. The scripts need [uv](https://docs.astral.sh/uv/), which
-downloads their locked Python packages on the first run. If `uv` is missing, tell the
-user how to install it and stop.
+`<skill_dir>` is the folder that contains this file; find its absolute path first. The
+`scripts/`, `reference/` and `templates/` paths below are inside it. Write outputs to the user's working folder,
+never into the skill folder. Run the scripts with
+[uv](https://docs.astral.sh/uv/) as shown; it installs their locked Python packages on
+the first run. Without uv, create a virtual environment (Python 3.11 or later) in the
+output folder, install `scripts/requirements.txt` into it, and replace
+`uv run --locked --script` with that environment's `python`. If the packages cannot be
+installed (no network), say so and stop.
 
 1. Get the protocol PDF path, an optional `study_config.yaml`, and a **new** output
    folder (default `outputs/ts-<studyid>/`). The protocol must be a local file the
@@ -29,7 +32,7 @@ user how to install it and stop.
 
 ## Steps
 
-1. **Text.** `uv run --locked --script "${CLAUDE_SKILL_DIR}/scripts/protocol_text.py" --pdf "<protocol.pdf>" --output "<out>/protocol.txt"`.
+1. **Text.** `uv run --locked --script "<skill_dir>/scripts/protocol_text.py" --pdf "<protocol.pdf>" --output "<out>/protocol.txt"`.
    Each page starts with `=== PDF page n (printed p) ===`. Cite the printed page
    when there is one, otherwise `PDF n`.
 2. **Read by section.** Use the table of contents and `reference/sections.md` to
@@ -39,7 +42,7 @@ user how to install it and stop.
    tier 1, every tier 2 card whose condition holds, and every tier 3 card listed in
    the config `tier3`, follow the card's `guidance`. The format is in
    `reference/build.md`. List the planned arms in `arms`.
-4. **Build.** `uv run --locked --script "${CLAUDE_SKILL_DIR}/scripts/build_ts.py" --params "<out>/params.json" --config "<out>/study_config.yaml" --text "<out>/protocol.txt" --output "<out>/ts.xlsx"`
+4. **Build.** `uv run --locked --script "<skill_dir>/scripts/build_ts.py" --params "<out>/params.json" --config "<out>/study_config.yaml" --text "<out>/protocol.txt" --output "<out>/ts.xlsx"`
    (add `--xpt` if asked).
 5. **Fix once.** Exit 2 prints JSON errors. Correct `params.json` once (e.g. pick the
    CT submission value, fix an ISO 8601 duration) and rebuild. If it still fails,

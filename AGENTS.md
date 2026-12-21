@@ -43,6 +43,8 @@ compliant.
 - 2026-12-21: ADAPT keeps its current card rule. LENGTH is the per-subject total the
   protocol states ("study/trial duration"), not the treatment period; a sum of periods is
   flagged.
+- 2026-12-21: the skill folder is host-neutral (Claude Code, Codex CLI, ChatGPT desktop):
+  no host names, tools, paths or variables in it, and it runs without uv.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 

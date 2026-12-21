@@ -22,7 +22,7 @@ scripts run in place, and pytest adds `skill/ts-domain/scripts` to the import pa
 
 An installed skill has no `pyproject.toml`, so `protocol_text.py` and `build_ts.py`
 declare their packages in a `# /// script` header, each with a lock file beside it
-(`<script>.lock`). A test checks that these locks name the same versions as `uv.lock`.
+(`<script>.lock`); `requirements.txt` repeats those versions for hosts without uv. A test checks that these locks name the same versions as `uv.lock`.
 After changing a dependency or `uv.lock`, relock both scripts at the
 repository's versions:
 

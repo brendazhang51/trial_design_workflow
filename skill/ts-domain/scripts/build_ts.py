@@ -6,7 +6,7 @@
 #     "pyyaml>=6,<7",
 # ]
 # ///
-"""Build ts.xlsx from Claude's params.json and an optional study_config.yaml.
+"""Build ts.xlsx from the agent's params.json and an optional study_config.yaml.
 
     uv run --locked --script <skill>/scripts/build_ts.py \
       --params work/params.json --config work/study_config.yaml --text work/protocol.txt \

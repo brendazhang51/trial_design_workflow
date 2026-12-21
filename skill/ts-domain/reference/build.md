@@ -1,19 +1,20 @@
 # build_ts.py: inputs, rules and QC
 
 ```sh
-uv run --locked --script <skill>/scripts/build_ts.py \
+uv run --locked --script <skill_dir>/scripts/build_ts.py \
   --params work/params.json --config work/study_config.yaml \
   --text work/protocol.txt --output work/ts.xlsx [--xpt]
 ```
 
-`<skill>` is the skill's folder: `skill/ts-domain` in the repository, or
-`~/.claude/skills/ts-domain` when installed.
+`<skill_dir>` is the folder that contains `SKILL.md`. Without uv, use
+`python <skill_dir>/scripts/build_ts.py` with the same arguments, after
+`python -m pip install -r <skill_dir>/scripts/requirements.txt` in a virtual environment.
 
 Exit 0 writes `ts.xlsx` (and `ts.xpt` with `--xpt`) and prints rows written,
 the CT release used, Tier 1 coverage, quotes verified and the number of flags. Exit 2 prints
 every input, quote and QC error as JSON and writes nothing. Re-running on the same files gives byte-identical output.
 
-## params.json (written by Claude)
+## params.json (written by the agent)
 
 ```json
 {
@@ -105,4 +106,4 @@ an external code not verified; a parameter without pinned response terminology;
 ACTSUB above 1.5 × PLANSUB; PDSTIND = Y with AGEMIN ≥ P18Y; a required
 dependent parameter missing (ADDON = Y → CURTRT; RANDOM = Y → RANDQT;
 HLTSUBJI = N → TDIGRP; STYPE = INTERVENTIONAL → INTMODEL, INTTYPE, TRT);
-anything Claude flagged. A randomized study without STRATFCT gets a note.
+anything the agent flagged. A randomized study without STRATFCT gets a note.

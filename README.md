@@ -20,22 +20,30 @@ The result is a draft for programmer review, not a submission-ready dataset.
 
 **Claude decides values. Scripts attach every code. Programmers review the flags.**
 
-## Run it
+## Install
 
-Install [uv](https://docs.astral.sh/uv/), then copy the skill folder into your
-Claude Code skills:
+The skill is a plain [Agent Skills](https://agentskills.io) folder. Clone the repository,
+then copy `skill/ts-domain` to where your agent looks for skills:
 
 ```sh
 git clone https://github.com/brendazhang51/trial_design_workflow.git
-mkdir -p ~/.claude/skills
-cp -R trial_design_workflow/skill/ts-domain ~/.claude/skills/
+cd trial_design_workflow
 ```
 
-The folder is self-contained: the clone is not needed afterwards. On the first run uv
-downloads the scripts' Python packages, at the versions locked beside each script. To
-update, delete `~/.claude/skills/ts-domain` and copy the new version.
+| Agent | Copy the folder to |
+| --- | --- |
+| Claude Code | `mkdir -p ~/.claude/skills && cp -R skill/ts-domain ~/.claude/skills/` |
+| Codex CLI | `mkdir -p ~/.agents/skills && cp -R skill/ts-domain ~/.agents/skills/` |
+| ChatGPT desktop app | Not confirmed: its documentation supports skills but does not name the folder. Try `~/.agents/skills/` |
 
-In Claude Code, in any folder, ask for it in plain words, for example
+Install [uv](https://docs.astral.sh/uv/) as well: on the first run it downloads the
+scripts' Python packages at the versions locked beside each script. Without uv the agent
+can use Python 3.11+ and `scripts/requirements.txt`. The clone is not needed afterwards.
+To update, delete the installed `ts-domain` folder and copy the new version.
+
+## Run it
+
+In any folder, ask for it in plain words, for example
 *"Use the ts-domain skill on protocols/my-study.pdf"*. Inside this repository it works
 without installing, because [`skill/ts-domain/`](skill/ts-domain/SKILL.md) is linked
 from `.claude/skills/`.
