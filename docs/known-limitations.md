@@ -11,7 +11,7 @@ behave as specified; they do not show that a TS draft is clinically correct.
 | ECG lead and read method | EGLEADPR and EGRDMETH have no response codelist in the TS codetable; values are flagged, not coded | A pinned response source if FDA or CDISC names one |
 | Dictionary routing | Each rule cites SDTMIG v3.4 or sdTCG v6.3 pages in `reference/dictionaries.md`; placebo COMPTRT is `PLACEBO` with blank codes (user decision D1) | — |
 | FDA Data Standards Catalog | Optional (user decision 2026-12-16); SDTMVER/SDTIGVER default to 2.0/3.4, which are CT submission values | Only if exact catalog terms must be confirmed |
-| Quotes | The build fails unless every quote in `params.json` is in the protocol text on its cited page (whitespace normalized) | This shows the words exist, not that they support the value. Derived, default, config and flagged rows may have no quote. Text that pypdf extracts wrongly or not at all (scans) cannot be checked |
+| Quotes | The build fails unless every quote in `params.json` is in the protocol text on its cited page (whitespace and line-end hyphens normalized) | This shows the words exist, not that they support the value. Derived, default, config and flagged rows may have no quote. Text that pypdf extracts wrongly or not at all (scans) cannot be checked |
 | Country list | Debian iso-codes v4.20.1 (ISO 3166-1, 249 entries); a country not in it fails validation | Refresh when ISO 3166-1 changes |
 | External codes | UNII, SNOMED CT, MED-RT and D-U-N-S come only from config or an exact-name lookup with its source recorded; only their format is checked | No automatic dictionary lookup |
 | DM derivation | `dm_path` (SSTDTC and ACTSUB from an SDTM DM dataset) is not implemented | Implement when needed |

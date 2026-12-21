@@ -40,6 +40,9 @@ compliant.
   required, and a quote not in the protocol stops the build.
 - 2026-12-21: other CT releases (and SNOMED codelists) are uploaded by the user, never
   downloaded by the skill. Published CDISC releases only, no sponsor-added terms.
+- 2026-12-21: ADAPT keeps its current card rule. LENGTH is the per-subject total the
+  protocol states ("study/trial duration"), not the treatment period; a sum of periods is
+  flagged.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 
