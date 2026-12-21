@@ -398,7 +398,7 @@
   codelist: null
   dictionary: null
   guidance: Study end date (last subject's last data), from study_config.yaml sendtc. Never
-    use a planned or registry date.
+    use a planned or estimated date.
   default: null
   multiple: false
 - tsparmcd: SEXPOP

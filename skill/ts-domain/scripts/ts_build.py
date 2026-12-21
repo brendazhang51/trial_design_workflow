@@ -112,11 +112,17 @@ def config_values(config: StudyConfig, cards: dict[str, ParameterCard]) -> dict[
     for key, code in CONFIG_PARAMETERS.items():
         raw = getattr(config, key)
         items = raw if isinstance(raw, list) else [] if raw is None else [str(raw)]
-        if items:
-            values[code] = [
-                ParamValue(tsparmcd=code, tsval=item, status="derived", rule="study_config.yaml")
-                for item in items
-            ]
+        for item in items:
+            text, name = (item.id, item.reference) if key == "regid" else (item, None)
+            values.setdefault(code, []).append(
+                ParamValue(
+                    tsparmcd=code,
+                    tsval=text,
+                    reference=name,
+                    status="derived",
+                    rule="study_config.yaml",
+                )
+            )
     return values
 
 
@@ -279,6 +285,10 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None
             else:
                 row.flag("Tier 1 parameter not supplied in params.json")
             rows.append(row)
+    for key, reason in config.flags.items():
+        for row in rows:
+            if row.tsparmcd == CONFIG_PARAMETERS.get(key):
+                row.flag(reason)
     qc_rows(rows, cards, params, dictionaries, errors)
     if errors:
         raise BuildError(errors)
