@@ -1,0 +1,55 @@
+STUDYID,DOMAIN,TSSEQ,TSGRPID,TSPARMCD,TSPARM,TSVAL,TSVAL1,TSVALNF,TSVALCD,TSVCDREF,TSVCDVER
+SYN-001,TS,1,,ACTSUB,Actual Number of Subjects,118,,,,,
+SYN-001,TS,1,,ADAPT,Adaptive Design,N,,,C49487,CDISC CT,2025-03-28
+SYN-001,TS,1,,ADDON,Added on to Existing Treatments,N,,,C49487,CDISC CT,2025-03-28
+SYN-001,TS,1,,AGEMAX,Planned Maximum Age of Subjects,,,PINF,,,
+SYN-001,TS,1,,AGEMIN,Planned Minimum Age of Subjects,P18Y,,,,ISO 8601,
+SYN-001,TS,1,,COMPTRT,Comparative Treatment Name,PLACEBO,,,,,
+SYN-001,TS,1,DCUT,DCUTDESC,Data Cutoff Description,PRIMARY ANALYSIS,,,,,
+SYN-001,TS,1,DCUT,DCUTDTC,Data Cutoff Date,2026-06-30,,,,ISO 8601,
+SYN-001,TS,1,,DOSE,Dose per Administration,10,,,,,
+SYN-001,TS,1,,DOSFRQ,Dosing Frequency,QD,,,C25473,CDISC CT,2025-03-28
+SYN-001,TS,1,,DOSU,Dose Units,mg,,,C28253,CDISC CT,2025-03-28
+SYN-001,TS,1,,EXTTIND,Extension Trial Indicator,N,,,C49487,CDISC CT,2025-03-28
+SYN-001,TS,1,,FCNTRY,Planned Country of Investigational Sites,CAN,,,,ISO 3166,
+SYN-001,TS,2,,FCNTRY,Planned Country of Investigational Sites,USA,,,,ISO 3166,
+SYN-001,TS,1,,HLTSUBJI,Healthy Subject Indicator,N,,,C49487,CDISC CT,2025-03-28
+SYN-001,TS,1,,INDIC,Trial Disease/Condition Indication,Synthetic disease,,,100000009,SNOMED,2026-09-01
+SYN-001,TS,1,,INTMODEL,Intervention Model,PARALLEL,,,C82639,CDISC CT,2025-03-28
+SYN-001,TS,1,,INTTYPE,Intervention Type,DRUG,,,C1909,CDISC CT,2025-03-28
+SYN-001,TS,1,,LENGTH,Trial Length,P38W,,,,ISO 8601,
+SYN-001,TS,1,,NARMS,Planned Number of Arms,2,,,,,
+SYN-001,TS,1,,NCOHORT,Number of Groups/Cohorts,2,,,,,
+SYN-001,TS,1,,OBJPRIM,Trial Primary Objective,To evaluate whether weekly subcutaneous Synthamab reduces the annual rate of synthetic disease flares compared with placebo over 30 weeks in adults with moderate to severe synthetic disease who remain,symptomatic despite stable background care.,,,,
+SYN-001,TS,1,,OBJSEC,Trial Secondary Objective,To evaluate the safety and tolerability of Synthamab,,,,,
+SYN-001,TS,1,,ONGOSIND,Ongoing Study Indicator,Y,,,C49488,CDISC CT,2025-03-28
+SYN-001,TS,1,,OUTMSPRI,Primary Outcome Measure,Annual rate of synthetic disease flares,,,,,
+SYN-001,TS,1,,OUTMSSEC,Secondary Outcome Measure,Incidence of adverse events,,,,,
+SYN-001,TS,1,,PDPSTIND,Pediatric Postmarket Study Indicator,,,,,,
+SYN-001,TS,1,,PDSTIND,Pediatric Study Indicator,N,,,C49487,CDISC CT,2025-03-28
+SYN-001,TS,1,,PIPIND,Pediatric Investigation Plan Indicator,,,,,,
+SYN-001,TS,1,,PLANSUB,Planned Number of Subjects,120,,,,,
+SYN-001,TS,1,,RANDOM,Trial is Randomized,Y,,,C49488,CDISC CT,2025-03-28
+SYN-001,TS,1,,RANDQT,Randomization Quotient,0.5,,,,,
+SYN-001,TS,1,,RDIND,Rare Disease Indicator,N,,,C49487,CDISC CT,2025-03-28
+SYN-001,TS,1,,REGID,Registry Identifier,NCT00000000,,,NCT00000000,ClinicalTrials.gov,
+SYN-001,TS,1,,ROUTE,Route of Administration,SUBCUTANEOUS,,,C38299,CDISC CT,2025-03-28
+SYN-001,TS,1,,SDTIGVER,SDTM IG Version,3.4,,,C189638,CDISC CT,2025-03-28
+SYN-001,TS,1,,SDTMVER,SDTM Version,2.0,,,C189639,CDISC CT,2025-03-28
+SYN-001,TS,1,,SENDTC,Study End Date,2026-09-30,,,,ISO 8601,
+SYN-001,TS,1,,SEXPOP,Sex of Participants,BOTH,,,C49636,CDISC CT,2025-03-28
+SYN-001,TS,1,,SPONSOR,Clinical Study Sponsor,Synthetic Pharma,,,,,
+SYN-001,TS,1,,SSTDTC,Study Start Date,2026-01-20,,,,ISO 8601,
+SYN-001,TS,1,,STOPRULE,Study Stop Rules,Interim analysis for futility,,,,,
+SYN-001,TS,1,,STRATFCT,Stratification Factor,REGION,,,,,
+SYN-001,TS,1,,STYPE,Study Type,INTERVENTIONAL,,,C98388,CDISC CT,2025-03-28
+SYN-001,TS,1,,TBLIND,Trial Blinding Schema,DOUBLE BLIND,,,C15228,CDISC CT,2025-03-28
+SYN-001,TS,1,,TCNTRL,Control Type,PLACEBO,,,C49648,CDISC CT,2025-03-28
+SYN-001,TS,1,,TDIGRP,Diagnosis Group,Synthetic disease,,,100000009,SNOMED,2026-09-01
+SYN-001,TS,1,,THERAREA,Therapeutic Area,Synthetic Medicine,,,,,
+SYN-001,TS,1,,TINDTP,Trial Intent Type,TREATMENT,,,C49656,CDISC CT,2025-03-28
+SYN-001,TS,1,,TITLE,Trial Title,"A Randomized, Double-blind, Placebo-controlled Phase 2 Study of Synthamab in Synthetic Disease",,,,,
+SYN-001,TS,1,,TPHASE,Trial Phase Classification,PHASE II TRIAL,,,C15601,CDISC CT,2025-03-28
+SYN-001,TS,1,,TRT,Investigational Therapy or Treatment,Synthamab,,,,,
+SYN-001,TS,1,,TTYPE,Trial Type,EFFICACY,,,C49666,CDISC CT,2025-03-28
+SYN-001,TS,2,,TTYPE,Trial Type,SAFETY,,,C49667,CDISC CT,2025-03-28
