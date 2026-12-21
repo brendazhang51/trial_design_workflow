@@ -20,7 +20,7 @@ scripts run in place, and pytest adds `skill/ts-domain/scripts` to the import pa
 
 ## Script dependencies
 
-An installed skill has no `pyproject.toml`, so `protocol_text.py` and `build_ts.py`
+An installed skill has no `pyproject.toml`, so the scripts an agent runs
 declare their packages in a `# /// script` header, each with a lock file beside it
 (`<script>.lock`); `requirements.txt` repeats those versions for hosts without uv. A test checks that these locks name the same versions as `uv.lock`.
 After changing a dependency or `uv.lock`, relock both scripts at the
@@ -29,7 +29,7 @@ repository's versions:
 ```sh
 pins=$(uv export --locked --all-extras --no-hashes --no-annotate --no-header |
   sed -E 's/ *;.*//; s/^/--upgrade-package=/')
-for s in protocol_text build_ts; do
+for s in protocol_text registry make_config build_ts; do
   echo "$pins" | xargs uv lock --script skill/ts-domain/scripts/$s.py
 done
 ```
@@ -56,8 +56,10 @@ repository environment.
 | --- | --- |
 | `protocol_text.py` | Protocol PDF → page-marked text with printed page labels |
 | `build_ts.py` | `params.json` + `study_config.yaml` → `ts.xlsx` (and `ts.xpt`) |
+| `registry.py` | ClinicalTrials.gov record → proposed values and cross-checks (`registry.json`) |
 | `ts_inputs.py`, `ts_build.py`, `ts_output.py` | Input models; rows, rules and QC; workbook and XPT writers |
 | `ts_evidence.py` | Checks every quote and its page against `protocol.txt` |
+| `ts_ct.py` | Reads the CT file the user uploads, for a release that is not bundled |
 | `ts_codes.py` | Attaches TSVALCD, TSVCDREF and TSVCDVER from the pinned files |
 | `ts_reference.py`, `check_reference.py` | Reference-data models and the offline reference check |
 | `build_ct_subset.py` | Rebuilds the CT subset and country list from local sources |

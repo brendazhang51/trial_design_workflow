@@ -1,0 +1,387 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT04074161",
+   "orgStudyIdInfo": {
+    "id": "NN9536-4576"
+   },
+   "secondaryIdInfos": [
+    {
+     "id": "U1111-1233-0977",
+     "type": "OTHER",
+     "domain": "World Health Organization (WHO)"
+    }
+   ],
+   "organization": {
+    "fullName": "Novo Nordisk A/S",
+    "class": "INDUSTRY"
+   },
+   "briefTitle": "Research Study to Investigate How Well Semaglutide Works Compared to Liraglutide in People Living With Overweight or Obesity",
+   "officialTitle": "Effect and Safety of Subcutaneous Semaglutide 2.4 mg Once Weekly Compared to Liraglutide 3.0 mg Once Daily on Weight Management in Subjects With Overweight or Obesity",
+   "acronym": "STEP 8"
+  },
+  "statusModule": {
+   "statusVerifiedDate": "2023-05",
+   "overallStatus": "COMPLETED",
+   "expandedAccessInfo": {
+    "hasExpandedAccess": false
+   },
+   "startDateStruct": {
+    "date": "2019-09-11",
+    "type": "ACTUAL"
+   },
+   "primaryCompletionDateStruct": {
+    "date": "2021-03-27",
+    "type": "ACTUAL"
+   },
+   "completionDateStruct": {
+    "date": "2021-05-11",
+    "type": "ACTUAL"
+   },
+   "studyFirstSubmitDate": "2019-08-28",
+   "studyFirstSubmitQcDate": "2019-08-28",
+   "studyFirstPostDateStruct": {
+    "date": "2019-08-29",
+    "type": "ACTUAL"
+   },
+   "resultsFirstSubmitDate": "2022-03-21",
+   "resultsFirstSubmitQcDate": "2022-04-26",
+   "resultsFirstPostDateStruct": {
+    "date": "2022-04-27",
+    "type": "ACTUAL"
+   },
+   "lastUpdateSubmitDate": "2023-05-18",
+   "lastUpdatePostDateStruct": {
+    "date": "2023-05-19",
+    "type": "ACTUAL"
+   }
+  },
+  "sponsorCollaboratorsModule": {
+   "responsibleParty": {
+    "type": "SPONSOR"
+   },
+   "leadSponsor": {
+    "name": "Novo Nordisk A/S",
+    "class": "INDUSTRY"
+   }
+  },
+  "designModule": {
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "PHASE3"
+   ],
+   "designInfo": {
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "primaryPurpose": "TREATMENT",
+    "maskingInfo": {
+     "masking": "QUADRUPLE",
+     "maskingDescription": "Semaglutide once weekly vs liraglutide once daily treatment will be open label, but each of the two active treatment arms will be double blinded against placebo administered at the same dosing frequency.\n\nSponsor staff involved in the clinical trial is masked according to company standard procedures.",
+     "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+     ]
+    }
+   },
+   "enrollmentInfo": {
+    "count": 338,
+    "type": "ACTUAL"
+   }
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "Semaglutide",
+     "type": "EXPERIMENTAL",
+     "description": "Semaglutide administered s.c. (subcutaneously, under the skin) adjunct to a reduced-calorie diet and increased physical activity",
+     "interventionNames": [
+      "Drug: Semaglutide"
+     ]
+    },
+    {
+     "label": "Placebo (semaglutide)",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Placebo (semaglutide) administered s.c. adjunct to a reduced-calorie diet and increased physical activity",
+     "interventionNames": [
+      "Drug: Placebo (semaglutide)"
+     ]
+    },
+    {
+     "label": "Liraglutide",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Liraglutide administered s.c. adjunct to a reduced-calorie diet and increased physical activity",
+     "interventionNames": [
+      "Drug: Liraglutide"
+     ]
+    },
+    {
+     "label": "Placebo (liraglutide)",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Placebo (liraglutide) administered s.c. adjunct to a reduced-calorie diet and increased physical activity",
+     "interventionNames": [
+      "Drug: Placebo (liraglutide)"
+     ]
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Semaglutide",
+     "description": "Dose gradually increased to 2.4 mg administered once weekly for 68 weeks",
+     "armGroupLabels": [
+      "Semaglutide"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo (semaglutide)",
+     "description": "Administered once weekly for 68 weeks",
+     "armGroupLabels": [
+      "Placebo (semaglutide)"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Liraglutide",
+     "description": "Dose gradually increased to 3.0 mg administered once daily for 68 weeks",
+     "armGroupLabels": [
+      "Liraglutide"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo (liraglutide)",
+     "description": "Administered once daily for 68 weeks",
+     "armGroupLabels": [
+      "Placebo (liraglutide)"
+     ]
+    }
+   ]
+  },
+  "eligibilityModule": {
+   "eligibilityCriteria": "Inclusion Criteria:\n\n* Male or female, age 18 years or older at the time of signing informed consent\n* Body mass index (BMI) equal to or above 30.0 kg/m\\^2 or equal to or above 27.0 kg/m\\^2 with the presence of at least one of the following weight-related comorbidities (treated or untreated): hypertension, dyslipidaemia, obstructive sleep apnoea or cardiovascular disease\n* History of at least one self-reported unsuccessful dietary effort to lose body weight\n\nExclusion Criteria:\n\n* HbA1c equal to or above 48 mmol/mol (6.5%) as measured by the central laboratory at screening\n* History of type 1 or type 2 diabetes mellitus\n* A self-reported change in body weight of more than 5 kg (11 lbs) within 90 days before screening irrespective of medical records",
+   "healthyVolunteers": false,
+   "sex": "ALL",
+   "minimumAge": "18 Years",
+   "stdAges": [
+    "ADULT",
+    "OLDER_ADULT"
+   ]
+  },
+  "contactsLocationsModule": {
+   "locations": [
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Birmingham",
+     "state": "Alabama",
+     "zip": "35294",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 33.52066,
+      "lon": -86.80249
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Fullerton",
+     "state": "California",
+     "zip": "92835",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 33.87029,
+      "lon": -117.92534
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Huntington Beach",
+     "state": "California",
+     "zip": "92648",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 33.6603,
+      "lon": -117.99923
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Jacksonville",
+     "state": "Florida",
+     "zip": "32205",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 30.33218,
+      "lon": -81.65565
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Plantation",
+     "state": "Florida",
+     "zip": "33324",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 26.13421,
+      "lon": -80.23184
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Honolulu",
+     "state": "Hawaii",
+     "zip": "96814",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 21.30694,
+      "lon": -157.85833
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Evanston",
+     "state": "Illinois",
+     "zip": "60201-2477",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 42.04114,
+      "lon": -87.69006
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Indianapolis",
+     "state": "Indiana",
+     "zip": "46260",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 39.76838,
+      "lon": -86.15804
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Baton Rouge",
+     "state": "Louisiana",
+     "zip": "70808",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 30.44332,
+      "lon": -91.18747
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Albany",
+     "state": "New York",
+     "zip": "12203",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 42.65258,
+      "lon": -73.75623
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Wilmington",
+     "state": "North Carolina",
+     "zip": "28401",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 34.23556,
+      "lon": -77.94604
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Philadelphia",
+     "state": "Pennsylvania",
+     "zip": "19104-3317",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 39.95238,
+      "lon": -75.16362
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Charleston",
+     "state": "South Carolina",
+     "zip": "29425",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 32.77632,
+      "lon": -79.93275
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Dallas",
+     "state": "Texas",
+     "zip": "75226",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 32.78306,
+      "lon": -96.80667
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Dallas",
+     "state": "Texas",
+     "zip": "75230",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 32.78306,
+      "lon": -96.80667
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Rockwall",
+     "state": "Texas",
+     "zip": "75032",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 32.93123,
+      "lon": -96.45971
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Arlington",
+     "state": "Virginia",
+     "zip": "22206",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 38.88101,
+      "lon": -77.10428
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Winchester",
+     "state": "Virginia",
+     "zip": "22601-3834",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 39.18566,
+      "lon": -78.16333
+     }
+    },
+    {
+     "facility": "Novo Nordisk Investigational Site",
+     "city": "Olympia",
+     "state": "Washington",
+     "zip": "98502",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 47.04491,
+      "lon": -122.90169
+     }
+    }
+   ]
+  }
+ }
+}

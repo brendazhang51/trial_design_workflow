@@ -17,7 +17,7 @@ from pypdf import PdfWriter
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skill/ts-domain"
 STUDY = ROOT / "tests/fixtures/skill/study-synthetic"
-USER_SCRIPTS = ["protocol_text.py", "build_ts.py"]
+USER_SCRIPTS = ["protocol_text.py", "build_ts.py", "registry.py"]
 
 
 @pytest.fixture
