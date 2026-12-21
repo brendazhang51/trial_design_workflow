@@ -59,6 +59,13 @@ def test_page_markers_are_not_quotable():
     assert findings("PDF page 2", "7") == [("QUOTE_NOT_FOUND", "TITLE")]
 
 
+@pytest.mark.parametrize("quote", ["a randomised trial", "is double-blind", "random- ised"])
+def test_a_hyphen_at_a_line_end_may_join_or_stay(quote):
+    text = "=== PDF page 1 (printed 1) ===\na random-\nised trial that is double-\nblind\n"
+    assert findings(quote, "1", text=text) == []
+    assert findings("is doubleblinded", "1", text=text)
+
+
 def test_text_without_page_markers_is_rejected():
     with pytest.raises(ValueError, match="protocol_text.py"):
         findings("anything", "1", text="plain text")

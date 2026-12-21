@@ -39,7 +39,8 @@ every input, quote and QC error as JSON and writes nothing. Re-running on the sa
 - `tsval` is the submission value or text. Never supply TSVALCD for CT parameters;
   the script attaches it. Blanks at either end of a value are trimmed.
 - Every `quote`, whatever the status, must be in `protocol.txt` (`--text`, written by
-  `protocol_text.py`). Only whitespace and line breaks are normalized. `page` must name
+  `protocol_text.py`). Only whitespace, line breaks and hyphens at a line end are
+  normalized. `page` must name
   a page the quote is on: the printed number, or `PDF n`.
 - External codes (UNII, SNOMED, MED-RT) go in `study_config.yaml`
   `external_codes`, or in `external_code` with `code_source` naming the exact

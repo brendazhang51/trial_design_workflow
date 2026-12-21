@@ -169,17 +169,22 @@
   tsparm: Trial Length
   tier: 1
   tier_source: fda-sdtcg-v6.3-clinical p.77
-  source: derived
+  source: protocol
   section:
+  - synopsis
   - design
   - schedule
   value_type: duration
   codelist: null
   dictionary: null
-  guidance: Planned time for one subject from screening to end of follow-up, as ISO 8601 (e.g.
-    screening 2 weeks + treatment 68 weeks + follow-up 7 weeks = P77W). Always include screening,
-    at its maximum planned length, and list each period in the rule so a reviewer can apply another
-    convention. Not calendar duration of the whole trial.
+  guidance: Total planned time in the trial for one subject, screening through end of follow-up,
+    as ISO 8601. First look for the protocol's own statement ("study duration", "trial duration",
+    "duration of the study/trial", "duration of participation") and use the per-subject total
+    with status ok, page and quote. A statement of the treatment period only, or of the calendar
+    duration of the whole trial, is not LENGTH. If no per-subject total is stated, add screening
+    (at its maximum planned length), treatment and follow-up (e.g. 2 + 68 + 7 weeks = P77W), list
+    each period in the rule, and give status flag with reason "no per-subject duration stated;
+    confirm the sum".
   default: null
   multiple: false
 - tsparmcd: NARMS

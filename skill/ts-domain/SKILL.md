@@ -57,7 +57,7 @@ Decide; don't ask. For each value use the first that applies:
 
 1. **Explicit protocol statement** → `status: ok` with `page` and an exact `quote`
    (copied from protocol.txt, at most a sentence).
-2. **Derivation rule** on the card (NARMS, LENGTH, PDSTIND, RANDQT) → `status: derived`
+2. **Derivation rule** on the card (NARMS, PDSTIND, RANDQT) → `status: derived`
    with the `rule` you applied.
 3. **Default rule** on the card (`default`: ADAPT, ADDON, EXTTIND, RDIND = N; SEXPOP =
    BOTH) when the protocol is silent → `status: default`.
