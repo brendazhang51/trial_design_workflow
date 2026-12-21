@@ -8,7 +8,8 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 
-from ts_codes import CodeLookupError, Dictionaries
+from ts_codes import CodelistNotInRelease, CodeLookupError, Dictionaries
+from ts_fetch import ensure_ct
 from ts_inputs import CONFIG_PARAMETERS, Params, ParamValue, StudyConfig
 from ts_reference import REFERENCE, ParameterCard, load_cards, load_regulatory
 
@@ -143,18 +144,26 @@ def external_code(config: StudyConfig, value: ParamValue) -> tuple[str | None, s
     return value.external_code, value.version, value.code_source
 
 
-def build(params: Params, config: StudyConfig, reference=REFERENCE) -> Dataset:
+def load_dictionaries(config: StudyConfig, cards, reference=REFERENCE, ct_file=None):
+    """Bundled CT, or the release named in study_config.yaml (cached, fetched or --ct-file)."""
+    bundled = Dictionaries(reference)
+    if ct_file is None and (not config.ct_release or config.ct_release == bundled.release):
+        return bundled
+    release = config.ct_release or bundled.release
+    codelists = {c.codelist for c in cards.values() if c.codelist}
+    ct = ensure_ct(release, codelists, ct_file)
+    return Dictionaries(reference, ct.csv_path, release, tuple(ct.missing))
+
+
+def build(params: Params, config: StudyConfig, reference=REFERENCE, ct_file=None) -> Dataset:
     cards = {c.tsparmcd: c for c in load_cards(reference / "parameters.yaml")}
     profile = load_regulatory(reference / "fda-sdtcg-v6.3-clinical.json")
-    dictionaries = Dictionaries(reference)
+    dictionaries = load_dictionaries(config, cards, reference, ct_file)
     errors: list[Finding] = []
 
     def error(code: str, tsparmcd: str, message: str) -> None:
         errors.append(Finding(code, tsparmcd, message))
 
-    if config.ct_release and config.ct_release != dictionaries.release:
-        error("CT_RELEASE", "", f"config CT {config.ct_release} is not the pinned "
-              f"{dictionaries.release}")  # fmt: skip
     if config.studyid and params.studyid and config.studyid != params.studyid:
         error("STUDYID", "", "study_config.yaml and params.json give different STUDYID")
     studyid = config.studyid or params.studyid
@@ -215,6 +224,10 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE) -> Dataset:
                         reference=value.reference,
                         version=version,
                     )
+                except CodelistNotInRelease as exc:
+                    row.flag(str(exc))
+                    rows.append(row)
+                    continue
                 except CodeLookupError as exc:
                     error("CODE_LOOKUP", code, str(exc))
                     continue
@@ -242,10 +255,14 @@ def build(params: Params, config: StudyConfig, reference=REFERENCE) -> Dataset:
             row = Row(card.tsparmcd, card.tsparm, 1, None)
             if card.source == "config" and card.default:
                 row.tsval, row.status, row.rule = card.default, "default", "card default"
-                coded = dictionaries.code(card, card.default)
-                row.tsval, row.tsvalcd, row.tsvcdref, row.tsvcdver = (
-                    coded.tsval, coded.tsvalcd, coded.tsvcdref, coded.tsvcdver
-                )  # fmt: skip
+                try:
+                    coded = dictionaries.code(card, card.default)
+                except CodelistNotInRelease as exc:
+                    row.flag(str(exc))
+                else:
+                    row.tsval, row.tsvalcd, row.tsvcdref, row.tsvcdver = (
+                        coded.tsval, coded.tsvalcd, coded.tsvcdref, coded.tsvcdver
+                    )  # fmt: skip
             elif card.source == "config":
                 row.flag("Missing from study_config.yaml")
             else:
@@ -301,6 +318,8 @@ def qc_rows(rows: list[Row], cards, params: Params, dictionaries, errors: list[F
                 row.tsgrpid = DCUT_GROUP  # sdTCG p.76: GRPID relates DCUTDTC to DCUTDESC
     for row in rows:
         card = cards[row.tsparmcd]
+        if card.value_type in {"codelist", "yn"} and card.codelist in dictionaries.missing:
+            continue  # flagged above: the study's CT release has no such codelist
         if card.value_type in {"codelist", "yn"} and row.tsval:
             terms = {(t.code, t.value) for t in dictionaries.terms.get(card.codelist, [])}
             if not row.tsvalcd or not row.tsvcdref:

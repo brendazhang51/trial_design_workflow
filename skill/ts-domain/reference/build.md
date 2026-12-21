@@ -60,6 +60,26 @@ a protocol value for the same parameter. A missing config value for a Tier 1
 parameter is a FLAG row, except SDTMVER/SDTIGVER, which use the card defaults
 2.0/3.4. `dm_path` (deriving SSTDTC/ACTSUB from DM) is not implemented yet.
 
+## Other CT releases
+
+`ct_release` in `study_config.yaml` selects the CDISC SDTM CT release used for every
+TSVALCD and TSVCDVER. 2026-09-25 is bundled. For any other release the script:
+
+1. uses `~/.cache/ts-domain/ct/sdtm-ct-<release>.csv` if present and its sha256
+   still matches the manifest beside it;
+2. otherwise downloads the dated NCI EVS file
+   (`.../ftp1/CDISC/SDTM/Archive/SDTM Terminology <release>.txt`), or reads the
+   file given with `--ct-file` (a `.txt` or `.xlsx` NCI EVS/CDISC Library
+   terminology file whose name or content states the release);
+3. keeps only the codelists the cards use, caches the subset and a manifest
+   (source, hashes, how the release was verified).
+
+A codelist that the release does not have (e.g. a newer one) makes that
+parameter a FLAG row instead of failing the build. If the download fails (no
+network, firewall), the build stops with exit 2 and says where to get the file
+for `--ct-file`. `TS_DOMAIN_CACHE` moves the cache; `TS_DOMAIN_CT_URL` (a URL
+template with `{release}`) points to a company mirror. No model is involved.
+
 ## Output
 
 - **TS**: STUDYID, DOMAIN, TSSEQ, TSGRPID, TSPARMCD, TSPARM, TSVAL, TSVAL1…n,

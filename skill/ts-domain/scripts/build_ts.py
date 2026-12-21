@@ -24,6 +24,7 @@ from pathlib import Path
 from pydantic import ValidationError
 from ts_build import BuildError, Finding, build
 from ts_evidence import quote_findings
+from ts_fetch import CTFetchError
 from ts_inputs import load_config, load_params
 from ts_output import xlsx_bytes, xpt_bytes
 
@@ -37,13 +38,19 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--output", type=Path, required=True, help="Path of ts.xlsx")
     parser.add_argument("--xpt", action="store_true", help="Also write ts.xpt beside it")
+    parser.add_argument(
+        "--ct-file",
+        type=Path,
+        help="NCI EVS SDTM Terminology file (.txt/.xlsx) for study_config ct_release, "
+        "when it cannot be downloaded",
+    )
     args = parser.parse_args(argv)
     try:
         params, problems = load_params(args.params)
         findings = [Finding("INVALID_INPUT", code, message) for code, message in problems]
         findings += quote_findings(params, args.text.read_text(encoding="utf-8"))
         try:
-            dataset = build(params, load_config(args.config))
+            dataset = build(params, load_config(args.config), ct_file=args.ct_file)
         except BuildError as exc:
             findings += exc.findings
         if findings:
@@ -52,6 +59,9 @@ def main(argv: list[str] | None = None) -> int:
         transport = xpt_bytes(dataset) if args.xpt else None
     except BuildError as exc:
         print(json.dumps({"errors": [vars(f) for f in exc.findings]}, indent=2))
+        return 2
+    except CTFetchError as exc:
+        print(json.dumps({"errors": [{"code": "CT_RELEASE", "message": str(exc)}]}, indent=2))
         return 2
     except (ValidationError, ValueError) as exc:
         print(json.dumps({"errors": [{"code": "INVALID_INPUT", "message": str(exc)}]}))

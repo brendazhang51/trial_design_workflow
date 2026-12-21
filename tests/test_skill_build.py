@@ -167,7 +167,7 @@ def test_input_contract_errors():
     assert ("FORMAT", "AGEMIN") in errors(with_value("AGEMIN", tsval="18 years"))
     assert ("FORMAT", "SSTDTC") in errors(sstdtc="2026-02-30")
     assert ("DEFAULT", "SEXPOP") in errors(with_value("SEXPOP", tsval="F"))
-    assert ("CT_RELEASE", "") in errors(ct_release="2025-09-26")
+    # A non-bundled ct_release is fetched, not refused: see tests/test_skill_fetch.py.
     params = raw_params()
     params["values"].append(copy.deepcopy(params["values"][4]))  # second TPHASE
     assert ("NOT_MULTIPLE", "TPHASE") in errors(params)

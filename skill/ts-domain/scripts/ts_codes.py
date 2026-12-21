@@ -27,6 +27,10 @@ class CodeLookupError(ValueError):
     """A value cannot be coded from the pinned files; a validator failure."""
 
 
+class CodelistNotInRelease(CodeLookupError):
+    """The study's CT release predates this codelist; the row is flagged, not failed."""
+
+
 @dataclass(frozen=True)
 class Term:
     codelist: str
@@ -50,11 +54,21 @@ def normalise(text: str) -> str:
 
 
 class Dictionaries:
-    def __init__(self, reference: Path = REFERENCE):
+    def __init__(
+        self,
+        reference: Path = REFERENCE,
+        ct_csv: Path | None = None,
+        release: str | None = None,
+        missing: tuple[str, ...] = (),
+    ):
+        """Bundled CT by default; a cached subset of another release when ct_csv is given."""
         sources = json.loads((reference / "sources.json").read_text(encoding="utf-8"))
-        self.release = sources["ct"]["release"]
+        self.bundled_release = sources["ct"]["release"]
+        self.release = release or self.bundled_release
+        self.missing = set(missing)
         self.terms: dict[str, list[Term]] = {}
-        with (reference / sources["ct"]["file"]).open(encoding="utf-8", newline="") as f:
+        ct_path = ct_csv or reference / sources["ct"]["file"]
+        with ct_path.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 synonyms = tuple(s.strip() for s in row["synonyms"].split(";") if s.strip())
                 term = Term(row["codelist"], row["code"], row["submission_value"], synonyms)
@@ -69,6 +83,8 @@ class Dictionaries:
         self.dictnam = {t.value for t in self.terms["C66788"]}
 
     def lookup(self, codelist: str, value: str) -> tuple[Term, str]:
+        if codelist in self.missing:
+            raise CodelistNotInRelease(f"codelist {codelist} is not in CT {self.release}")
         if codelist not in self.terms:
             raise CodeLookupError(f"codelist {codelist} is not in the pinned CT subset")
         terms = self.terms[codelist]
