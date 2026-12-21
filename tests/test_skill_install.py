@@ -85,7 +85,44 @@ def test_build_command_passes_the_protocol_text():
 def test_skill_instructions_do_not_depend_on_the_repository():
     text = (SKILL / "SKILL.md").read_text()
     assert "skill/ts-domain" not in text
-    commands = re.findall(
-        r'uv run --locked --script "\$\{CLAUDE_SKILL_DIR\}/scripts/(\w+\.py)"', text
-    )
+    commands = re.findall(r'uv run --locked --script "<skill_dir>/scripts/(\w+\.py)"', text)
     assert sorted(commands) == sorted(USER_SCRIPTS)
+
+
+def test_requirements_file_pins_the_locked_versions():
+    locked = {}
+    for script in USER_SCRIPTS:
+        lock = tomllib.loads((SKILL / "scripts" / f"{script}.lock").read_text())
+        locked |= {p["name"]: p["version"] for p in lock["package"]}
+    lines = (SKILL / "scripts/requirements.txt").read_text().splitlines()
+    pins = dict(line.split("==") for line in lines if not line.startswith("#"))
+    assert pins == locked
+
+
+def test_skill_names_no_host():
+    """The folder is a plain Agent Skill: no host's name, tools, paths or variables."""
+    kinds = {".md", ".py", ".yaml", ".json", ".txt", ".lock"}
+    files = [p for p in SKILL.rglob("*") if p.suffix in kinds]
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        assert not re.search(r"claude|codex|chatgpt|AskUserQuestion", text, re.I), path
+    front = (SKILL / "SKILL.md").read_text().split("---")[1]
+    assert set(re.findall(r"^([\w-]+):", front, re.M)) == {"name", "description"}
+
+
+def test_skill_runs_with_plain_python(installed, tmp_path):
+    """No uv: a new virtual environment with requirements.txt."""
+    venv = tmp_path / "venv"
+    requirements = installed / "scripts/requirements.txt"
+    for command in (["venv", "-q", venv], ["pip", "install", "-q", "-p", venv, "-r", requirements]):
+        subprocess.run(["uv", *map(str, command)], check=True, cwd=tmp_path)
+    python = next(p for p in (venv / "bin/python", venv / "Scripts/python.exe") if p.exists())
+    command = [python, installed / "scripts/build_ts.py", "--output", "plain/ts.xlsx"]
+    for name in ("params.json", "protocol.txt", "study_config.yaml"):
+        option = {"params.json": "--params", "protocol.txt": "--text"}.get(name, "--config")
+        command += [option, STUDY / name]
+    env = {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "PYTHONPATH")}
+    result = subprocess.run(
+        [str(c) for c in command], cwd=tmp_path, env=env, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr + result.stdout

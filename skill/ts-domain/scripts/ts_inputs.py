@@ -1,6 +1,6 @@
 """Inputs to build_ts.py: the model's params.json and the optional study_config.yaml.
 
-params.json holds one entry per TS value Claude chose, with its evidence.
+params.json holds one entry per TS value the agent chose, with its evidence.
 study_config.yaml holds study-level values a protocol cannot give (skill plan §7).
 """
 
@@ -67,7 +67,7 @@ class Params(Model):
     schema_version: Literal["1"]
     studyid: str | None = Field(default=None, pattern=TEXT)
     protocol: str | None = Field(default=None, description="Protocol file name")
-    arms: list[str] = Field(default_factory=list, description="Planned arms Claude listed")
+    arms: list[str] = Field(default_factory=list, description="Planned arms the agent listed")
     values: list[ParamValue]
 
 
