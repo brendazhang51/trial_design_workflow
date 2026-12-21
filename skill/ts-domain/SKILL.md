@@ -71,8 +71,9 @@ installed (no network), say so and stop.
    rebuilding. For `QUOTE_NOT_FOUND`, copy the sentence again from protocol.txt; if
    the protocol does not say it, the value has no evidence, so drop the quote and
    flag the row. Never pick an unrelated sentence just to pass.
-8. **Report** the lines the build printed: rows written, CT release, Tier 1 coverage,
-   quotes verified, flags. Then list each flag (parameter and reason) in one line each.
+8. **Report** the lines the build printed: rows written, CT release, sources, Tier 1
+   coverage, quotes verified, flags. Then list each flag (parameter and reason), and each
+   `Registry check` note, in one line each.
 
 ## Decision policy
 
