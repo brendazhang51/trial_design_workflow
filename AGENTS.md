@@ -50,6 +50,8 @@ compliant.
 - 2026-12-21: `study_config.yaml` is written only by `make_config.py`; the user answers one
   round of questions (`reference/intake.yaml`). PIPIND/PDPSTIND stay flagged: no source
   gives a rule for adult studies.
+- 2026-12-21: no online lookup of any dictionary. UNII, SNOMED CT and MED-RT codes come from
+  lists the user uploads or `external_codes`; `params.json` never carries a code.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 
@@ -57,7 +59,7 @@ compliant.
 
 **Codes come from files, never from memory.** Every TSVALCD, TSVCDREF and TSVCDVER
 is attached by a script from a pinned, hashed file, or comes from
-`study_config.yaml` / an exact-name lookup whose source is recorded. A value that
+`study_config.yaml` / a code list the user uploaded. A value that
 cannot be coded is a validator failure or a flagged row, never a guess. No fuzzy
 matching for codes. This also applies to examples in docs, cards and templates:
 verify every CT term or code against the pinned files before writing it.

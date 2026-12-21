@@ -61,6 +61,7 @@ repository environment.
 | `ts_inputs.py`, `ts_build.py`, `ts_output.py` | Input models; rows, rules and QC; workbook and XPT writers |
 | `ts_evidence.py` | Checks every quote and its page against `protocol.txt` |
 | `ts_ct.py` | Reads the CT file the user uploads, for a release that is not bundled |
+| `ts_lists.py` | Reads the SNOMED CT, UNII and MED-RT lists the user uploads |
 | `ts_codes.py` | Attaches TSVALCD, TSVCDREF and TSVCDVER from the pinned files |
 | `ts_reference.py`, `check_reference.py` | Reference-data models and the offline reference check |
 | `build_ct_subset.py` | Rebuilds the CT subset and country list from local sources |

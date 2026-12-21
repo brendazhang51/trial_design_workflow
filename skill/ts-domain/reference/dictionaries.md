@@ -40,9 +40,9 @@ General rules from the IG:
 | FCNTRY | alpha-3 (`USA`) | blank | `ISO 3166` | blank | IG p.421 rows 33–35; DICTNAM C209537 |
 | REGID | registry ID | **the ID repeated** | registry name (`ClinicalTrials.gov`, `EudraCT`, …) | blank | IG p.420 rows 26–27; IG p.419 Assumption 18 |
 | SPONSOR | sponsor name | DUNS number (config) | `D-U-N-S NUMBER` | blank | IG p.420 row 22 |
-| TRT, COMPTRT, CURTRT | substance name | UNII (config or exact verified lookup) | `UNII` | blank | IG p.420 rows 18, 23; TCG p.48 (§6.1.5) |
-| INDIC, TDIGRP | condition term | SNOMED CT concept ID | `SNOMED` | SNOMED release used | IG p.420 rows 11–12, p.421 Example 2; TCG p.50 (§6.1.8) |
-| PCLAS | class name | MED-RT code | `MED-RT` | blank | IG p.421 row 32; TCG p.49 (§6.1.7) |
+| TRT, COMPTRT, CURTRT | substance name | UNII (user's list or config) | `UNII` | blank | IG p.420 rows 18, 23; TCG p.48 (§6.1.5) |
+| INDIC, TDIGRP | condition term | SNOMED CT concept ID (user's list or config) | `SNOMED` | SNOMED release used | IG p.420 rows 11–12, p.421 Example 2; TCG p.50 (§6.1.8) |
+| PCLAS | class name | MED-RT code (user's list or config) | `MED-RT` | blank | IG p.421 row 32; TCG p.49 (§6.1.7) |
 | EGLEADPR, EGRDMETH | text | blank, flagged | blank | blank | No codetable codelist |
 | PLANSUB, ACTSUB, NARMS, NCOHORT, RANDQT, DOSE | number | blank | blank | blank | IG p.420 rows 5, 24; p.421 rows 40, 45 |
 | TITLE, OBJPRIM, OBJSEC, OUTMS*, STOPRULE, STRATFCT, DCUTDESC | text (split > 200) | blank | blank | blank | IG p.420–421; IG p.418 Assumption 4 |
@@ -72,6 +72,7 @@ Other differences from the plan's §6 table:
   (2008) was replaced because it lacked TWN, SSD, CUW, SXM and BES.
 - **SPREFID**: TCG p.51 says SPREFID is not in TSPARMCD CT; CT 2026-09-25 has it
   (C135009). The tier profile uses the CT label.
-- **External codes** (UNII, SNOMED, MED-RT, DUNS): the script checks only their
-  shape. The shapes follow the IG examples (`6CW7F3G59X`, `352818000`,
+- **External codes** (UNII, SNOMED, MED-RT, DUNS): they come from files or answers the
+  user gives, never an online lookup (user decision 2026-12-21). The script checks only
+  their shape. The shapes follow the IG examples (`6CW7F3G59X`, `352818000`,
   `N0000175753`, `123456789`). A missing code leaves TSVALCD blank and flags the row.

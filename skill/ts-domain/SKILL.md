@@ -88,8 +88,7 @@ Decide; don't ask. For each value use the first that applies:
 4. **Flag** → `status: flag` with `flag_reason`, only when:
    - two protocol statements conflict (use the synopsis value and flag);
    - a value the protocol should give cannot be found;
-   - an external code (UNII, SNOMED, MED-RT) is not in the config and cannot be
-     verified by an exact lookup.
+   - no term in the user's SNOMED list fits the protocol's condition.
 
 Tier 2 parameters are included only when their condition holds (FDA note on the
 card: e.g. INTMODEL when STYPE = INTERVENTIONAL, ECG parameters only for QTc studies).
@@ -103,10 +102,12 @@ card: e.g. INTMODEL when STYPE = INTERVENTIONAL, ECG parameters only for QTc stu
   (e.g. `QW` is not a CT term). When two terms fit, take the one whose preferred term
   matches the protocol's words: "once weekly" is `1 TIME PER WEEK` (Once Weekly), "every
   week" or "weekly" is `EVERY WEEK` (Weekly).
-- External codes come from `study_config.yaml` `external_codes` or `sponsor_duns`.
-  Only if web access is available may you look up a UNII, SNOMED CT or MED-RT code
-  by **exact name match**, and then give `external_code` and `code_source` (the
-  URL). Otherwise leave the code out; the row is flagged.
+- UNII, SNOMED CT and MED-RT codes come only from the user: a list file given to
+  `make_config.py` (`--snomed-file`, `--unii-file`, `--medrt-file`) or `external_codes`
+  in an existing config. Never look a code up online or recall one, and never put one in
+  `params.json`. A term without a code is flagged by the script.
+- With a SNOMED list, search it for INDIC and TDIGRP. Use a listed term as `tsval` only
+  when that term's words are in your protocol quote; otherwise keep the protocol's words.
 - Placebo comparator: COMPTRT `PLACEBO` with no code.
 - `TSVALNF` only as the cards say: AGEMAX `PINF` when there is no upper age limit;
   INDIC `NA` for a healthy-volunteer study without an indication.

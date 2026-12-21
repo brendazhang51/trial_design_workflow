@@ -89,7 +89,7 @@
   codelist: null
   dictionary: UNII
   guidance: 'Each comparator named in the design, one row each. Active comparator: substance
-    name, with its UNII from config or an exact lookup. Placebo: PLACEBO with no code (user
+    name, with its UNII from the uploaded code list or config. Placebo: PLACEBO with no code (user
     decision D1, 2026-12-16).'
   default: null
   multiple: true
@@ -604,7 +604,7 @@
   codelist: null
   dictionary: UNII
   guidance: Background therapy subjects continue during the study (when ADDON = Y), one row
-    per substance, with UNII from config or an exact lookup.
+    per substance, with UNII from the uploaded code list or config.
   default: null
   multiple: true
 - tsparmcd: EGBLIND
@@ -748,7 +748,7 @@
   codelist: null
   dictionary: SNOMED
   guidance: 'Condition the treatment is intended to treat or prevent, one row each, with SNOMED
-    CT code from config or an exact lookup. Healthy-volunteer study with no indication: TSVALNF
+    CT code from the uploaded code list or config. Healthy-volunteer study with no indication: TSVALNF
     NA (SDTMIG Assumption 17).'
   default: null
   multiple: true
@@ -819,7 +819,7 @@
   codelist: null
   dictionary: MED-RT
   guidance: Established pharmacologic class of each investigational product, with its MED-RT
-    code from config or an exact lookup (sdTCG section 6.1.7). Leave out if no class is established.
+    code from the uploaded code list or config (sdTCG section 6.1.7). Leave out if no class is established.
   default: null
   multiple: true
 - tsparmcd: RANDQT
@@ -902,8 +902,7 @@
   value_type: external
   codelist: null
   dictionary: SNOMED
-  guidance: Diagnosis subjects must have (when HLTSUBJI = N), with SNOMED CT code from config
-    or an exact lookup.
+  guidance: Diagnosis subjects must have (when HLTSUBJI = N), with SNOMED CT code from the uploaded code list or config.
   default: null
   multiple: true
 - tsparmcd: TRT
@@ -917,8 +916,7 @@
   value_type: external
   codelist: null
   dictionary: UNII
-  guidance: Each investigational product, one row per active moiety, with UNII from config
-    or an exact lookup (sdTCG section 6.1.5).
+  guidance: Each investigational product, one row per active moiety, with UNII from the uploaded code list or config (sdTCG section 6.1.5).
   default: null
   multiple: true
 - tsparmcd: DOSE

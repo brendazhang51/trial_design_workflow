@@ -24,6 +24,10 @@ tier3: [DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP]   # sponsor-elected Tier 3 pa
 external_codes: {}       # codes you have verified; format as in SDTMIG v3.4 TS Example 1 (p.420):
 #   TRT: [{tsval: Gabapentin, code: 6CW7F3G59X}]
 #   INDIC: [{tsval: Tonic-Clonic Epilepsy (Disorder), code: "352818000", version: "2011-03"}]
+snomed_file: null        # SNOMED CT list for INDIC/TDIGRP: columns term, concept ID, version
+snomed_version: null     # only when that file has no version column
+unii_file: null          # UNII list for TRT/COMPTRT/CURTRT: columns term, code
+medrt_file: null         # MED-RT list for PCLAS: columns term, code
 dm_path: null            # not implemented yet
 registry_file: null      # registry.json, from registry.py
 file_sha256: {}          # hash of each file above; the build stops if one changed
