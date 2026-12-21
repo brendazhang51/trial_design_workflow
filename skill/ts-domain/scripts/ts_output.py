@@ -108,6 +108,9 @@ def xlsx_bytes(dataset: Dataset) -> bytes:
     ordered = sorted(dataset.rows, key=lambda r: r.status != "FLAG")
     for index, row in enumerate(ordered, start=2):
         write_text(sheet, index, notes(row))
+    if dataset.ct:  # last row: about the run, not a TS row
+        about = [None, None, "info", None, None, f"Codes from {dataset.ct}", None]
+        write_text(sheet, len(ordered) + 2, about)
         if row.status == "FLAG":
             for cell in sheet[index]:
                 cell.fill = FLAG_FILL

@@ -123,8 +123,8 @@ def test_whitespace_is_trimmed_at_input_and_rejected_in_rows():
     params = Params.model_validate(with_value("TBLIND", tsval=" DOUBLE BLIND\n"))
     assert [v.tsval for v in params.values if v.tsparmcd == "TBLIND"] == ["DOUBLE BLIND"]
     found: list[Finding] = []
-    rows = [Row("TBLIND", "Trial Blinding Schema ", 1, "DOUBLE BLIND", tsvalcd="C15228",
-                tsvcdref="CDISC CT")]  # fmt: skip
+    rows = [Row("TBLIND", "Trial Blinding Schema", 1, "DOUBLE BLIND", tsvalcd="C15228",
+                tsvcdref="CDISC CT", tsgrpid="A ")]  # fmt: skip
     qc_rows(rows, CARDS, Params(schema_version="1", values=[]), Dictionaries(), found)
     assert [f.code for f in found] == ["WHITESPACE"]
 
@@ -167,7 +167,7 @@ def test_input_contract_errors():
     assert ("FORMAT", "AGEMIN") in errors(with_value("AGEMIN", tsval="18 years"))
     assert ("FORMAT", "SSTDTC") in errors(sstdtc="2026-02-30")
     assert ("DEFAULT", "SEXPOP") in errors(with_value("SEXPOP", tsval="F"))
-    assert ("CT_RELEASE", "") in errors(ct_release="2025-09-26")
+    assert ("CT_RELEASE", "") in errors(ct_release="2025-09-26")  # no file given for it
     params = raw_params()
     params["values"].append(copy.deepcopy(params["values"][4]))  # second TPHASE
     assert ("NOT_MULTIPLE", "TPHASE") in errors(params)
