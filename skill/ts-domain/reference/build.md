@@ -9,8 +9,8 @@ uv run --locked --script <skill>/scripts/build_ts.py \
 `<skill>` is the skill's folder: `skill/ts-domain` in the repository, or
 `~/.claude/skills/ts-domain` when installed.
 
-Exit 0 writes `ts.xlsx` (and `ts.xpt` with `--xpt`) and prints four lines: rows
-written, Tier 1 coverage, quotes verified and the number of flags. Exit 2 prints
+Exit 0 writes `ts.xlsx` (and `ts.xpt` with `--xpt`) and prints rows written,
+the CT release used, Tier 1 coverage, quotes verified and the number of flags. Exit 2 prints
 every input, quote and QC error as JSON and writes nothing. Re-running on the same files gives byte-identical output.
 
 ## params.json (written by Claude)
@@ -54,7 +54,7 @@ every input, quote and QC error as JSON and writes nothing. Re-running on the sa
 
 Values a protocol cannot give: `studyid`, `sponsor_duns`, `regid`,
 `fcntry`, `sstdtc`, `sendtc`, `dcutdtc`, `dcutdesc`, `actsub`, `ongosind`, `pipind`,
-`pdpstind`, `sdtmver`, `sdtigver`, `sprefid`, `ctaug`, `fdatchsp`, `ct_release`,
+`pdpstind`, `sdtmver`, `sdtigver`, `sprefid`, `ctaug`, `fdatchsp`, `ct_release`, `ct_file`,
 `tier3` (elected Tier 3 parameters) and `external_codes`. A config value replaces
 a protocol value for the same parameter. A missing config value for a Tier 1
 parameter is a FLAG row, except SDTMVER/SDTIGVER, which use the card defaults
@@ -62,23 +62,20 @@ parameter is a FLAG row, except SDTMVER/SDTIGVER, which use the card defaults
 
 ## Other CT releases
 
-`ct_release` in `study_config.yaml` selects the CDISC SDTM CT release used for every
-TSVALCD and TSVCDVER. 2026-09-25 is bundled. For any other release the script:
+CT 2026-09-25 is bundled and used when no CT file is given. For any other release,
+give the study's CDISC SDTM Terminology file (NCI EVS or CDISC Library, `.txt` or
+`.xlsx`) as `ct_file` in `study_config.yaml` (a path from the config's folder) or with
+`--ct-file`. The skill never downloads CT.
 
-1. uses `~/.cache/ts-domain/ct/sdtm-ct-<release>.csv` if present and its sha256
-   still matches the manifest beside it;
-2. otherwise downloads the dated NCI EVS file
-   (`.../ftp1/CDISC/SDTM/Archive/SDTM Terminology <release>.txt`), or reads the
-   file given with `--ct-file` (a `.txt` or `.xlsx` NCI EVS/CDISC Library
-   terminology file whose name or content states the release);
-3. keeps only the codelists the cards use, caches the subset and a manifest
-   (source, hashes, how the release was verified).
-
-A codelist that the release does not have (e.g. a newer one) makes that
-parameter a FLAG row instead of failing the build. If the download fails (no
-network, firewall), the build stops with exit 2 and says where to get the file
-for `--ct-file`. `TS_DOMAIN_CACHE` moves the cache; `TS_DOMAIN_CT_URL` (a URL
-template with `{release}`) points to a company mirror. No model is involved.
+- The release is read from the file ("SDTM CT 2026-09-25"), else from a date in its
+  name, else from `ct_release`. A `ct_release` that contradicts the file stops the
+  build (`CT_RELEASE`), as does a file that is not one SDTM CT release.
+- Every TSVALCD, CT TSVCDVER and TSPARM comes from that file. The build writes the
+  codelists it used to `ct/sdtm-ct-<release>.csv` beside `ts.xlsx`, with a `.json`
+  manifest holding the file's name, SHA-256 and how its release is known.
+- A codelist, TSPARMCD or TSVCDREF name that the release does not have makes the row a
+  FLAG. A value missing from a codelist the release does have is still an error.
+- Response codelists per parameter and the FDA tiers stay as pinned in the skill.
 
 ## Output
 
@@ -99,7 +96,7 @@ parameter's own codelist; code supplied for a CT parameter; malformed external
 code; invalid ISO 8601 date or duration; non-numeric
 count; TSVALNF without a rule; default that differs from the card; several
 rows for a single-row parameter; duplicate values; NARMS ≠ number of arms; CT
-release in config ≠ pinned release; missing STUDYID; text over 200 characters
+file unusable or not the configured release; missing STUDYID; text over 200 characters
 with no word boundary.
 
 FLAG rows are written: a Tier 1 parameter not supplied; a config value missing;

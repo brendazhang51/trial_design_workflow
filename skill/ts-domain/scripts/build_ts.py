@@ -23,8 +23,8 @@ from pathlib import Path
 
 from pydantic import ValidationError
 from ts_build import BuildError, Finding, build
+from ts_ct import write_subset
 from ts_evidence import quote_findings
-from ts_fetch import CTFetchError
 from ts_inputs import load_config, load_params
 from ts_output import xlsx_bytes, xpt_bytes
 
@@ -41,8 +41,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--ct-file",
         type=Path,
-        help="NCI EVS SDTM Terminology file (.txt/.xlsx) for study_config ct_release, "
-        "when it cannot be downloaded",
+        help="CDISC SDTM Terminology file (.txt or .xlsx) of the study's CT release; "
+        "replaces ct_file in the config",
     )
     args = parser.parse_args(argv)
     try:
@@ -60,17 +60,17 @@ def main(argv: list[str] | None = None) -> int:
     except BuildError as exc:
         print(json.dumps({"errors": [vars(f) for f in exc.findings]}, indent=2))
         return 2
-    except CTFetchError as exc:
-        print(json.dumps({"errors": [{"code": "CT_RELEASE", "message": str(exc)}]}, indent=2))
-        return 2
     except (ValidationError, ValueError) as exc:
         print(json.dumps({"errors": [{"code": "INVALID_INPUT", "message": str(exc)}]}))
         return 2
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(workbook)
+    if dataset.ct_subset:
+        write_subset(dataset.ct_subset, args.output.parent / "ct")
     if transport is not None:
         args.output.with_suffix(".xpt").write_bytes(transport)
     print(f"Rows written: {len(dataset.rows)} -> {args.output}")
+    print(f"Codes from {dataset.ct}")
     print(f"Tier 1 coverage: {dataset.tier1_covered}/{dataset.tier1_total}")
     quotes = sum(value.quote is not None for value in params.values)
     print(f"Quotes verified: {quotes}/{quotes} found in the protocol text on the cited page")

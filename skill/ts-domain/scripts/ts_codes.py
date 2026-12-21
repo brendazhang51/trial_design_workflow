@@ -8,9 +8,10 @@ There is no fuzzy matching. Routing follows reference/dictionaries.md.
 import csv
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
+from ts_ct import CTSubset
 from ts_reference import REFERENCE, ParameterCard
 
 PLACEBO = "PLACEBO"
@@ -28,7 +29,7 @@ class CodeLookupError(ValueError):
 
 
 class CodelistNotInRelease(CodeLookupError):
-    """The study's CT release predates this codelist; the row is flagged, not failed."""
+    """The study's CT release does not have this codelist; the row is flagged, not failed."""
 
 
 @dataclass(frozen=True)
@@ -57,22 +58,25 @@ class Dictionaries:
     def __init__(
         self,
         reference: Path = REFERENCE,
-        ct_csv: Path | None = None,
-        release: str | None = None,
-        missing: tuple[str, ...] = (),
+        ct: CTSubset | None = None,
     ):
-        """Bundled CT by default; a cached subset of another release when ct_csv is given."""
+        """The bundled CT, or the release read from the user's CT file."""
         sources = json.loads((reference / "sources.json").read_text(encoding="utf-8"))
-        self.bundled_release = sources["ct"]["release"]
-        self.release = release or self.bundled_release
-        self.missing = set(missing)
+        with (reference / sources["ct"]["file"]).open(encoding="utf-8", newline="") as f:
+            bundled = list(csv.DictReader(f))
+        self.subset = ct
+        self.release = ct.release if ct else sources["ct"]["release"]
+        self.missing = set(ct.missing) if ct else set()
+        self.origin = (
+            f"{ct.manifest['source_filename']}, {ct.manifest['release_source']}"
+            if ct
+            else "bundled with the skill; no CT file was given"
+        )
         self.terms: dict[str, list[Term]] = {}
-        ct_path = ct_csv or reference / sources["ct"]["file"]
-        with ct_path.open(encoding="utf-8", newline="") as f:
-            for row in csv.DictReader(f):
-                synonyms = tuple(s.strip() for s in row["synonyms"].split(";") if s.strip())
-                term = Term(row["codelist"], row["code"], row["submission_value"], synonyms)
-                self.terms.setdefault(row["codelist"], []).append(term)
+        for row in ct.rows if ct else bundled:
+            synonyms = tuple(s.strip() for s in row["synonyms"].split(";") if s.strip())
+            term = Term(row["codelist"], row["code"], row["submission_value"], synonyms)
+            self.terms.setdefault(row["codelist"], []).append(term)
         with (reference / sources["countries"]["file"]).open(encoding="utf-8") as f:
             self.countries = {
                 r["alpha3"]: tuple(
@@ -81,6 +85,12 @@ class Dictionaries:
                 for r in csv.DictReader(f)
             }
         self.dictnam = {t.value for t in self.terms["C66788"]}
+        # DICTNAM is extensible: a name only the bundled release has is kept and flagged.
+        self.known_names = self.dictnam | {
+            r["submission_value"] for r in bundled if r["codelist"] == "C66788"
+        }
+        names = {t.code: t.value for t in self.terms["C67152"]}
+        self.labels = {t.value: names[t.code] for t in self.terms["C66738"] if t.code in names}
 
     def lookup(self, codelist: str, value: str) -> tuple[Term, str]:
         if codelist in self.missing:
@@ -120,11 +130,20 @@ class Dictionaries:
         raise CodeLookupError(f"{value!r} is not in the pinned ISO 3166 alpha-3 list")
 
     def dictionary_name(self, name: str) -> str:
-        if name not in self.dictnam:
+        if name not in self.known_names:
             raise CodeLookupError(f"{name!r} is not a DICTNAM (C66788) term")
         return name
 
-    def code(
+    def code(self, card: ParameterCard, value: str, **options) -> Coded:
+        """Code one TSVAL for a card; flag a TSVCDREF the study's CT release does not list."""
+        coded = self.route(card, value, **options)
+        name = coded.tsvcdref
+        if name in (None, ISO_8601) or name in self.dictnam:
+            return coded
+        reason = f"TSVCDREF {name} is not in DICTNAM of CT {self.release}; confirm"
+        return replace(coded, flags=(*coded.flags, reason))
+
+    def route(
         self,
         card: ParameterCard,
         value: str,
@@ -133,7 +152,7 @@ class Dictionaries:
         reference: str | None = None,
         version: str | None = None,
     ) -> Coded:
-        """Code one TSVAL for a card. External codes must come from config or a verified lookup."""
+        """External codes must come from config or a verified lookup."""
         kind = card.value_type
         if kind in {"codelist", "yn"}:
             term, match = self.lookup(card.codelist, value)

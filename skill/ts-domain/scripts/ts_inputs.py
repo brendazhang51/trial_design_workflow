@@ -95,7 +95,8 @@ class StudyConfig(Model):
     sprefid: str | None = None
     ctaug: list[str] = Field(default_factory=list)
     fdatchsp: list[str] = Field(default_factory=list)
-    ct_release: str | None = None
+    ct_release: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    ct_file: Path | None = None
     tier3: list[str] = Field(default_factory=list)
     external_codes: dict[str, list[ExternalCode]] = Field(default_factory=dict)
     dm_path: None = Field(default=None, description="DM derivation is not implemented yet")
@@ -156,4 +157,6 @@ def load_config(path: Path | None) -> StudyConfig:
     for key in ("sdtmver", "sdtigver"):
         if isinstance(raw.get(key), float | int):
             raise ValueError(f"{key} must be quoted text, e.g. '2.0'")
+    if raw.get("ct_file"):  # relative to the config file, so a study folder can move
+        raw["ct_file"] = path.parent / raw["ct_file"]
     return StudyConfig.model_validate(raw)

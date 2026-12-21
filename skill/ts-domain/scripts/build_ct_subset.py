@@ -17,9 +17,9 @@ import json
 import re
 from pathlib import Path
 
+from ts_ct import CT_COLUMNS, STRUCTURAL
 from ts_reference import REFERENCE, load_cards, read_nci_terminology, sha256_file
 
-STRUCTURAL = {"C66738": "TSPARMCD", "C67152": "TSPARM", "C66788": "DICTNAM"}
 ISO_CODES_URL = (
     "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-1.json"
 )
@@ -29,15 +29,6 @@ COUNTRY_KEYS = {
     "common_name": "common_name",
     "official_name": "official_name",
 }
-CT_COLUMNS = [
-    "codelist",
-    "codelist_name",
-    "extensible",
-    "code",
-    "submission_value",
-    "synonyms",
-    "preferred_term",
-]
 
 
 def ct_rows(path: Path, codelists: set[str]):

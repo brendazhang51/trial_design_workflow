@@ -43,6 +43,7 @@ def counts_from_notes(path: Path, label: str, config: str) -> dict:
     from openpyxl import load_workbook
 
     rows = list(load_workbook(path, read_only=True)["Notes"].iter_rows(min_row=2, values_only=True))
+    rows = [row for row in rows if row[0]]  # the last row describes the run, not a parameter
     statuses = Counter(row[2] for row in rows)
     causes = Counter(cause(row[6]) for row in rows if row[2] == "FLAG")
     return {

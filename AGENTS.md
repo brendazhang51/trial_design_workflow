@@ -14,7 +14,8 @@ compliant.
 
 ## Scope
 
-- TS only, SDTMIG v3.4 with SDTM 2.0, CDISC CT 2026-09-25.
+- TS only, SDTMIG v3.4 with SDTM 2.0. CDISC CT 2026-09-25 is bundled; any other published
+  SDTM CT release comes from a file the user uploads.
 - One regulatory profile: FDA sdTCG v6.3 Appendix B (Tier 1 = "Y", Tier 2 =
   "Conditional"). Tier 3 parameters only when the sponsor elects them.
 - Out of scope unless the user expands it: TA/TE/TV/TI and other domains,
@@ -37,6 +38,8 @@ compliant.
   to `~/.claude/skills/`. The two user-facing scripts carry their own locked dependencies.
 - 2026-12-17: the build must enforce quotes: `build_ts.py --text protocol.txt` is
   required, and a quote not in the protocol stops the build.
+- 2026-12-21: other CT releases (and SNOMED codelists) are uploaded by the user, never
+  downloaded by the skill. Published CDISC releases only, no sponsor-added terms.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 

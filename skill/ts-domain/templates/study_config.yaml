@@ -17,8 +17,8 @@ sdtigver: "3.4"          # SDTMIG version (user decision 2026-12-16)
 sprefid: null            # sponsor study reference ID, only if it differs from studyid
 ctaug: []                # CDISC TA user guides used, exact CT terms
 fdatchsp: []             # FDA technical specifications used, exact CT terms
-ct_release: 2026-09-25   # CDISC SDTM CT release of this study (match define.xml); the
-#   skill bundles 2026-09-25 and downloads + caches any other release (see build.md)
+ct_release: 2026-09-25   # CDISC SDTM CT release of this study (match define.xml)
+ct_file: null            # SDTM Terminology file (.txt/.xlsx) of any other release, path from here
 tier3: [DOSE, DOSU, DOSFRQ, ROUTE, RANDOM, TINDTP]   # sponsor-elected Tier 3 parameters
 external_codes: {}       # codes you have verified; format as in SDTMIG v3.4 TS Example 1 (p.420):
 #   TRT: [{tsval: Gabapentin, code: 6CW7F3G59X}]
