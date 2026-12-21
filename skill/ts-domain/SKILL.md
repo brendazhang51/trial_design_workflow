@@ -35,6 +35,8 @@ installed (no network), say so and stop.
 1. **Text.** `uv run --locked --script "<skill_dir>/scripts/protocol_text.py" --pdf "<protocol.pdf>" --output "<out>/protocol.txt"`.
    Each page starts with `=== PDF page n (printed p) ===`. Cite the printed page
    when there is one, otherwise `PDF n`.
+   Then, when the protocol gives an NCT number, read its public record:
+   `uv run --locked --script "<skill_dir>/scripts/registry.py" --nct <NCT number> --out "<out>/registry.json"`.
 2. **Read by section.** Use the table of contents and `reference/sections.md` to
    find the synopsis, objectives/endpoints, design, eligibility, treatment and
    statistics sections. Read those, not the whole protocol.

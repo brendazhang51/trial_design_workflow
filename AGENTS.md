@@ -45,6 +45,8 @@ compliant.
   flagged.
 - 2026-12-21: the skill folder is host-neutral (Claude Code, Codex CLI, ChatGPT desktop):
   no host names, tools, paths or variables in it, and it runs without uv.
+- 2026-12-21: ClinicalTrials.gov is the skill's only network source. The protocol stays
+  the source for design facts; a registry difference is a note, never an override.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 
@@ -77,8 +79,9 @@ terminology snapshot; add a new release and select it explicitly.
 
 **Data stays local.** Never commit protocols, extracted protocol text, licensed
 standards, run outputs, secrets or identifiable study data. Use synthetic inputs in
-tests. Send nothing from a protocol to a remote service; an external-code lookup may
-send only the public substance or condition name.
+tests. Send nothing from a protocol to a remote service, with two exceptions: `registry.py`
+sends the public NCT number to ClinicalTrials.gov, and the sponsor's protocol ID only
+after the user agrees (an unregistered study's ID may be confidential).
 
 **Evaluation discipline.** Study A (NCT04074161) is the development case. Study B
 (NCT03841357) is held out: do not run on it unless the user reclassifies it.
