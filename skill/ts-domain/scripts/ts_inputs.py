@@ -17,6 +17,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+from ts_reference import sha256_file
 
 TEXT = r"^\S(.*\S)?$"  # no leading/trailing whitespace, not whitespace-only
 
@@ -77,10 +78,20 @@ class ExternalCode(Model):
     version: str | None = None
 
 
+class RegistryId(Model):
+    id: str = Field(pattern=TEXT)
+    reference: str | None = Field(default=None, description="DICTNAM name; not needed for NCT")
+
+    @model_validator(mode="before")
+    @classmethod
+    def plain_id(cls, value):
+        return {"id": value} if isinstance(value, str) else value
+
+
 class StudyConfig(Model):
     studyid: str | None = Field(default=None, pattern=TEXT)
     sponsor_duns: str | None = None
-    regid: list[str] = Field(default_factory=list)
+    regid: list[RegistryId] = Field(default_factory=list)
     fcntry: list[str] = Field(default_factory=list)
     sstdtc: str | None = None
     sendtc: str | None = None
@@ -100,7 +111,15 @@ class StudyConfig(Model):
     tier3: list[str] = Field(default_factory=list)
     external_codes: dict[str, list[ExternalCode]] = Field(default_factory=dict)
     dm_path: None = Field(default=None, description="DM derivation is not implemented yet")
+    registry_file: Path | None = None
+    # Written by make_config.py: key -> file hash, source of the value, reason to flag it.
+    file_sha256: dict[str, str] = Field(default_factory=dict)
+    sources: dict[str, str] = Field(default_factory=dict)
+    flags: dict[str, str] = Field(default_factory=dict)
 
+
+# Config keys that name a file, by a path from the config's folder.
+FILE_KEYS = ("ct_file", "registry_file")
 
 # Config key -> TSPARMCD for config-sourced cards (skill plan §7).
 CONFIG_PARAMETERS = {
@@ -146,7 +165,22 @@ def load_params(path: Path) -> tuple[Params, list[tuple[str, str]]]:
     return Params.model_validate({**raw, "values": valid}), problems
 
 
-def load_config(path: Path | None) -> StudyConfig:
+def check_files(config: StudyConfig) -> None:
+    """Every file with a recorded hash is still there and unchanged."""
+    for key, expected in config.file_sha256.items():
+        file = getattr(config, key, None)
+        if key not in FILE_KEYS or file is None:
+            raise ValueError(f"file_sha256 names {key}, which is not a file in this config")
+        if not file.is_file():
+            raise ValueError(f"{key}: {file.name} is missing; put it back or give another file")
+        if sha256_file(file) != expected:
+            raise ValueError(
+                f"{key}: {file.name} changed since study_config.yaml was written; "
+                "run make_config.py again with the file to use"
+            )
+
+
+def load_config(path: Path | None, verify_files: bool = True) -> StudyConfig:
     if path is None:
         return StudyConfig()
     raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -157,6 +191,10 @@ def load_config(path: Path | None) -> StudyConfig:
     for key in ("sdtmver", "sdtigver"):
         if isinstance(raw.get(key), float | int):
             raise ValueError(f"{key} must be quoted text, e.g. '2.0'")
-    if raw.get("ct_file"):  # relative to the config file, so a study folder can move
-        raw["ct_file"] = path.parent / raw["ct_file"]
-    return StudyConfig.model_validate(raw)
+    for key in FILE_KEYS:
+        if raw.get(key):  # relative to the config file, so a study folder can move
+            raw[key] = path.parent / raw[key]
+    config = StudyConfig.model_validate(raw)
+    if verify_files:
+        check_files(config)
+    return config

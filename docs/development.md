@@ -56,6 +56,7 @@ repository environment.
 | --- | --- |
 | `protocol_text.py` | Protocol PDF → page-marked text with printed page labels |
 | `build_ts.py` | `params.json` + `study_config.yaml` → `ts.xlsx` (and `ts.xpt`) |
+| `make_config.py` | The user's answers + `registry.json` → `study_config.yaml` with sources |
 | `registry.py` | ClinicalTrials.gov record → proposed values and cross-checks (`registry.json`) |
 | `ts_inputs.py`, `ts_build.py`, `ts_output.py` | Input models; rows, rules and QC; workbook and XPT writers |
 | `ts_evidence.py` | Checks every quote and its page against `protocol.txt` |

@@ -1,4 +1,5 @@
-# Study-level values a protocol cannot give. Every field is optional:
+# The fields of study_config.yaml, for reference: scripts/make_config.py writes the file
+# from the user's answers and the registry record. Every field is optional:
 # a missing value for a Tier 1 parameter becomes a flagged row, never a guess.
 studyid: null            # STUDYID for every TS row, e.g. ABC-123
 sponsor_duns: null       # 9-digit D-U-N-S number of the sponsor, quoted: "123456789"
@@ -24,3 +25,7 @@ external_codes: {}       # codes you have verified; format as in SDTMIG v3.4 TS 
 #   TRT: [{tsval: Gabapentin, code: 6CW7F3G59X}]
 #   INDIC: [{tsval: Tonic-Clonic Epilepsy (Disorder), code: "352818000", version: "2011-03"}]
 dm_path: null            # not implemented yet
+registry_file: null      # registry.json, from registry.py
+file_sha256: {}          # hash of each file above; the build stops if one changed
+sources: {}              # field -> where its value came from
+flags: {}                # field -> why its row needs a human

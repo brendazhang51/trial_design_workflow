@@ -54,20 +54,46 @@ every input, quote and QC error as JSON and writes nothing. Re-running on the sa
 
 ## study_config.yaml (optional)
 
-Values a protocol cannot give: `studyid`, `sponsor_duns`, `regid`,
-`fcntry`, `sstdtc`, `sendtc`, `dcutdtc`, `dcutdesc`, `actsub`, `ongosind`, `pipind`,
-`pdpstind`, `sdtmver`, `sdtigver`, `sprefid`, `ctaug`, `fdatchsp`, `ct_release`, `ct_file`,
-`tier3` (elected Tier 3 parameters) and `external_codes`. A config value replaces
-a protocol value for the same parameter. A missing config value for a Tier 1
-parameter is a FLAG row, except SDTMVER/SDTIGVER, which use the card defaults
-2.0/3.4. `dm_path` (deriving SSTDTC/ACTSUB from DM) is not implemented yet.
+Written by `make_config.py` from the user's answers and `registry.json`; nobody edits it
+by hand. Fields:
+
+- Values a protocol cannot give: `studyid`, `sponsor_duns`, `regid`, `fcntry`, `sstdtc`,
+  `sendtc`, `dcutdtc`, `dcutdesc`, `actsub`, `ongosind`, `pipind`, `pdpstind`, `sdtmver`,
+  `sdtigver`, `sprefid`, `ctaug`, `fdatchsp`, `external_codes`, and `tier3` (elected
+  Tier 3 parameters).
+- Files, by path from the config's folder: `ct_file` (with `ct_release`) and
+  `registry_file`. `file_sha256` records each file's hash; if a file changed since, the
+  build stops and names it.
+- `sources` (where each value came from) and `flags` (why a value needs a human).
+
+`make_config.py` takes, for each field, the first of: the user's answer, the existing
+config, the registry record, the default. It replaces an existing value only when the user
+answers that question again, and says so. ONGOSIND is worked out again when the cutoff
+changes. PIPIND and PDPSTIND have no rule in SDTMIG v3.4 or sdTCG v6.3, so they are
+flagged unless an existing config gives them.
+
+A missing value for a Tier 1 parameter is a FLAG row, except SDTMVER/SDTIGVER, which use
+the card defaults 2.0/3.4. `dm_path` (deriving SSTDTC/ACTSUB from DM) is not implemented.
+
+## registry.json
+
+From `registry.py`: values proposed from the study's ClinicalTrials.gov record, each with
+its field and retrieval date.
+
+| TS | From | Rule |
+| --- | --- | --- |
+| REGID | NCT number; EudraCT and CTIS secondary IDs | as registered |
+| FCNTRY | site countries | mapped to ISO 3166 alpha-3; an unknown name is flagged |
+| ACTSUB | enrollment | only when ACTUAL |
+| SENDTC | completion date | only when ACTUAL and a full date; flagged when after the data cutoff |
+| SSTDTC | start date | only when ACTUAL and a full date, and always flagged: it is not the earliest informed-consent date (sdTCG section 4.1.1.3) |
+| ONGOSIND | status and completion date | at the data cutoff when there is one, otherwise from the status |
 
 ## Other CT releases
 
 CT 2026-09-25 is bundled and used when no CT file is given. For any other release,
 give the study's CDISC SDTM Terminology file (NCI EVS or CDISC Library, `.txt` or
-`.xlsx`) as `ct_file` in `study_config.yaml` (a path from the config's folder) or with
-`--ct-file`. The skill never downloads CT.
+`.xlsx`) to `make_config.py --ct-file`. The skill never downloads CT.
 
 - The release is read from the file ("SDTM CT 2026-09-25"), else from a date in its
   name, else from `ct_release`. A `ct_release` that contradicts the file stops the

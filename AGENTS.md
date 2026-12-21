@@ -47,6 +47,9 @@ compliant.
   no host names, tools, paths or variables in it, and it runs without uv.
 - 2026-12-21: ClinicalTrials.gov is the skill's only network source. The protocol stays
   the source for design facts; a registry difference is a note, never an override.
+- 2026-12-21: `study_config.yaml` is written only by `make_config.py`; the user answers one
+  round of questions (`reference/intake.yaml`). PIPIND/PDPSTIND stay flagged: no source
+  gives a rule for adult studies.
 - Pending (user said "decide later"): license, CI, CITATION.cff and changelog,
   release tag, deleting merged remote branches.
 

@@ -1,0 +1,30 @@
+# The questions asked once per study, before params.json is written. `option` names the
+# make_config.py options that carry the answer. A skipped question takes its default.
+- id: ct_file
+  ask: >-
+    Upload the CDISC SDTM CT file for this study (NCI EVS or CDISC Library, .txt or .xlsx;
+    the release named in define.xml), or skip.
+  default: the bundled CT 2026-09-25
+  upload: true
+  option: [--ct-file, --ct-release]
+- id: sdtm_versions
+  ask: SDTMIG and SDTM versions?
+  choices: ["3.4 / 2.0", "3.3 / 1.7"]
+  default: "3.4 / 2.0"
+  upload: false
+  option: [--sdtigver, --sdtmver]
+- id: data_cutoff_and_duns
+  ask: >-
+    Data cutoff for this delivery (date and purpose), and the sponsor's D-U-N-S number:
+    give either, or skip.
+  default: no cutoff; the D-U-N-S code and cutoff rows are flagged
+  upload: false
+  option: [--cutoff-date, --cutoff-desc, --duns]
+- id: nct
+  ask: >-
+    I found no NCT number in the protocol. What is it? Or answer "search" to let me send the
+    sponsor's protocol ID to ClinicalTrials.gov, or skip.
+  when: the protocol text has no NCT number
+  default: no registry record; REGID, FCNTRY and the study dates are flagged
+  upload: false
+  option: [--registry]
