@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-labelledby="workflow-title workflow-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-labelledby="workflow-title workflow-desc">
   <title id="workflow-title">TS domain skill — from protocol to ts.xlsx in one run</title>
   <desc id="workflow-desc">The one-click TS skill. The agent reads the local protocol PDF by section and writes params.json, one entry per TS value with its page, quote or rule. The script build_ts.py attaches every TSVALCD, TSVCDREF and TSVCDVER from pinned files, formats ISO 8601 values and long text, runs QC and writes ts.xlsx with a TS sheet and a Notes sheet that lists flagged rows first. A script writes study_config.yaml from the user's answers and the ClinicalTrials.gov record. The pinned reference holds the FDA sdTCG v6.3 Appendix B tiers, CDISC CT 2026-09-25, the ISO 3166-1 country list and 69 parameter cards. A QC error sends the agent back to correct params.json once. The programmer reviews the flagged rows.</desc>
   <defs>
@@ -35,10 +35,9 @@
       .rule { fill: none; stroke: #76a895; stroke-width: 2; stroke-linecap: round; marker-end: url(#rule-arrow); }
       .loop { fill: none; stroke: #93a6b7; stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round; marker-end: url(#arrow); }
       .label { font-size: 13px; fill: #526b80; }
-      .footer { font-size: 13px; fill: #526b80; }
       @media (prefers-color-scheme: dark) {
         .canvas { fill: #16202a; stroke: #2b3946; }
-        .eyebrow, .label, .footer { fill: #9fb3c4; }
+        .eyebrow, .label { fill: #9fb3c4; }
         .title, .stage-title, .mono { fill: #eef3f7; }
         .sub, .body { fill: #b9c8d4; }
         .stage { fill: #1d2934; stroke: #34475a; }
@@ -54,7 +53,7 @@
     </style>
   </defs>
 
-  <rect class="canvas" x="1" y="1" width="1118" height="638" rx="22"/>
+  <rect class="canvas" x="1" y="1" width="1118" height="598" rx="22"/>
   <text x="44" y="42" class="eyebrow">TS DOMAIN SKILL</text>
   <text x="1076" y="42" text-anchor="end" class="eyebrow">TS ONLY · SDTMIG 3.4 · FDA sdTCG 6.3</text>
   <text x="44" y="87" class="title">From protocol to ts.xlsx in one run</text>
@@ -113,7 +112,7 @@
 
   <!-- Pinned reference -->
   <rect class="reference" x="44" y="474" width="764" height="88" rx="14"/>
-  <text x="62" y="500" class="ref-title">PINNED REFERENCE (hash-recorded)</text>
+  <text x="62" y="500" class="ref-title">PINNED REFERENCE</text>
   <text x="62" y="526" class="ref-body">FDA sdTCG v6.3 Appendix B tiers (38 Y · 25 Conditional) · CDISC CT 2026-09-25 or your upload</text>
   <text x="62" y="548" class="ref-body">ISO 3166-1 country list · 69 parameter cards with reading guidance</text>
   <path class="rule" d="M158 472 V408"/>
@@ -125,6 +124,4 @@
   <text x="866" y="526" class="review-body">Only the flagged rows</text>
   <path class="connector" d="M962 406 V468"/>
 
-  <text x="44" y="592" class="footer">Flags only real gaps: conflicting protocol statements, missing config values, unverified external codes, failed validation.</text>
-  <text x="44" y="616" class="footer">A draft for programmer review, not a submission-ready dataset. Status: milestones S1–S4 merged · reference-based evaluation pending.</text>
 </svg>
